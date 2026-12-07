@@ -23,8 +23,13 @@ function instanced(scene, geometry, material, matrices) {
 function addBlocks(scene, blocks, style) {
   const cells = [];
   blocks.forEach((b) => {
+    // hele vakken, en aan de rand een kleiner stukje als het blok niet op een heel vak eindigt
     for (let x = 0; x < b.w; x++) {
-      for (let y = 0; y < b.h; y++) cells.push(box(b.x + x + 0.5, b.y + y + 0.5, 0, 1, 1, BLOCK_DEPTH));
+      const cw = Math.min(1, b.w - x);
+      for (let y = 0; y < b.h; y++) {
+        const ch = Math.min(1, b.h - y);
+        cells.push(box(b.x + x + cw / 2, b.y + y + ch / 2, 0, cw, ch, BLOCK_DEPTH));
+      }
     }
   });
   const geometry = new THREE.BoxGeometry(1, 1, 1);

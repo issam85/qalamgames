@@ -441,7 +441,8 @@ homepage in Lichting 4.
   gecontroleerd), `lampFlight` (vlieg door de lamp in de andere kleur dan de muur; `traps`).
 - Vliegen (`patterns-fly.js`, `carpet.js`, `portals3d.js`): door een roze poort op het vliegende
   tapijt, vasthouden = omhoog, loslaten = zakken; een mint poort = weer lopen. Tussen een plafond
-  (onderkant op 7) en doornen door openingen van 3 (makkelijk) of 2 blokken hoog. Langs de
+  (onderkant op 7) en doornen door openingen van 4 (makkelijk) of 3 blokken hoog
+  (`gap` + 1), tussen pilaren van 0,6 breed. Blokken mogen een gebroken maat hebben. Langs de
   onderkant van een blok schuif je, tegen de zijkant ben je af. Elke wereld heeft een vliegstuk.
   Na de poort eerst `snelheid × 1,4 + 4` blokken vrij vliegen (geen doornen) om gevoel te krijgen,
   daarna poortjes om de `snelheid × 0,6 + 4` blokken.
