@@ -3,7 +3,7 @@
 // Elke keuze is meteen te zien op de prinses en wordt bewaard. Wat nog op slot zit, pas
 // je eerst en koop je dan met schelpen, kristallen en parels (unlock.js). Bij Zwemkleding
 // zie je de prinses in haar burkini en gaat de groene knop naar de zee.
-import { CATS, randomOutfit } from './data.js';
+import { CATS } from './data.js';
 import { changeLook, lookChoices } from './hair-pick.js';
 import { outfitChoices, catOf } from './outfit-pick.js';
 import { SCREEN_CATS, showColorRows } from './dressing-rows.js';
@@ -12,6 +12,7 @@ import { princessSvg, swimSvg } from './princess.js';
 import { button, withPicture } from './ui.js';
 import { itemPicture, pictureNote } from './pictures.js';
 import { CAT_ICONS, BUTTON_ICONS } from './icons.js';
+import { surprise } from './surprise.js';
 import { dollTouch, zoneAt } from './doll-touch.js';
 import { ting } from './sound.js';
 
@@ -107,10 +108,7 @@ export function initDressing(dressingApi) {
   });
   document.getElementById('kleed-surprise').addEventListener('click', () => {
     trial = null;
-    clearNote();
-    api.game.outfit = randomOutfit(api.game.owned, api.game.outfit.hood);
-    api.save();
-    render();
+    surprise(api, noteEl, render);
   });
 }
 

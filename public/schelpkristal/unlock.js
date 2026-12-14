@@ -19,7 +19,8 @@ export function buy(game, cat, i, price) {
   game.owned = [...game.owned, `${cat}:${i}`];
 }
 
-function goButton(name, label, go) {
+// een blauwe knop met alleen een plaatje
+export function goButton(name, label, go) {
   const btn = document.createElement('button');
   btn.className = 'btn blue go with-pic';
   btn.innerHTML = `<span class="pic">${BUTTON_ICONS[name]}</span>`;

@@ -70,14 +70,21 @@
   .cat { padding: 6px 0; justify-content: center; min-height: 44px; }
   .cat .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   #douche-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #kleed-items { max-height: 22vh; }
+  .kleed-buttons .with-pic { flex-direction: row; gap: 4px; padding: 5px 6px; }
 }
+@media (max-width: 700px) and (max-height: 700px) { #kleed-items { max-height: 15vh; } }
+.cat { position: relative; } /* het verborgen woord telt niet mee in de hoogte van de pagina */
 
 /* telefoon of kleine tablet liggend: soorten alleen als icoon, zodat het paneel meer ruimte
    heeft voor de plaatjes */
 @media (max-height: 520px) and (orientation: landscape) {
   .kleed { grid-template: "cats stage panel" minmax(0, 1fr) / 62px minmax(0, 1fr) 340px; }
   .cats { display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow-y: auto; }
-  .items { max-height: none; }
+  #kleed-items { flex: 1 1 0; min-height: 70px; max-height: none; }
+  .swatches { flex: 0 1 auto; min-height: 0; overflow-y: auto; justify-content: flex-start; }
+  .kleed-buttons, .note { flex: none; }
+  .kleed-buttons .with-pic { flex-direction: row; gap: 4px; padding: 5px 6px; }
   .cat { justify-content: center; padding: 3px; }
   .cat .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   #kleed-title { display: none; }

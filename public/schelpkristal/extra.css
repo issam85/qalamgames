@@ -40,6 +40,7 @@ body {
 
 /* melding in plaatjes: tekening, kruisje of vinkje, wat je nog nodig hebt, een knop */
 .note {
+  flex: none; /* de spullen erboven geven ruimte, niet de melding */
   display: flex;
   align-items: center;
   flex-wrap: wrap;

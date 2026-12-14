@@ -597,6 +597,8 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
     past het (niet bewaard); in het notitievak het plaatje met een gouden knop met de prijs. Te
     weinig: kruisje, wat je nog mist en een knop naar strand of zee. Kopen = "ting" en
     sterretjes. Elke andere tik zet het passen terug.
+  - "Verras me!" (`surprise.js`): daarna staat in het notitievak een pijl terug naar wat je
+    aanhad, tot je zelf iets kiest.
   - Opslag: `validOutfit()` in `storage.js` kijkt per soort keuze en kleur na; wat ontbreekt of
     niet klopt komt uit de standaard, de rest blijft (de oude zwemkleur `#5ec8ff` stond niet in
     `SWATCHES` en gooide eerder de hele outfit weg). `princessSvg()` vult zelf ontbrekende
