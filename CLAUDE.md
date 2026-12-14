@@ -42,6 +42,11 @@ HTML-pagina in `public/`, geopend in een iframe (`components/GameView.jsx`).
   spel uit. Linksboven is voor de eigen terugknop van het spel: een rond ←-knopje dat één stap
   teruggaat (Mario Party `back.js`, Sterrensprong `#to-menu`, Tiktak Boom Bom `#to-menu`). Nieuw
   spel = ook zo'n ←-knop op elk scherm waar een stap terug kan.
+- Toetsen bij een spel: spatie en Enter doen wat de knop met de focus doet; staat de focus nergens,
+  dan starten ze het spel. Vang een toets dus niet af als er een zichtbare knop onder zit:
+  `if (e.code === 'Space' && shown(e.target.closest?.('<knoppen>'))) return;` met
+  `shown = (el) => Boolean(el) && el.getClientRects().length > 0` (Sterrensprong `input.js`). De
+  controle op zichtbaar is nodig: een net verborgen knop houdt soms nog even de focus.
 - App-versie (installeren op een tablet, bv. voor Samsung Kids): `public/manifest.webmanifest`,
   iconen in `public/icons/` (blauw met het gouden Q-tegeltje, ruim in het midden zodat Android
   het rond of als druppel kan uitsnijden), `public/sw.js` en `public/offline.html`. De service
@@ -383,7 +388,9 @@ homepage in Lichting 4.
 - Invoer (`input.js`): elke vinger telt apart (pointerId). Na een botsing, tijdens het klaarstaan
   en na de pauze roept het spel `requireRelease()` aan: een vinger of toets die nog neer is,
   springt pas weer na loslaten, en tikken tijdens het klaarstaan tellen niet. In het menu start
-  alleen de Start-knop of het toetsenbord het spel, niet een tik naast het menu.
+  alleen de Start-knop of het toetsenbord het spel, niet een tik naast het menu. Start heeft
+  daar de focus. Spatie op Start, Oefenen, ▶ of ⌂ is die knop; na een klik op een wereld of kleur
+  start spatie het spel. Enter start ook, kiest op een wereld of kleur die knop, en is geen sprong.
 - Start: geen levens (keuze gebruiker, 16 nov) maar checkpoints (gouden ruitjes op de balk, uit
   `level.lifeCheckpoints`) op de veilige plek het dichtst bij `lifeAt` van de wereld: wereld 1
   17, 33, 50, 67 en 83%, de andere 20, 40, 60 en 80%. Een checkpoint ligt

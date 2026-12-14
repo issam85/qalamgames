@@ -1,5 +1,10 @@
 // Eén knop: spatie, pijl omhoog, W, klik of tik. Elke vinger telt apart (pointerId).
 const KEYS = new Set(['Space', 'ArrowUp', 'KeyW']);
+// spatie op een van deze knoppen is die knop. Een wereldkaartje of kleur niet: daarna start spatie
+const OWN_SPACE = '#start, #practice, .overlay button';
+
+// alleen een knop die je ziet: een verborgen knop houdt soms nog even de focus
+const shown = (el) => Boolean(el) && el.getClientRects().length > 0;
 
 export function createInput(onPress) {
   const keys = new Set();
@@ -18,7 +23,12 @@ export function createInput(onPress) {
   }
 
   window.addEventListener('keydown', (e) => {
+    if (e.code === 'Enter' || e.code === 'NumpadEnter') { // start net als spatie, maar is geen sprong
+      if (!e.repeat && !shown(e.target.closest?.('button'))) onPress('key');
+      return;
+    }
     if (!KEYS.has(e.code)) return;
+    if (e.code === 'Space' && shown(e.target.closest?.(OWN_SPACE))) return;
     e.preventDefault();
     if (e.repeat || keys.has(e.code)) return;
     keys.add(e.code);
