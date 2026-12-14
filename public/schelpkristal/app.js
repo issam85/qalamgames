@@ -48,6 +48,13 @@ const SHOW = {
   'screen-zee': showSea,
 };
 
+// op het beginscherm heeft "Naar het strand" de focus: spatie of Enter begint
+const focusStart = () => document.getElementById('to-strand').focus();
+// de site geeft het spel pas na het laden de toetsen; de knop is zijn focus dan kwijt
+window.addEventListener('focus', () => {
+  if (document.activeElement === document.body) focusStart(); // op een ander scherm is de knop verborgen
+});
+
 // arg = extra voor het scherm (bij het kleedhokje: meteen bij Zwemkleding)
 function show(id, arg) {
   hideBeach();
@@ -56,7 +63,7 @@ function show(id, arg) {
   counters();
   backFor(id);
   SHOW[id](arg);
-  if (id === 'screen-start') document.getElementById('to-strand').focus(); // spatie of Enter begint
+  if (id === 'screen-start') focusStart();
 }
 
 // plaatjes op de knoppen, voor wie nog niet leest
