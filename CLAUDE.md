@@ -441,8 +441,10 @@ homepage in Lichting 4.
   Op hoge snelheid geen checkpoint vlak voor torens en trappen (`noCheckpoint`): zonder aanloop
   klopt de sprong daar niet.
 - Nieuw parcours: stukjes in `patterns.js` rekenen met de snelheid, de volgorde staat in
-  `levels.js`. Controleer na een wijziging met een zoeker over `physics.js` (zonder beeld, in
-  Node) of elke wereld én elk checkpoint te halen is; het hulpscript staat niet in de repo.
+  `levels.js`. Controleer na een wijziging aan parcours of regels met
+  `node tools/sterrensprong-zoeker.mjs` (± 2 minuten) of elke wereld én elk checkpoint te halen
+  is. Goed = per wereld `vanaf 0: haalbaar` en `niet haalbaar: geen`, exitcode 0. Eén wereld:
+  de naam erachter.
 - `game.js` spelverloop en toestand · `round.js` één poging (botsen, checkpoints, finish) ·
   `pause.js` · `physics.js` spelregels (zonder beeld) · `config.js` · `levels.js` +
   `patterns.js` · `view.js` alles in 3D samen · `world.js` renderer, camera, vloer, muur,
