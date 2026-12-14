@@ -1,6 +1,6 @@
 // Een karakter in de 3D-sprint: de bestaande sprite-strip op een vlak dat met de
 // voeten op de grond staat en om de verticale as naar de camera draait.
-import * as THREE from './vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { getImage } from './assets.js';
 import { frameOf } from './sprites.js';
 

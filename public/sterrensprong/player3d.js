@@ -1,5 +1,5 @@
 // De hoofdfiguur: een lantaarn met sterrenramen en een gezichtje, in kleuren naar keuze.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { glowSprite, lanternTexture } from './pattern.js';
 import { createCarpet } from './carpet.js';
 

@@ -1,5 +1,5 @@
 // De kooi op het dak: veld, boarding, gaas, plafondnet, doelen en lichtmasten.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { FIELD, GOAL } from './config.js';
 import { pitchTexture, meshTexture } from './textures.js';
 

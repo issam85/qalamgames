@@ -1,5 +1,5 @@
 // Achtergrond: een nachtstad met koepels en minaretten, en de maan. Uiterlijk per wereld uit styles.js.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { styleOf } from './styles.js';
 import { addMarket, addClouds } from './scenery-extra.js';
 import { addDesert } from './scenery-desert.js';

@@ -1,6 +1,6 @@
 // Kleurlampen in 3D: gouden en blauwe blokken (vast = vol, uit = doorschijnend), lichtzuilen en
 // zwevende lampen. De regels staan in lamps.js.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { glowSprite } from './pattern.js';
 import { addNeonEdges } from './neon.js';
 import { styleOf } from './styles.js';

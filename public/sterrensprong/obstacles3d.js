@@ -1,5 +1,5 @@
 // Zet een level om in 3D: één tekenopdracht per soort, licht genoeg voor een Chromebook.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { glowSprite } from './pattern.js';
 import { styleOf } from './styles.js';
 import { addNeonEdges } from './neon.js';

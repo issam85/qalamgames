@@ -1,6 +1,6 @@
 // Beeld van de sprint: 3D-scène (wereld, baan, lopers, camera) met daarboven een
 // 2D-canvas voor deeltjes en namen. Vervangt het oude platte sprint-draw.js.
-import * as THREE from './vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { createWorld, disposeScene } from './sprint-world.js';
 import { buildTrack, laneZ, TRACK_LEN } from './sprint-track.js';
 import { createRunner3d, updateRunner3d, preloadStrips, RUNNER_H } from './sprint-runner3d.js';

@@ -70,7 +70,7 @@ voorleggen): bij penalty's van de tegenstander mag speler 1 de keeper laten duik
 
 ## Techniek
 
-- `public/outmatch/` (ES-modules zonder build), three.js uit `marioparty/vendor/`, direct te
+- `public/outmatch/` (ES-modules zonder build), three.js uit `public/vendor/three/`, direct te
   openen op `/outmatch/index.html` en `/#outmatch`.
 - 60 fps op een Chromebook, vlot op tablet en telefoon: weinig polygonen, één schaduwbron,
   texturen ≤ 1024 px, lagere resolutie op zwakke apparaten. Gebruik `performance.now()`, want

@@ -1,5 +1,5 @@
 // Rondom het dak: lichtmasten, flats met verlichte ramen, sterren en de maan.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { FIELD } from './config.js';
 import { windowTexture } from './textures.js';
 

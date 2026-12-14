@@ -1,5 +1,5 @@
 // Springringen die draaien en gloeien, en veren op de grond die pulseren.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { glowSprite } from './pattern.js';
 
 const RING_COLOR = '#5cf2d6';

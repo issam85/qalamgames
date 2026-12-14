@@ -1,6 +1,6 @@
 // De atletiekbaan: blauw asfalt met witte banen, start, finish, randstenen en gras.
 // Wereldassen: X = langs de baan (start 0, finish TRACK_LEN), Z = naar de camera toe.
-import * as THREE from './vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { canvasTexture } from './sprint-tex.js';
 
 export const TRACK_LEN = 60;

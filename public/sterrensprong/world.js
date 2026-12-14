@@ -1,5 +1,5 @@
 // De 3D-wereld: renderer, licht en camera blijven; vloer, muur en stad wisselen per wereld.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { starTexture } from './pattern.js';
 import { createScenery } from './scenery.js';
 import { createQuality } from './quality.js';

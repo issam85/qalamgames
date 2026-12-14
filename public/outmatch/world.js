@@ -1,5 +1,5 @@
 // Renderer, licht en de brede camera die de bal rustig volgt.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { FIELD } from './config.js';
 
 const NIGHT = '#0d1440';

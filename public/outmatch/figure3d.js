@@ -1,5 +1,5 @@
 // Een voetballer van simpele vormen (kijkt naar +x), met lopen, schieten en opladen.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { blobTexture, labelTexture } from './textures.js';
 
 const SKIN = '#c98b5e';

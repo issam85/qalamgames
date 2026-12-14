@@ -1,5 +1,5 @@
 // Texturen getekend in code: achtpuntige sterren, blokvlakken en zachte gloed.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 
 const SIZE = 256;
 const INNER = 0.765; // verhouding waarbij de punten precies een achtster vormen

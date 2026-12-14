@@ -1,5 +1,5 @@
 // Vonken: spoor achter de lantaarn, stof bij landen, uitbarsting bij ringen en finish.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 
 const COUNT = 240;
 const GRAVITY = 16;

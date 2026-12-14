@@ -1,6 +1,6 @@
 // Woestijnoase: duinen in twee lagen, palmen, een karavaan kamelen en glinsterend water.
 // Alles in een paar tekenopdrachten (instanced), net als de markt en de wolken.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 
 const hash = (n) => {
   const v = Math.sin(n * 73.3) * 5813.1;

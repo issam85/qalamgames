@@ -1,5 +1,5 @@
 // Bij een penalty van een echte speler: een gouden doelwit in het doel en een pijl over de grond.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { FIELD } from './config.js';
 
 export function createPenaltyMarks(scene) {

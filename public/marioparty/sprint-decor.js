@@ -1,6 +1,6 @@
 // Decor langs de baan: tribune voor het publiek, blauwe borden met pijlen en een geel
 // finishbord met geruite vlaggen. Alles getekend op canvas-texturen.
-import * as THREE from './vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { TRACK_LEN } from './sprint-track.js';
 import { drawnTexture } from './sprint-tex.js';
 

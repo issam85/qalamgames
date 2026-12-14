@@ -1,6 +1,6 @@
 // Blokvlakken per wereld, getekend in code: steen met een ster, mozaïektegels, marmer met goud,
 // zandsteen.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { star } from './pattern.js';
 
 const SIZE = 128;

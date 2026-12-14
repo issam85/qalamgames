@@ -1,5 +1,5 @@
 // Alles wat je ziet in 3D: wereld, lantaarn, effecten en de checkpoints van de oefenmodus.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { createWorld } from './world.js';
 import { buildObstacles } from './obstacles3d.js';
 import { createBoosts } from './boosts3d.js';

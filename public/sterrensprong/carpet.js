@@ -1,5 +1,5 @@
 // Het vliegende tapijt onder de lantaarn: rood met een gouden rand en sterren, golft in de wind.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 
 const WIDTH = 2;
 const DEPTH = 1.2;

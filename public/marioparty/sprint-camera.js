@@ -1,7 +1,7 @@
 // Camera-regie voor de sprint: openingsshot tijdens het aftellen, de kopgroep
 // schuin van voren volgen met zoom op de afstand tussen de lopers, en inzoomen bij
 // de finish. De lopers rennen op de camera af, zoals bij een tv-registratie.
-import * as THREE from './vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { TRACK_LEN } from './sprint-track.js';
 
 const look = new THREE.Vector3();

@@ -1,5 +1,5 @@
 // 3D-wereld van de sprint: renderer, lucht, licht, heuvels en bomen (three.js).
-import * as THREE from './vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 
 // verticaal kleurverloop als achtergrond, zoals de blauwe lucht van het spel
 function skyTexture() {

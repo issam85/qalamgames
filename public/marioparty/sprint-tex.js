@@ -1,5 +1,5 @@
 // Hulpjes voor canvas-texturen van de sprint (baan, borden).
-import * as THREE from './vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 
 // canvas → textuur; repeatX > 1 herhaalt hem horizontaal
 export function canvasTexture(canvas, repeatX = 1) {

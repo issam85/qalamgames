@@ -1,5 +1,5 @@
 // Bij een botsing spat de lantaarn uiteen in gouden stukjes.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 
 const COUNT = 18;
 const LIFE = 0.75;

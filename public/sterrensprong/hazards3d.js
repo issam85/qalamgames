@@ -1,5 +1,5 @@
 // Sterzagen die rondtollen en knotsen die aan een ketting zwaaien.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { glowSprite } from './pattern.js';
 import { maceBall } from './hazards.js';
 

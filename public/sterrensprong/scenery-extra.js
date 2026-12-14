@@ -1,5 +1,5 @@
 // Extra achtergrond: marktkraampjes met lichtsnoeren (bazaar) en wolken (paleis).
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { stripeTexture } from './textures-blocks.js';
 
 const MARKET_Z = -9;

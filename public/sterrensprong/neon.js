@@ -1,5 +1,5 @@
 // Dikke lichtranden langs de ribben van een vorm; gewone lijnen zijn maar één pixel dun.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 
 const UP = new THREE.Vector3(0, 1, 0);
 

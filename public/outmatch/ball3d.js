@@ -1,5 +1,5 @@
 // De bal in beeld: rolt mee met de snelheid en heeft een schaduw die kleiner wordt als hij hoog is.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { BALL } from './config.js';
 import { ballTexture, blobTexture } from './textures.js';
 

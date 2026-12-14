@@ -1,5 +1,5 @@
 // Texturen getekend in code: kunstgras met lijnen, gaas, ramen, de bal en zachte schaduwen.
-import * as THREE from '../marioparty/vendor/three.module.min.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { FIELD, GOAL } from './config.js';
 
 function canvasOf(w, h) {
