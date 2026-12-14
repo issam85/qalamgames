@@ -361,7 +361,8 @@ bordspel, daarom heet dit spel Tiktak Boom Bom. Maker voorlopig "Al Qalam kids".
   stopt zodra er één over is of geen enkele speler meer meedoet.
 - `game.js` regels (zonder tekenen, zo te testen) · `game-util.js` hulpjes · `ending.js` knal en
   einde · `game-setup.js` · `result.js` · `cpu.js` · `events.js` geluid en effect per gebeurtenis ·
-  `scene.js` + `scene-bg.js` + `scene-hud.js` · `kid.js` · `bomb.js` · `fx.js` · `sound.js` ·
+  `scene.js` + `scene-bg.js` + `scene-hud.js` · `seats.js` plekken in de kring en het rondje met
+  de toets · `kid.js` · `bomb.js` · `fx.js` · `sound.js` ·
   `input.js` · `presses.js` (toets of tik → speler, kring) · `menu.js` (startscherm,
   eindscherm, geluidsknop) · `app.js` · `controls.css`. Thumbnail en deelbeeld zijn gemaakt uit de eigen tekeningen.
 - Controle zonder beeld: `node tools/tiktakboombom-test.mjs` (regels, tikken, geluid) en

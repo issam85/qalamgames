@@ -40,5 +40,19 @@ const settle = (scene, g) => { for (let i = 0; i < 60; i++) scene.update(g, 0.05
   expectWrong('tik op de plek van wie eruit ligt', scene.nearestHuman(g, p0.x, p0.y - 44) === -1, 7);
 }
 
+// 2. het rondje met de toets valt nergens overheen, liggend en staand (5 spelers)
+for (const portrait of [false, true]) {
+  const { scene, g } = setup(5, portrait);
+  const v = scene.view;
+  const spots = [0, 1, 2, 3, 4].map((i) => scene.promptAt(scene.pos(i)));
+  const names = g.players.map((_, i) => scene.pos(i)).map((p) => ({ x: p.x, y: p.y + 18 }));
+  const how = portrait ? 'staand' : 'liggend';
+  check(`rondje los van elk naambordje (${how})`,
+    spots.every((q) => names.every((n) => Math.hypot(q.x - n.x, q.y - n.y) >= 50)));
+  check(`rondje los van TIK… TAK… (${how})`,
+    spots.every((q) => Math.abs(q.x - v.cx) >= 120 || Math.abs(q.y - (v.cy - 8)) >= 55));
+  check(`rondje in beeld (${how})`, spots.every((q) => q.x - 33 >= 0 && q.x + 33 <= v.w && q.y - 33 >= 0));
+}
+
 console.log(failed ? `\n${failed} test(s) mislukt` : '\nAlles groen');
 if (failed) throw new Error('tests mislukt');
