@@ -43,9 +43,10 @@ function land(g) {
     if (early) {
       g.drop = DROP;
       emit(g, 'drop', { who: to });
-    } else if (buffered) {
-      throwBomb(g, to);
+      return;
     }
+    emit(g, 'land', { who: to });
+    if (buffered) throwBomb(g, to);
     return;
   }
   const plan = cpuPlan(progress(g), g.rng);
@@ -65,7 +66,7 @@ function play(g, dt) {
   const p = progress(g);
   const before = Math.floor(g.blink);
   g.blink += dt * (1.4 + 9.6 * p * p);
-  if (Math.floor(g.blink) > before) emit(g, 'tick', { n: Math.floor(g.blink) });
+  if (Math.floor(g.blink) > before) emit(g, 'tick', { n: Math.floor(g.blink), p });
   if (g.flight) {
     g.flight.t += dt;
     if (g.flight.t >= g.flight.dur) land(g);

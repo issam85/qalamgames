@@ -1,6 +1,6 @@
 // Test Tiktak Boom Bom zonder beeld: node tools/tiktakboombom-test.mjs
 // (duizenden potjes met cijfers: tools/tiktakboombom-sim.mjs)
-import { startRound } from '../public/tiktakboombom/game.js';
+import { startRound, step, press } from '../public/tiktakboombom/game.js';
 import { createGame } from '../public/tiktakboombom/game-setup.js';
 import { createScene } from '../public/tiktakboombom/scene.js';
 
@@ -78,6 +78,27 @@ const data = noiseData(48000, Math.random);
 const mean = data.reduce((sum, v) => sum + v, 0) / data.length;
 check('ruis van de knal ligt rond nul', Math.abs(mean) < 0.02 && Math.min(...data.slice(0, 1000)) < 0,
   `gemiddelde ${mean.toFixed(4)}`);
+
+// een potje vooruit spelen; geeft alle gebeurtenissen terug
+function play(g, seconds) {
+  for (let t = 0; t < seconds; t += 0.016) step(g, 0.016);
+  return g.events.splice(0);
+}
+
+// 5. het tikken loopt op met de lont, en vangen geeft één plopje
+{
+  const { g } = setup(1);
+  const ticks = play(g, 20).filter((e) => e.type === 'tick');
+  check('tikken vertelt hoe ver de lont is', ticks.length > 5
+    && ticks.every((e, i) => e.p >= 0 && e.p <= 1 && (!i || e.p > ticks[i - 1].p)), `(${ticks.length} tikken)`);
+}
+{
+  const { g } = setup(5);
+  Object.assign(g, { phase: 'play', holder: 0, fuse: 30 });
+  press(g, 0);
+  const lands = play(g, 1).filter((e) => e.type === 'land');
+  check('vangen geeft één plopje', lands.length === 1 && lands[0].who === 1);
+}
 
 console.log(failed ? `\n${failed} test(s) mislukt` : '\nAlles groen');
 if (failed) throw new Error('tests mislukt');

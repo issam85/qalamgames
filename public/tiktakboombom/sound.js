@@ -80,8 +80,10 @@ function noise(dur, vol) {
 }
 
 export const sound = {
-  tick: (n) => tone(n % 2 ? 1250 : 930, 0.05, 'square', 0.06),
+  // p = hoe ver de lont is (0 tot 1): hoger en iets harder naar het einde toe
+  tick: (n, p) => tone((n % 2 ? 1000 : 800) + 500 * p, 0.05, 'square', 0.05 + 0.04 * p),
   toss: () => tone(420, 0.16, 'triangle', 0.14, 820),
+  catch: () => tone(300, 0.06, 'sine', 0.12, 200),
   oops: () => tone(320, 0.32, 'sawtooth', 0.12, 90),
   go: () => tone(880, 0.16, 'triangle', 0.18),
   boom() {
