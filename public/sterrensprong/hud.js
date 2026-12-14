@@ -73,7 +73,8 @@ export function showPause() {
 export function setOverlayReady(ready) {
   $('overlay-go').disabled = !ready;
   $('overlay-menu').disabled = !ready;
-  if (ready && !$('overlay-go').hidden) $('overlay-go').focus({ preventScroll: true });
+  // is er geen ▶ (alles gehaald), dan is ⌂ de knop
+  if (ready) $($('overlay-go').hidden ? 'overlay-menu' : 'overlay-go').focus({ preventScroll: true });
 }
 
 export function hideOverlay() {

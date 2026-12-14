@@ -2,10 +2,11 @@
 import { PHYS, DEATH_PAUSE } from './config.js';
 import { WORLDS } from './levels.js';
 import { stepRun } from './physics.js';
-import { recordPercent, completeWorld } from './progress.js';
+import { recordPercent, completeWorld, nextOpen } from './progress.js';
 import { percentOf, showWorldDone, flash } from './hud.js';
 import { showToast } from './toast.js';
 import { ICONS, starWith } from './icons.js';
+import { sound } from './sound.js';
 
 const WIN_PAUSE = 1.5; // eerst even kijken; daarna werken de knoppen
 export const RESPAWN_PAUSE = 0.7; // even klaarstaan op het checkpoint
@@ -14,15 +15,17 @@ export const RESPAWN_PAUSE = 0.7; // even klaarstaan op het checkpoint
 export function createRound(g, { input, view, tries, progress, clearRun }) {
   function finishWorld() {
     g.mode = 'won';
+    sound.finish();
     g.pause = WIN_PAUSE;
     if (!tries.practice) completeWorld(progress, g.level, g.worldIndex, WORLDS.length, tries.count);
-    showWorldDone(g.level, WORLDS[g.worldIndex + 1], tries.practice, tries.count);
+    showWorldDone(g.level, nextOpen(progress, WORLDS, g.worldIndex), tries.practice, tries.count);
   }
 
   function crash() {
     g.mode = 'dead';
     g.pause = DEATH_PAUSE;
     view.crash(g.run);
+    sound.crash();
     flash();
     const percent = percentOf(g.run);
     if (!tries.practice && recordPercent(progress, g.level, percent)) showToast('Nieuw record', starWith(percent));
@@ -39,6 +42,7 @@ export function createRound(g, { input, view, tries, progress, clearRun }) {
   function passCheckpoint() {
     if (!tries.pass(g.run.x)) return;
     view.checkpoint(g.run);
+    sound.checkpoint();
     if (!tries.practice) showToast('Checkpoint', ICONS.gold, true);
   }
 

@@ -50,6 +50,9 @@
 .overlay .round[hidden] { display: none; }
 .round:focus-visible { outline: 4px solid #ffd43b; outline-offset: 4px; }
 
+/* geen 3D op dit apparaat (boot.js) */
+#nogl svg { width: clamp(90px, 20vmin, 150px); }
+
 /* meldingen: groot plaatje, klein woord eronder */
 .toast-icon svg { width: clamp(64px, 13vmin, 110px); height: clamp(64px, 13vmin, 110px); display: block; }
 #toast.with-icon .toast-text { font-size: clamp(18px, 3.2vw, 28px); }

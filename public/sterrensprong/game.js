@@ -4,9 +4,9 @@ import { createRun } from './physics.js';
 import { createInput } from './input.js';
 import { createView } from './view.js';
 import { loadSkin, saveSkin } from './skins.js';
-import { loadProgress, bestOf } from './progress.js';
+import { loadProgress, bestOf, recordPercent, rememberWorld } from './progress.js';
 import { createMenu } from './menu.js';
-import { updateHud, setOverlayReady, hideOverlay } from './hud.js';
+import { updateHud, percentOf, setOverlayReady, hideOverlay } from './hud.js';
 import { showToast, clearToasts } from './toast.js';
 import { ICONS } from './icons.js';
 import { createTries } from './tries.js';
@@ -14,6 +14,7 @@ import { createTutorial } from './tutorial.js';
 import { createRound } from './round.js';
 import { createPause } from './pause.js';
 import { showCount } from './countdown.js';
+import './sound-button.js';
 
 const view = createView(document.getElementById('view'));
 const input = createInput(onPress);
@@ -28,13 +29,14 @@ let last = performance.now();
 function loadLevel(index) {
   g.worldIndex = index;
   g.level = WORLDS[index];
+  rememberWorld(progress, index);
   view.load(g.level);
   tutorial.load(g.level);
   g.run = createRun(g.level);
   tries.begin(g.level, false);
 }
 
-loadLevel(progress.unlocked - 1);
+loadLevel(progress.last);
 const firstSkin = loadSkin();
 view.setSkin(firstSkin);
 const menu = createMenu({ skin: firstSkin, worlds: WORLDS, progress, selected: g.worldIndex }, {
@@ -66,7 +68,13 @@ function play(practice) {
   else showToast(g.level.zones[0].title);
 }
 
+// ook wie stopt zonder te botsen, houdt zijn percentage
+function keepRecord() {
+  if (!tries.practice && g.run.state === 'run') recordPercent(progress, g.level, percentOf(g.run));
+}
+
 function backToMenu() {
+  keepRecord();
   tries.begin(g.level, false);
   clearRun();
   g.mode = 'ready';
@@ -75,7 +83,7 @@ function backToMenu() {
 }
 
 const round = createRound(g, { input, view, tries, progress, clearRun });
-const pauser = createPause(g, { input, tries, play, backToMenu, loadLevel });
+const pauser = createPause(g, { input, tries, progress, play, backToMenu, loadLevel });
 
 // een tik naast het menu start niets: alleen het toetsenbord of de knoppen
 function onPress(source) {
@@ -110,4 +118,5 @@ function frame() {
   requestAnimationFrame(frame);
 }
 
+window.addEventListener('pagehide', keepRecord); // het deurtje van de site
 requestAnimationFrame(frame);

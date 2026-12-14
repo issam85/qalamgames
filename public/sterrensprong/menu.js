@@ -109,6 +109,7 @@ export function createMenu({ skin, worlds, progress, selected }, actions) {
     show(on) {
       $('menu').hidden = !on;
       document.body.classList.toggle('in-menu', on);
+      if (on) $('start').focus({ preventScroll: true });
     },
   };
   menu.show(true);

@@ -40,8 +40,14 @@ HTML-pagina in `public/`, geopend in een iframe (`components/GameView.jsx`).
 - Meer achtergrond: `PROJECT.md`.
 - Knoppen bij een spel: het deurtje (`GameView.jsx`, rechtsboven naast volledig scherm) gaat het
   spel uit. Linksboven is voor de eigen terugknop van het spel: een rond ←-knopje dat één stap
-  teruggaat (Mario Party `back.js`, Sterrensprong `#to-menu`, Tiktak Boom Bom `#to-menu`). Nieuw
+  teruggaat (Mario Party `back.js`, Tiktak Boom Bom `#to-menu`). Sterrensprong heeft daar ⏸ (`#pause`)
+  en via de pauze ⌂. Nieuw
   spel = ook zo'n ←-knop op elk scherm waar een stap terug kan.
+- Toetsen bij een spel: spatie en Enter doen wat de knop met de focus doet; staat de focus nergens,
+  dan starten ze het spel. Vang een toets dus niet af als er een zichtbare knop onder zit:
+  `if (e.code === 'Space' && shown(e.target.closest?.('<knoppen>'))) return;` met
+  `shown = (el) => Boolean(el) && el.getClientRects().length > 0` (Sterrensprong `input.js`). De
+  controle op zichtbaar is nodig: een net verborgen knop houdt soms nog even de focus.
 - App-versie (installeren op een tablet, bv. voor Samsung Kids): `public/manifest.webmanifest`,
   iconen in `public/icons/` (blauw met het gouden Q-tegeltje, ruim in het midden zodat Android
   het rond of als druppel kan uitsnijden), `public/sw.js` en `public/offline.html`. De service
@@ -396,11 +402,15 @@ homepage in Lichting 4.
   Wereld 1 heeft geen drie punten op een rij meer (alleen `row(1)`/`row(2)`); wereld 3 heeft
   minstens 4 blokken rust tussen stukjes ('De top' 5). Alle werelden zijn open; 100% met
   Start (niet Oefenen) geeft een ster en het aantal pogingen. In `localStorage` (`sterrensprong`): kleuren, open werelden, beste
-  percentage en `seen` (welke handjes al getoond zijn); altijd via `patchSave` (voegt samen).
+  percentage (ook als je via ⌂ of het deurtje stopt, niet bij Oefenen), `last` (de laatst gekozen
+  wereld; daar opent het menu) en `seen` (welke handjes al getoond zijn); altijd via `patchSave`
+  (voegt samen).
 - Invoer (`input.js`): elke vinger telt apart (pointerId). Na een botsing, tijdens het klaarstaan
   en na de pauze roept het spel `requireRelease()` aan: een vinger of toets die nog neer is,
   springt pas weer na loslaten, en tikken tijdens het klaarstaan tellen niet. In het menu start
-  alleen de Start-knop of het toetsenbord het spel, niet een tik naast het menu.
+  alleen de Start-knop of het toetsenbord het spel, niet een tik naast het menu. Start heeft
+  daar de focus. Spatie op Start, Oefenen, ▶ of ⌂ is die knop; na een klik op een wereld of kleur
+  start spatie het spel. Enter start ook, kiest op een wereld of kleur die knop, en is geen sprong.
 - Start: geen levens (keuze gebruiker, 16 nov) maar checkpoints (gouden ruitjes op de balk, uit
   `level.lifeCheckpoints`) op de veilige plek het dichtst bij `lifeAt` van de wereld: wereld 1
   17, 33, 50, 67 en 83%, de andere 20, 40, 60 en 80%. Een checkpoint ligt
@@ -411,13 +421,18 @@ homepage in Lichting 4.
 - In een tunnel of onder een blok stoot je lopend je hoofd (`physics.js` + `settleWalking` in
   `motion.js`) in plaats van af te gaan; tegen de zijkant ben je nog steeds af.
 - Beeld zonder lezen: meldingen (`toast.js`) zijn een groot plaatje met een woord eronder, in een
-  rij (minstens 0,8 s elk; poorten en checkpoints eerst). Plaatjes in `icons.js` (hartje,
-  gebroken hartje, ruitjes, ster met getal, slot, ▶, ⌂, ⏸, ∞, voortgangsring), handjes in
+  rij (minstens 0,8 s elk; poorten en checkpoints eerst). Plaatjes in `icons.js` (ruitjes, ster met getal, slot, ▶, ⌂, ⏸, ∞, voortgangsring), handjes in
   `hint.js` (tik, vasthouden, tik naar beneden, niet tikken). `tutorial.js`: de eerste keer een
   handje vóór de eerste punt, ring, tunnel en de eerste vlieg- en ondersteboven-poort; bewaard
   in `seen` zodra je er voorbij bent.
-- Pauze (`pause.js`): ⏸ linksboven, Escape of het tabblad weg; ▶ verder (eerst 0,7 s klaarstaan)
-  of ⌂ menu. Eindscherm: na 1,5 s twee grote knoppen, ▶ volgende wereld (na Oefenen: Start) en ⌂ menu. Menu: slotje, voortgangsring of ster per wereld; Start = ▶ + goud ruitje,
+- Geluid (`sound.js`): korte eigen tonen via WebAudio, geen muziek en geen trillen: sprong, landen,
+  botsing, checkpoint, ring, veer, poorten, lampen, 3-2-1 en finish. In de pauze staat het stil. Luidsprekerknop (`sound-button.js`, `sound.css`) onder ⏸ en
+  in de hoek van het menu (op een laag scherm ernaast); de stand staat als `muted` in de opslag.
+- Pauze (`pause.js`): ⏸ linksboven, Escape of het tabblad weg; ▶ verder (eerst 3-2-1)
+  of ⌂ menu. Eindscherm: na 1,5 s twee grote knoppen, ▶ volgende
+  wereld (na Oefenen: Start) en ⌂ menu. ▶ gaat naar de eerstvolgende wereld die nog geen 100% heeft
+  (`nextOpen` in `progress.js`, rondlopend); "Alles gehaald!" met alleen ⌂ komt pas als alle vier op
+  100% staan. Regels van `progress.js`: `node tools/sterrensprong-test.mjs`. Menu: slotje, voortgangsring of ster per wereld; Start = ▶ + goud ruitje,
   Oefenen = ∞ + groen ruitje.
 - Alle werelden zijn altijd open (`open` in `levels.js`, keuze gebruiker 23 nov; het menu kijkt
   naar `unlocked` óf `open`). Na de pauze telt het spel 3-2-1 af (`countdown.js`, 0,8 s per cijfer).
@@ -460,9 +475,12 @@ homepage in Lichting 4.
   Op hoge snelheid geen checkpoint vlak voor torens en trappen (`noCheckpoint`): zonder aanloop
   klopt de sprong daar niet.
 - Nieuw parcours: stukjes in `patterns.js` rekenen met de snelheid, de volgorde staat in
-  `levels.js`. Controleer na een wijziging met een zoeker over `physics.js` (zonder beeld, in
-  Node) of elke wereld én elk checkpoint te halen is; het hulpscript staat niet in de repo.
-- `game.js` spelverloop en toestand · `round.js` één poging (botsen, checkpoints, finish) ·
+  `levels.js`. Controleer na een wijziging aan parcours of regels met
+  `node tools/sterrensprong-zoeker.mjs` (± 2 minuten) of elke wereld én elk checkpoint te halen
+  is. Goed = per wereld `vanaf 0: haalbaar` en `niet haalbaar: geen`, exitcode 0. Eén wereld:
+  de naam erachter.
+- `boot.js` start het spel, of toont zonder WebGL 2 de kaart `#nogl` (lantaarn uit, één zin) ·
+  `game.js` spelverloop en toestand · `round.js` één poging (botsen, checkpoints, finish) ·
   `pause.js` · `physics.js` spelregels (zonder beeld) · `config.js` · `levels.js` +
   `patterns.js` · `view.js` alles in 3D samen · `world.js` renderer, camera, vloer, muur,
   kleurzones · `scenery.js` stad en maan · `obstacles3d.js` + `neon.js` · `boosts3d.js` ringen
