@@ -103,3 +103,35 @@
     gap: 10px;
   }
 }
+
+/* telefoon liggend: de vier knoppen op één rij, zodat de prinsessen vrij blijven */
+@media (max-height: 520px) and (orientation: landscape) {
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .start-stage,
+  .start-panel h2 {
+    display: none;
+  }
+
+  .start-panel {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .pick {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .princess {
+    min-width: 0;
+    padding: 4px;
+    font-size: 15px;
+  }
+
+  .start-buttons {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
