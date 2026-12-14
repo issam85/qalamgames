@@ -314,6 +314,8 @@ https://claude.ai/artifact/PEg7qC9eBYx5Fp4X2mryHq (Kledingkast, Kapper, Het huis
   telefoon liggend: knoppen minstens 44 px, kolommen schuiven), `kapper.css`,
   `bad.css`, `keuken.css`, `winkel.css`, `overlay.css`. Elk scherm is één
   schermhoogte; knoppen altijd in beeld.
+- Testen zonder scherm: `node tools/mijnleven-test.mjs` (keuken, badkamer, winkel, gezin,
+  dag) moet `ok` geven; een nieuwe regel in de losse functies krijgt daar ook een controle.
 - Nieuwe kamer = `roomScreen({...})` bovenaan de module van de kamer, `init…`,
   `show…` en de regel voor "Klaar!" in `rooms.js`, knop `data-room` in het huis, en
   een `<kamer>Day` in `storage.js` voor de sterren. Nieuwe bestanden in `public/` ziet Vite pas
