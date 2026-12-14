@@ -708,7 +708,8 @@ in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outm
   nog vasthoudt telt niet (`screens.js`).
 - Lukt WebGL niet, dan toont `showNoWebgl()` een kaart "Dit spel werkt niet op dit apparaat."
   (proef: Chrome met `--headless --disable-3d-apis --dump-dom`).
-- Regels zonder beeld, te testen in Node: `config.js` (alle getallen), `ball.js` + `collide.js`
+- Regels zonder beeld, te testen in Node: `config.js` (alle getallen; `KEEPER`
+  en `CPU` staan in `config-cpu.js`), `ball.js` + `collide.js`
   (vloer, muren, plafondnet, palen, net vangt de bal), `player.js` + `actions.js` + `kick.js`
   (schothulp buigt alleen een schot dat net naast gaat naar binnen de palen) + `pass.js` +
   `tackle.js`, `keeper.js` + `save.js`, `teams.js` (rollen achter/links/rechts, speler 1 =
