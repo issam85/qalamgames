@@ -38,7 +38,6 @@
   .item .pic { height: 50px; }
   .item { font-size: 11px; }
   .swatches { gap: 5px; }
-  .swatch { width: 26px; height: 26px; border-width: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) { .tap-hand { animation: none; } }

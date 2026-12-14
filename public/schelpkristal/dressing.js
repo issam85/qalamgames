@@ -4,8 +4,9 @@
 // je eerst en koop je dan met schelpen, kristallen en parels (unlock.js). Bij Zwemkleding
 // zie je de prinses in haar burkini en gaat de groene knop naar de zee.
 import { CATS, randomOutfit } from './data.js';
-import { HAIR_CAT, FACE_CAT, changeLook, lookChoices } from './hair-pick.js';
+import { changeLook, lookChoices } from './hair-pick.js';
 import { outfitChoices, catOf } from './outfit-pick.js';
+import { SCREEN_CATS, colorRow } from './dressing-rows.js';
 import { tryNote, boughtNote, buy } from './unlock.js';
 import { princessSvg, swimSvg } from './princess.js';
 import { button, withPicture } from './ui.js';
@@ -22,18 +23,6 @@ const dollEl = document.getElementById('kleed-doll');
 const noteEl = document.getElementById('kleed-note');
 const doneEl = document.getElementById('kleed-done');
 
-// de soorten op het scherm; rows = de rijen uit CATS die erbij horen
-const label = (key) => catOf(key).label;
-const SCREEN_CATS = [
-  { key: 'jurk', label: label('jurk'), rows: ['jurk', 'patroon'] },
-  { key: 'kroon', label: label('kroon'), rows: ['kroon'] },
-  { ...HAIR_CAT, look: true, rows: ['speld'] },
-  { ...FACE_CAT, look: true, rows: [] },
-  { key: 'ketting', label: label('ketting'), rows: ['ketting'] },
-  { key: 'sieraden', label: 'Sieraden', rows: ['oorbellen', 'armband'] },
-  { key: 'schoenen', label: label('schoenen'), rows: ['schoenen'] },
-  { key: 'zwem', label: label('zwem'), rows: ['zwem'] },
-];
 let cat = 'jurk';
 let trial = null; // { key, i }: iets met een slotje dat de prinses even past
 let api = null; // { game, save(), counters(), go(id) }
@@ -79,17 +68,6 @@ function tryItem(key, i) {
     change({ choice: { [key]: i } });
     boughtNote(noteEl, item);
   }, api.go);
-}
-
-function colorRow({ icon, swatches }) {
-  const row = document.createElement('div');
-  row.className = 'color-row';
-  const strip = document.createElement('div');
-  strip.className = 'strip';
-  strip.append(...swatches);
-  row.innerHTML = `<span class="row-ico">${icon}</span>`;
-  row.append(strip);
-  return row;
 }
 
 function render() {

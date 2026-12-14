@@ -58,12 +58,6 @@
     gap: 5px;
     justify-content: center;
   }
-
-  .swatch {
-    width: 28px;
-    height: 28px;
-    border-width: 3px;
-  }
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
@@ -85,12 +79,6 @@
   .item {
     padding: 6px 4px;
     font-size: 13px;
-  }
-
-  .swatch {
-    width: 24px;
-    height: 24px;
-    border-width: 3px;
   }
 
   .btn {
