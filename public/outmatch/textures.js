@@ -41,7 +41,7 @@ export function pitchTexture() {
   ctx.beginPath();
   ctx.arc(w / 2, h / 2, 6, 0, Math.PI * 2);
   ctx.fill();
-  const boxW = (GOAL.halfW + 2.5) * 2 * s, boxD = 4 * s;
+  const boxW = (GOAL.halfW + 2.5) * 2 * s, boxD = 6 * s; // zo ver dat de stip erin ligt
   ctx.strokeRect(10, (h - boxW) / 2, boxD, boxW);
   ctx.strokeRect(w - 10 - boxD, (h - boxW) / 2, boxD, boxW);
   [MATCH.spot * s, w - MATCH.spot * s].forEach((x) => { // de penaltystip, waar de bal ligt

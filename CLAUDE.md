@@ -743,7 +743,7 @@ in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outm
   bewust. Test: `tools/outmatch-test-trucs.mjs`.
 - Penalty's (`shootout.js` volgorde en winnaar, `penalty.js` één penalty, `penalty3d.js`
   doelwit en pijl): 3 per team om en om, daarna tot er een verschil is; stip op 5 m (`MATCH.spot`, ook
-  de getekende stip). Een echte
+  de getekende stip), in een getekend vak van ± 6 m (de keeper pakt de bal tot 4 m, `KEEPER.box`). Een echte
   schutter drukt F of spatie twee keer: richten (pijl heen en weer) en kracht (balk; bijna vol =
   over de lat). Een toets die al ingedrukt was (`kick.held`) of een druk in de eerste 0,3 s telt
   niet, zodat het richten niet wordt overgeslagen. De CPU-keeper gokt een hoek (`guess` per niveau: 0,2 / 0,3 / 0,45); hoek ~75%
