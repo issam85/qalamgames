@@ -111,11 +111,11 @@ export function drawPicked(ctx, walk, cam) {
   });
 }
 
-// een wolkje boven een vriendje met wat het net vond (een schelp of kristal)
-export function drawSay(ctx, f, it, cam) {
+// een wolkje boven een vriendje met wat het aanwijst (dan wipt het) of net vond
+export function drawSay(ctx, f, it, cam, t) {
   if (!it) return;
   const x = f.x - cam;
-  const y = f.y - 250;
+  const y = f.y - 250 + (f.since >= 0 ? Math.sin(t * 6) * 4 : 0);
   ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
   ctx.beginPath();
   ctx.ellipse(x, y, 34, 26, 0, 0, 6.28);

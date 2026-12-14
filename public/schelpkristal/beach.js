@@ -1,7 +1,7 @@
 // Het strand: de prinses loopt in het donker met haar lantaarn en zoekt schelpen en
 // kristallen, samen met haar vrienden (twee prinsen en een prinses, beach-friends.js).
-// Elke tocht liggen er SHELLS schelpen en CRYSTALS kristallen; wat zij of haar
-// vrienden vinden, komt bij de verzameling (game.shells, game.crystals).
+// Elke tocht liggen er SHELLS schelpen en CRYSTALS kristallen; haar vrienden
+// wijzen aan wat ze zien. Wat zij of haar vrienden oprapen, komt bij de verzameling (game.shells, game.crystals).
 import { newWalk, step, snap, left, allFound, WORLD, SHELLS, CRYSTALS } from './beach-world.js';
 import { background, sea, H } from './beach-scene.js';
 import { drawItems, drawDark, drawPrincess, drawPicked, drawSay, drawGoal, S } from './beach-draw.js';
@@ -96,7 +96,7 @@ function tick() {
   drawItems(ctx, walk, cam, true);
   drawDark(ctx, dark, walk, cam, friends);
   drawPicked(ctx, walk, cam);
-  friends.forEach((f) => drawSay(ctx, f, saying(f, walk), cam));
+  friends.forEach((f) => drawSay(ctx, f, saying(f, walk), cam, walk.time));
   frame = requestAnimationFrame(tick);
 }
 

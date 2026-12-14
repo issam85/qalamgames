@@ -600,9 +600,10 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
 - Vrienden op het strand (wens van de leerling): prins Adam, prins Yusuf (`prince.js`:
   kort haar, tuniek, lange broek, laarzen, cape, kroontje; zelfde gezicht zonder wimpers)
   en de eerste prinses die je zelf niet bent, in een paarse glitterjurk. Elk met een
-  lantaarn. Ze zoeken samen (wat zij vinden telt mee), lopen langzamer (95) en rusten 4 s
-  na een vondst; wat ze vonden staat als plaatje in een wolkje. Alleen vrienden: alles in ±42 s.
-  `beach-friends.js` regels · tekenen in `beach.js` en `drawSay()` in `beach-draw.js`.
+  lantaarn. Ze zoeken samen (wat zij vinden telt mee), lopen langzamer (95) en
+  wijzen aan wat ze zien: ze blijven erbij staan met een wippend wolkje, en raapt de prinses het
+  niet binnen 8 s op, dan doen ze het zelf en rusten ze 4 s. Wie niets doet, is na ± 80 s klaar.
+  Proef: `tools/schelpkristal-test-vrienden.mjs`. `beach-friends.js` regels · tekenen in `beach.js` en `drawSay()` in `beach-draw.js`.
 - Voor kinderen die (nog) niet lezen (stap 1 van 4, nov 2026): overal een plaatje met het woord
   klein eronder. Beginscherm, Klaar, Verras me en Terug krijgen een icoon (`pictures.js`,
   `decorate()`); de soorten een icoon (`CAT_ICONS`); elk ding een kleine tekening uit de prinses
