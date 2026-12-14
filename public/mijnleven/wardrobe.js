@@ -11,11 +11,14 @@ const itemsEl = document.getElementById('kast-items');
 const swatchesEl = document.getElementById('kast-swatches');
 const titleEl = document.getElementById('kast-title');
 const dollEl = document.getElementById('kast-doll');
+const undoEl = document.getElementById('kast-undo');
 
 let cat = CATS[0].key;
 let api = null; // { getOutfit(), setOutfit(outfit), getMakeup(), getOwned() }
+let before = null; // de outfit van vóór "Verras me!", zolang je terug kunt
 
 function change(patch) {
+  before = null;
   const outfit = api.getOutfit();
   api.setOutfit({
     choice: { ...outfit.choice, ...(patch.choice || {}) },
@@ -41,18 +44,26 @@ function render() {
   swatchesEl.replaceChildren(...SWATCHES.map(([hex, name]) => swatch(
     hex, name, outfit.color[cat] === hex, () => change({ color: { [cat]: hex } }),
   )));
+  undoEl.hidden = !before;
   renderDoll(dollEl, outfit, api.getMakeup());
 }
 
 export function initWardrobe(wardrobeApi) {
   api = wardrobeApi;
   document.getElementById('kast-surprise').addEventListener('click', () => {
+    before = api.getOutfit();
     api.setOutfit(randomOutfit(api.getOwned()));
+    render();
+  });
+  undoEl.addEventListener('click', () => {
+    api.setOutfit(before);
+    before = null;
     render();
   });
 }
 
 // bij het openen van de kast
 export function showWardrobe() {
+  before = null;
   render();
 }

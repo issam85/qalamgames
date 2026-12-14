@@ -194,7 +194,8 @@ https://claude.ai/artifact/PEg7qC9eBYx5Fp4X2mryHq (Kledingkast, Kapper, Het huis
     lippenstift, blush en oogschaduw, elk 5 kleuren (kleur kiezen of op het gezicht
     tikken), watje = eraf. Make-up blijft zitten in het huis, de kast, op de foto en
     bij de kapper. "Klaar!" kan pas na douchen en tanden poetsen; elke dag opnieuw.
-  - Kledingkast: 6 categorieën × 6 soorten × 8 kleuren, "Verras me!" en "Foto" (PNG
+  - Kledingkast: 6 categorieën × 6 soorten × 8 kleuren, "Verras me!" (met
+    daarna "Terug" naar de vorige outfit, tot je zelf iets kiest) en "Foto" (PNG
     720×960; kan het apparaat delen, dan deelt Opslaan, in een WebView-app (`; wv)`)
     staat er "Vraag een grote mens om een schermafbeelding"). Sieraden combineer je:
     `choice.sieraden` is een lijst (`[]` = Geen), hooguit één ketting (`NECKLACES`,

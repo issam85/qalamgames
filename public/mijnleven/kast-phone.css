@@ -31,6 +31,11 @@
     display: none;
   }
 
+  /* de kop is weg: zonder Terug neemt de rij ook geen ruimte in */
+  .title-row {
+    display: contents;
+  }
+
   .items {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;

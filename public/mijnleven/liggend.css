@@ -108,6 +108,10 @@
     display: none;
   }
 
+  .title-row {
+    display: contents;
+  }
+
   .kast-buttons {
     position: sticky;
     bottom: 0;
