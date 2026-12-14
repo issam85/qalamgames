@@ -398,7 +398,10 @@ homepage in Lichting 4.
   handje vóór de eerste punt, ring, tunnel en de eerste vlieg- en ondersteboven-poort; bewaard
   in `seen` zodra je er voorbij bent.
 - Pauze (`pause.js`): ⏸ linksboven, Escape of het tabblad weg; ▶ verder (eerst 0,7 s klaarstaan)
-  of ⌂ menu. Eindscherm: na 1,5 s twee grote knoppen, ▶ volgende wereld (na Oefenen: Start) en ⌂ menu. Menu: slotje, voortgangsring of ster per wereld; Start = ▶ + goud ruitje,
+  of ⌂ menu. Eindscherm: na 1,5 s twee grote knoppen, ▶ volgende
+  wereld (na Oefenen: Start) en ⌂ menu. ▶ gaat naar de eerstvolgende wereld die nog geen 100% heeft
+  (`nextOpen` in `progress.js`, rondlopend); "Alles gehaald!" met alleen ⌂ komt pas als alle vier op
+  100% staan. Regels van `progress.js`: `node tools/sterrensprong-test.mjs`. Menu: slotje, voortgangsring of ster per wereld; Start = ▶ + goud ruitje,
   Oefenen = ∞ + groen ruitje.
 - Alle werelden zijn altijd open (`open` in `levels.js`, keuze gebruiker 23 nov; het menu kijkt
   naar `unlocked` óf `open`). Na de pauze telt het spel 3-2-1 af (`countdown.js`, 0,8 s per cijfer).

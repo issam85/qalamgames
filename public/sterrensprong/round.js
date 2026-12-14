@@ -2,7 +2,7 @@
 import { PHYS, DEATH_PAUSE } from './config.js';
 import { WORLDS } from './levels.js';
 import { stepRun } from './physics.js';
-import { recordPercent, completeWorld } from './progress.js';
+import { recordPercent, completeWorld, nextOpen } from './progress.js';
 import { percentOf, showWorldDone, flash } from './hud.js';
 import { showToast } from './toast.js';
 import { ICONS, starWith } from './icons.js';
@@ -16,7 +16,7 @@ export function createRound(g, { input, view, tries, progress, clearRun }) {
     g.mode = 'won';
     g.pause = WIN_PAUSE;
     if (!tries.practice) completeWorld(progress, g.level, g.worldIndex, WORLDS.length, tries.count);
-    showWorldDone(g.level, WORLDS[g.worldIndex + 1], tries.practice, tries.count);
+    showWorldDone(g.level, nextOpen(progress, WORLDS, g.worldIndex), tries.practice, tries.count);
   }
 
   function crash() {

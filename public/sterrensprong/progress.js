@@ -18,6 +18,15 @@ export const bestOf = (progress, level) => Number(progress.best[level.name]) || 
 // in hoeveel pogingen gehaald (0 = nog niet)
 export const attemptsOf = (progress, level) => Number(progress.attempts[level.name]) || 0;
 
+// de eerste wereld na deze (rondlopend) die nog geen 100% heeft; null = alles gehaald
+export function nextOpen(progress, worlds, index) {
+  for (let i = 1; i < worlds.length; i++) {
+    const level = worlds[(index + i) % worlds.length];
+    if (bestOf(progress, level) < 100) return level;
+  }
+  return null;
+}
+
 // geeft true terug bij een nieuw record
 export function recordPercent(progress, level, percent) {
   if (percent <= bestOf(progress, level)) return false;

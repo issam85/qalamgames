@@ -75,7 +75,7 @@ function backToMenu() {
 }
 
 const round = createRound(g, { input, view, tries, progress, clearRun });
-const pauser = createPause(g, { input, tries, play, backToMenu, loadLevel });
+const pauser = createPause(g, { input, tries, progress, play, backToMenu, loadLevel });
 
 // een tik naast het menu start niets: alleen het toetsenbord of de knoppen
 function onPress(source) {
