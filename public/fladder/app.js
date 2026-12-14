@@ -18,6 +18,7 @@ let mode = 'menu'; // menu, play, pause, end
 let endAt = 0;
 let overFor = 0; // seconden sinds het landen
 let best = loadBest();
+let bestBefore = 0; // beste score toen dit potje begon
 
 function fit() {
   const scale = Math.max(0.1, Math.min(innerWidth / world.w, innerHeight / world.h));
@@ -40,20 +41,25 @@ function newWorld() {
 
 function startGame() {
   unlockSound();
+  bestBefore = best;
   newWorld();
   mode = 'play';
   show(null);
 }
 
+// Bewaart een record meteen, ook als het potje niet wordt uitgespeeld.
+function keepBest() {
+  if (!world || world.score <= best) return;
+  best = world.score;
+  saveBest(best);
+}
+
 function endGame() {
   mode = 'end';
   endAt = performance.now();
-  const record = world.score > best;
-  if (record) {
-    best = world.score;
-    saveBest(best);
-    sound.record();
-  }
+  const record = world.score > bestBefore;
+  keepBest();
+  if (record) sound.record();
   showEnd(world.score, best, record);
 }
 
@@ -70,6 +76,7 @@ function resume() {
 }
 
 function toMenu() {
+  keepBest();
   newWorld();
   mode = 'menu';
   showMenu(best);
@@ -131,8 +138,11 @@ bindControls({
 bindButtons({ start: startGame, again: startGame, menu: toMenu, resume, pause });
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') pause();
+  if (document.visibilityState !== 'hidden') return;
+  keepBest();
+  pause();
 });
+addEventListener('pagehide', keepBest);
 addEventListener('resize', () => (mode === 'menu' ? newWorld() : fit()));
 
 toMenu();
