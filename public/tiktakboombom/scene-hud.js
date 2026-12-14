@@ -81,7 +81,7 @@ export function drawBanners(c, v, g, touch) {
     banner(c, v, `Ronde ${g.round}`, touch ? 'Tik zodra de bom bij je is!' : 'Klaar om door te geven?', '#ffd43b');
   } else if (g.phase === 'boom') {
     const p = g.players[g.loser];
-    const small = `${p.name} hield de bom vast!`;
+    const small = g.air ? `${p.name} kreeg hem te laat!` : `${p.name} hield de bom vast!`;
     banner(c, v, 'BOEM!', small, '#ff7043');
     // het uitgevallen kind, met roet, links naast de tekst
     const half = Math.max(c.measureText(small).width / 2, 120);

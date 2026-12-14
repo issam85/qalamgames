@@ -5,6 +5,7 @@ const BOOM = 2.6;
 
 export function explode(g) {
   // Ontploft hij in de lucht, dan is de ontvanger de pineut: doorgeven is doorgeven.
+  g.air = Boolean(g.flight);
   const loser = g.flight ? g.flight.to : g.holder;
   g.flight = null;
   g.holder = loser;

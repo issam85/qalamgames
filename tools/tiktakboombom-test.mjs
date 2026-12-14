@@ -100,5 +100,16 @@ function play(g, seconds) {
   check('vangen geeft één plopje', lands.length === 1 && lands[0].who === 1);
 }
 
+// 6. een knal in de lucht: de ontvanger ligt eruit, en dat staat er ook
+for (const air of [true, false]) {
+  const { g } = setup(2);
+  Object.assign(g, { phase: 'play', holder: 0 });
+  if (air) press(g, 0);
+  const to = air ? g.flight.to : 0;
+  g.elapsed = g.fuse;
+  step(g, 0.016);
+  check(air ? 'knal in de lucht: de ontvanger' : 'knal in je handen: jijzelf', g.air === air && g.loser === to);
+}
+
 console.log(failed ? `\n${failed} test(s) mislukt` : '\nAlles groen');
 if (failed) throw new Error('tests mislukt');
