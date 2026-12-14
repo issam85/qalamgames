@@ -1,5 +1,8 @@
 // Effecten: "+1" bij een punt, sterretjes, veertjes bij een botsing.
 
+// Staat "minder beweging" aan op het apparaat: geen flits en geen schuddend scherm.
+const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export function createFx() {
   return { items: [], flash: 0, shake: 0 };
 }
@@ -13,8 +16,8 @@ export function addPoint(fx, x, y) {
 }
 
 export function addCrash(fx, x, y) {
-  fx.flash = 1;
-  fx.shake = 0.35;
+  fx.flash = calm ? 0 : 1;
+  fx.shake = calm ? 0 : 0.35;
   for (let i = 0; i < 9; i++) {
     fx.items.push({
       kind: 'feather', x, y, vx: (Math.random() - 0.5) * 220, vy: -Math.random() * 200,
