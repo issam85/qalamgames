@@ -8,6 +8,7 @@ import { drawName, drawKeyPrompt, drawWait, drawTikTak, drawTopBar, drawBanners 
 const LANDSCAPE = { w: 960, h: 540, cx: 480, cy: 332, rx: 318, ry: 152 };
 const PORTRAIT = { w: 540, h: 860, cx: 270, cy: 500, rx: 176, ry: 268 };
 const CHEST = 44;
+const SEAT = Math.PI / 3; // zes plekken in de kring
 
 export function createScene(keyGlyph, keyName) {
   let view = LANDSCAPE;
@@ -18,11 +19,15 @@ export function createScene(keyGlyph, keyName) {
   const seated = (g) => g.players.map((_, i) => i).filter((i) => inCircle(g, i));
   const pos = (i) => ellipsePoint(view, angles[i] ?? 0);
 
+  // Met 2 of meer spelers houdt iedereen zijn plek (wie eruit ligt laat een gat), dan hoef
+  // je je poppetje niet te zoeken. Alleen: de kring sluit zich weer.
   function targets(g) {
     const list = seated(g);
     const base = -Math.PI / 2 - (g.humans >= 2 ? Math.PI / 3 : 0);
     const map = {};
-    list.forEach((i, k) => { map[i] = base + (k * Math.PI * 2) / list.length; });
+    list.forEach((i, k) => {
+      map[i] = g.humans >= 2 ? base + i * SEAT : base + (k * Math.PI * 2) / list.length;
+    });
     return map;
   }
 

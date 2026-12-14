@@ -35,6 +35,8 @@ const settle = (scene, g) => { for (let i = 0; i < 60; i++) scene.update(g, 0.05
   expectWrong('tik in het midden telt niet', scene.nearestHuman(g, 480, 324) === -1, 7);
   g.players[0].out = true;
   settle(scene, g);
+  const now = scene.pos(2);
+  check('speler 2 houdt zijn plek als speler 1 eruit ligt', Math.hypot(now.x - p2.x, now.y - p2.y) < 0.01);
   expectWrong('tik op de plek van wie eruit ligt', scene.nearestHuman(g, p0.x, p0.y - 44) === -1, 7);
 }
 

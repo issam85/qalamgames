@@ -354,7 +354,8 @@ bordspel, daarom heet dit spel Tiktak Boom Bom. Maker voorlopig "Al Qalam kids".
   startscherm, de kring waar je tikt (grijs als het niet jouw beurt is) en de stand op het
   eindscherm. ← of Escape = pauze (Verder / Spelers kiezen); de geluidsknop staat alleen in
   menu, pauze en eindscherm. De bom gaat met de klok mee; wie onderaan staat, ziet hem dus
-  naar links gaan (pijlen op de grond).
+  naar links gaan (pijlen op de grond). Met 2 of meer spelers houdt iedereen zijn plek: wie
+  eruit ligt laat een gat; alleen spelen: de kring sluit zich.
 - Lont 12–30 s, knippert steeds sneller. Druk je terwijl de bom nog naar je toe vliegt, dan
   valt hij (0,8 s kwijt); in de laatste 0,16 s van de vlucht telt een druk al als goed. Ontploft hij in de lucht, dan ligt de ontvanger eruit. Het spel
   stopt zodra er één over is of geen enkele speler meer meedoet.
