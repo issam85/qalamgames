@@ -14,6 +14,7 @@ import { createTutorial } from './tutorial.js';
 import { createRound } from './round.js';
 import { createPause } from './pause.js';
 import { showCount } from './countdown.js';
+import './sound-button.js';
 
 const view = createView(document.getElementById('view'));
 const input = createInput(onPress);

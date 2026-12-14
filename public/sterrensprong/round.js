@@ -6,6 +6,7 @@ import { recordPercent, completeWorld, nextOpen } from './progress.js';
 import { percentOf, showWorldDone, flash } from './hud.js';
 import { showToast } from './toast.js';
 import { ICONS, starWith } from './icons.js';
+import { sound } from './sound.js';
 
 const WIN_PAUSE = 1.5; // eerst even kijken; daarna werken de knoppen
 export const RESPAWN_PAUSE = 0.7; // even klaarstaan op het checkpoint
@@ -23,6 +24,7 @@ export function createRound(g, { input, view, tries, progress, clearRun }) {
     g.mode = 'dead';
     g.pause = DEATH_PAUSE;
     view.crash(g.run);
+    sound.crash();
     flash();
     const percent = percentOf(g.run);
     if (!tries.practice && recordPercent(progress, g.level, percent)) showToast('Nieuw record', starWith(percent));
@@ -39,6 +41,7 @@ export function createRound(g, { input, view, tries, progress, clearRun }) {
   function passCheckpoint() {
     if (!tries.pass(g.run.x)) return;
     view.checkpoint(g.run);
+    sound.checkpoint();
     if (!tries.practice) showToast('Checkpoint', ICONS.gold, true);
   }
 

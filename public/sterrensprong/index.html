@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="menu.css">
   <link rel="stylesheet" href="overlay.css">
+  <link rel="stylesheet" href="sound.css">
 <!-- qalam-seo -->
   <meta name="description" content="Speel Sterrensprong — spring met je eigen lantaarn door een 3D-nachtstad en haal alle werelden tot 100%. Een zelfbedacht spel van leerlingen van basisschool Al Qalam in Gouda. Gratis online te spelen." />
   <meta name="keywords" content="Sterrensprong, springspel, 3D, lantaarn, spel, game, Al Qalam, basisschool Gouda, Qalam Games" />
@@ -41,6 +42,7 @@
     <div class="hud-row"><span id="percent">0%</span><span id="attempt">Poging 1</span></div>
   </div>
   <button id="pause" class="pill" type="button" aria-label="Pauze" title="Pauze"></button>
+  <button id="sound" class="pill sound" type="button" aria-label="Geluid aan/uit" title="Geluid aan/uit"></button>
   <div id="toast" role="status"></div>
   <div id="count" class="count" aria-live="assertive" hidden></div>
   <div id="hint" class="hint" hidden></div>
@@ -65,6 +67,7 @@
   </div>
   <section id="menu" class="menu" hidden>
     <h1>Sterrensprong</h1>
+    <button class="sound menu-sound" type="button" aria-label="Geluid aan/uit" title="Geluid aan/uit"></button>
     <div class="menu-scroll">
       <h2>Wereld</h2>
       <div id="worlds" class="worlds"></div>

@@ -3,6 +3,7 @@
 import { WORLDS } from './levels.js';
 import { showPause, hideOverlay } from './hud.js';
 import { nextOpen } from './progress.js';
+import { suspendSound, resumeSound } from './sound.js';
 import { COUNTDOWN } from './countdown.js';
 
 const $ = (id) => document.getElementById(id);
@@ -13,10 +14,12 @@ export function createPause(g, { input, tries, progress, play, backToMenu, loadL
     g.resumeTo = g.mode;
     g.mode = 'paused';
     showPause();
+    suspendSound();
   }
 
   function resume() {
     hideOverlay();
+    resumeSound();
     input.requireRelease();
     input.takePress();
     if (g.resumeTo === 'dead') {
@@ -41,7 +44,10 @@ export function createPause(g, { input, tries, progress, play, backToMenu, loadL
 
   $('pause').addEventListener('click', pauseGame);
   $('overlay-go').addEventListener('click', goOn);
-  $('overlay-menu').addEventListener('click', backToMenu);
+  $('overlay-menu').addEventListener('click', () => {
+    resumeSound();
+    backToMenu();
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pauseGame();
   });

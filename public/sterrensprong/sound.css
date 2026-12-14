@@ -1,0 +1,26 @@
+/* luidspreker: tijdens het spelen onder de pauzeknop, in het menu in de hoek van de kaart */
+#sound { top: calc(max(10px, env(safe-area-inset-top)) + 60px); }
+.sound:focus-visible { outline: 3px solid #1565c0; outline-offset: 2px; }
+.menu-sound {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1edff;
+  color: #2a1a66;
+  cursor: pointer;
+}
+.menu-sound svg { width: 100%; height: 100%; display: block; }
+
+/* laag scherm: zonder titel is er in de kaart geen plek, dan ernaast (staand: erboven) */
+@media (max-height: 460px) {
+  .menu-sound { top: 0; right: -52px; }
+}
+
+@media (max-height: 460px) and (max-aspect-ratio: 105/100) {
+  .menu-sound { top: -52px; right: 0; }
+}

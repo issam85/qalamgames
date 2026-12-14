@@ -15,6 +15,10 @@ export const ICONS = {
   home: svg(`<path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M6 11v9h4.5v-5h3v5H18v-9" fill="currentColor"/>`),
   pause: svg('<rect x="6" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor"/>'),
+  soundOn: svg(`<path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/>
+    <path d="M16 8.5a5 5 0 0 1 0 7M18.6 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`),
+  soundOff: svg(`<path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/>
+    <path d="m16 9 5.5 6M21.5 9 16 15" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linecap="round"/>`),
   infinity: svg(`<path d="M7 8.5c-2 0-3.5 1.6-3.5 3.5S5 15.5 7 15.5c3.5 0 6.5-7 10-7 2 0 3.5 1.6 3.5 3.5S19 15.5 17 15.5c-3.5 0-6.5-7-10-7z"
     fill="none" stroke="currentColor" stroke-width="2.4"/>`),
 };
