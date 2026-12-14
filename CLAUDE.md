@@ -617,8 +617,10 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
     het goede op (`neededAt()`); schoon = de knop naar het kleedhokje klopt.
   - Tikken op de prinses (`doll-touch.js`, `zoneAt()`): naast haar = niets, gezicht = Gezicht,
     oor of pols = Sieraden. Geluid gaat aan bij de eerste tik (`sound.js`).
-  - CSS: `kleed-fit.css` (maten, kleurrijen, liggend alleen iconen), `extra.css` (terugknop,
-    meldingen, douche-knipperen, eindschermen). Gemeten en (nog) niet nodig: de douche en het
+  - CSS: `start.css` (beginscherm), `kleed.css` en `kleed-phone.css` (kleedhokje, ook de
+    indeling van de douche), `kleed-fit.css` (maten, kleurrijen, liggend alleen iconen),
+    `strand.css` (strand, zee en eindkaart), `douche.css`, `extra.css` (niets te selecteren bij
+    lang drukken, terugknop, meldingen, douche-knipperen, eindschermen). Gemeten en (nog) niet nodig: de douche en het
     kleedhokje sneller tekenen (< 1 ms per beweging, < 10 ms per tik op een laptop).
 - Let op: `requestAnimationFrame` geeft in de browser van de app geen tijd mee, en een
   verborgen browserpaneel tekent alleen bij een schermafdruk. Meet de tijd zelf met

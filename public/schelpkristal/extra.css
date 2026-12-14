@@ -1,6 +1,15 @@
 /* De terugknop linksboven, meldingen in plaatjes (passen en kopen), de knipperende
    douchespullen, het eindscherm met grote iconen en de voortgang met iconen. */
 
+/* lang drukken: geen blauwe selectie en geen kopieermenu over het spel */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
 .back-btn {
   position: fixed;
   z-index: 6;
