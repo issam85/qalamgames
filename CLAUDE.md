@@ -363,6 +363,8 @@ bordspel, daarom heet dit spel Tiktak Boom Bom. Maker voorlopig "Al Qalam kids".
   `scene.js` + `scene-bg.js` + `scene-hud.js` · `kid.js` · `bomb.js` · `fx.js` · `sound.js` ·
   `input.js` · `presses.js` (toets of tik → speler, kring) · `menu.js` (startscherm,
   eindscherm, geluidsknop) · `app.js` · `controls.css`. Thumbnail en deelbeeld zijn gemaakt uit de eigen tekeningen.
+- Controle zonder beeld: `node tools/tiktakboombom-test.mjs` (regels, tikken, geluid) en
+  `node tools/tiktakboombom-sim.mjs` (4000 potjes: duur, wachttijd, winkans).
 
 ## Sterrensprong (nieuw spel, november 2026)
 
