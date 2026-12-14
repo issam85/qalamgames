@@ -55,6 +55,7 @@ function show(id, arg) {
   counters();
   backFor(id);
   SHOW[id](arg);
+  if (id === 'screen-start') document.getElementById('to-strand').focus(); // spatie of Enter begint
 }
 
 // plaatjes op de knoppen, voor wie nog niet leest

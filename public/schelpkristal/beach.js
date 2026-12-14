@@ -10,6 +10,7 @@ import { beachInput } from './beach-input.js';
 import { princessSvg } from './princess.js';
 import { sprite, makeCrew, pixelRatio } from './sprites.js';
 import { countPart } from './pictures.js';
+import { showEnd } from './end-card.js';
 import { HAND } from './icons.js';
 import { ting } from './sound.js';
 
@@ -47,7 +48,7 @@ function collect(found) {
   progress();
   const w = walk;
   // alleen als dit nog dezelfde tocht is (niet na "Nog een keer")
-  if (allFound(walk)) setTimeout(() => { if (walk === w) endEl.hidden = false; }, 900);
+  if (allFound(walk)) setTimeout(() => { if (walk === w) showEnd(endEl); }, 900);
 }
 
 function progress() {
@@ -77,6 +78,7 @@ function tick() {
     if (input.goal() && !walk.moving) input.clearGoal(); // aangekomen (of vast)
     collect(friendsStep(friends, walk, dt, walk.time));
   } else {
+    hand.hidden = true; // niet over de eindkaart heen
     walk.time += dt;
     friendsStep(friends, walk, dt, walk.time);
   }

@@ -9,6 +9,7 @@ import { drawGoal } from './beach-draw.js';
 import { swimSvg } from './princess.js';
 import { sprite as toSprite, pixelRatio } from './sprites.js';
 import { countPart } from './pictures.js';
+import { showEnd } from './end-card.js';
 import { ting } from './sound.js';
 
 const canvas = document.getElementById('zee-canvas');
@@ -72,7 +73,7 @@ function tick() {
       progress();
       const s = swim;
       // alleen als dit nog dezelfde duik is (niet na "Nog een keer")
-      if (!pearlsLeft(swim)) setTimeout(() => { if (swim === s) endEl.hidden = false; }, 900);
+      if (!pearlsLeft(swim)) setTimeout(() => { if (swim === s) showEnd(endEl); }, 900);
     }
   } else {
     swim.time += dt;
