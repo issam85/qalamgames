@@ -7,6 +7,7 @@ import { showStart, showEnd, showNoWebgl } from './screens.js';
 import { setHumans } from './teams.js';
 import { setTouchPlayers } from './touch.js';
 import { keysLine } from './help.js';
+import { play } from './sound.js';
 
 const match = createMatch({ level: 'easy' }); // de bots zijn te snel op normaal; kiezen komt in het menu
 const input = createInput();
@@ -30,11 +31,13 @@ function start(count = humans.length) {
   document.querySelector('.scoreboard .home').textContent = count > 1 ? 'Wij' : 'Jij';
   resetMatch(match);
   showToast('Aftrap!');
+  play({ type: 'start' });
 }
 
 const PENALTY_TEXT = { goal: 'Raak!', save: 'Gestopt!', mis: 'Mis!' };
 
 function onEvent(e) {
+  play(e);
   if (e.type === 'goal') showGoal(e.team === 0 ? 'GOAL!' : 'Tegengoal…');
   else if (e.type === 'save') showToast(e.caught ? 'Gevangen!' : 'Gered!');
   else if (e.type === 'injury') showToast(`+${e.extra} seconden blessuretijd`, 1800);

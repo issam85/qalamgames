@@ -658,7 +658,7 @@ in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outm
   de homepage (eerder dan gepland, op verzoek van de gebruiker live gezet) en 5 (twee spelers,
   tablet en telefoon, zie hieronder). Nog te doen: 6 menu (moeilijkheid kiezen,
   teamnaam, namen en nummers; nu altijd Makkelijk, namen vast in `teams.js`), 7 toernooi en
-  training, 8 geluid en afwerking.
+  training, 8 afwerking (het geluid is klaar).
 - Wensen van de ontwerper (een leerling, 23 nov): het moet makkelijker ("als je Shift drukt is
   het al te laat"), trucs (klaar, zie hieronder), en een eigen team zoals in FC: munten verdienen
   (winst 300, verlies 50) en packs kopen (goud 1200, brons goedkoper; alleen munten uit het spel,
@@ -706,6 +706,10 @@ in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outm
   gezet in `start()`, gelezen in `doActions`). De grote knop heeft de focus; een andere knop met
   focus doet zijn eigen ding. Het eindscherm reageert de eerste 0,7 s niet, en een toets die je
   nog vasthoudt telt niet (`screens.js`).
+- Geluid (`sound.js`, WebAudio, geen bestanden en geen muziek): `play(e)` kiest op `e.type`; trap,
+  muur en stuit klinken harder naarmate de bal sneller gaat, hetzelfde geluid hooguit één keer per
+  60 ms. Fluit bij aftrap en eindsignaal, publiek bij een doelpunt (lager bij een tegengoal).
+  De `AudioContext` ontstaat pas bij de eerste klik, toets of tik. Nieuw geluid = regel in `SOUNDS`.
 - Lukt WebGL niet, dan toont `showNoWebgl()` een kaart "Dit spel werkt niet op dit apparaat."
   (proef: Chrome met `--headless --disable-3d-apis --dump-dom`).
 - Regels zonder beeld, te testen in Node: `config.js` (alle getallen; `KEEPER`
