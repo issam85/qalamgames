@@ -140,6 +140,7 @@ bindInput(stage, {
   onTap: presses.onTap,
   onEscape: () => (paused ? resume() : pause()),
   onActivity: unlockSound,
+  onSwitch: () => choosePlayers(humans),
 });
 addEventListener('resize', fit);
 fit();
