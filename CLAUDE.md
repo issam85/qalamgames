@@ -728,6 +728,10 @@ in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outm
   niveau in `CPU.levels`: trager denken en lopen, minder tackles, en `calm` = zo lang laat de CPU
   een echte speler met rust nadat die de bal heeft aangenomen (1,2 / 0,4 / 0 s; `ball.ownTime`).
   Bal vasthouden tegen de bots: makkelijk ~5,6 s, normaal ~2,9 s.
+- Schothulp (`aimAt()` in `kick.js`): een schot dat naast het doel zou gaan, buigt naar binnen de
+  paal. Echte spelers krijgen meer hulp (`SHOT.help`, gezet in `setHumans()`): 70 cm binnen de
+  paal, tegen de keeper op Makkelijk 40% raak in plaats van 20%. CPU's niet, en een schot naar de
+  zijrand blijft een kaatsbal. Meten: `tools/outmatch-meet-schothulp.mjs`.
 - Trucs (`tricks.js`, getallen in `TRICK`): schiet je de bal hard tegen de rand (`ball.rebound`,
   gezet in `collide.js`) en neem je hem binnen 2 s zelf weer aan, dan begint de flip reset (3 s).
   Schiet je dan, dan krijg je een krulschot: 15% harder, eerst 0,26 rad naar buiten en per

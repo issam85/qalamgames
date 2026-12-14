@@ -4,18 +4,20 @@ import { curl, airLift } from './tricks.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
-// een schot dat net naast zou gaan, buigt een beetje naar binnen de palen (nooit naar het midden)
+// een schot dat net naast zou gaan, buigt een beetje naar binnen de palen (nooit naar het midden);
+// echte spelers (player.help) krijgen meer hulp, maar een schot naar de zijrand blijft een kaatsbal
 export function aimAt(player, ball, angle) {
   const dirX = Math.cos(angle);
   if (dirX * player.attack < 0.2) return angle;
   const goalX = player.attack * FIELD.halfL;
   const zHit = ball.pos.z - Math.sin(angle) * ((goalX - ball.pos.x) / dirX);
-  const inside = GOAL.halfW - SHOT.inside;
-  if (Math.abs(zHit) <= inside) return angle;
-  const toPost = Math.atan2(-(Math.sign(zHit) * inside - ball.pos.z), goalX - ball.pos.x);
+  if (Math.abs(zHit) <= GOAL.halfW - SHOT.inside) return angle;
+  if (player.help && Math.abs(zHit) > FIELD.halfW) return angle;
+  const help = player.help || { cone: SHOT.assistCone, assist: SHOT.assist, inside: SHOT.inside };
+  const toPost = Math.atan2(-(Math.sign(zHit) * (GOAL.halfW - help.inside) - ball.pos.z), goalX - ball.pos.x);
   const off = wrap(toPost - angle);
-  if (Math.abs(off) > SHOT.assistCone) return angle;
-  return angle + off * SHOT.assist;
+  if (Math.abs(off) > help.cone) return angle;
+  return angle + off * help.assist;
 }
 
 // afstand van de voeten (vlak voor de speler) tot de bal

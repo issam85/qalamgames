@@ -1,5 +1,5 @@
 // Twee teams van drie veldspelers met een vaste rol, de aftrap en spelers die niet door elkaar lopen.
-import { CPU, PLAYER, KEEPER } from './config.js';
+import { CPU, PLAYER, KEEPER, SHOT } from './config.js';
 import { createPlayer, placePlayer } from './player.js';
 
 // humans: ids van de echte spelers in team 0, bv. ['p1'] (of [] voor CPU tegen CPU)
@@ -23,7 +23,8 @@ export function setHumans(players, humans) {
   players.filter((p) => p.team === 0).forEach((p) => {
     const id = humans[SLOT[p.role]];
     const name = humans.length > 1 && id ? `Speler ${id.slice(1)}` : p.cpuName;
-    Object.assign(p, { id: id || p.cpuId, cpu: !id, name, held: {}, brain: null, callTime: 0 });
+    const help = id ? SHOT.help : null; // schothulp, zie aimAt() in kick.js
+    Object.assign(p, { id: id || p.cpuId, cpu: !id, help, name, held: {}, brain: null, callTime: 0 });
   });
 }
 

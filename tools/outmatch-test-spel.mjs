@@ -1,5 +1,7 @@
 // Test spelers en keeper van OutMatch zonder beeld: node tools/outmatch-test-spel.mjs
-import { FIELD, STEP } from '../public/outmatch/config.js';
+import { FIELD, STEP, SHOT } from '../public/outmatch/config.js';
+import { stepBall, goalSide } from '../public/outmatch/ball.js';
+import { aimAt, kick } from '../public/outmatch/kick.js';
 import { createMatch as fullMatch, kickOff, stepMatch } from '../public/outmatch/rules.js';
 
 // alleen speler 1 en de keepers, zonder CPU-veldspelers
@@ -124,6 +126,24 @@ const normal = rate(80, mid);
 const tough = rate(80, () => shootFrom(4 + Math.random() * 4, (Math.random() - 0.5) * 8, (Math.random() - 0.5) * 4.4, 0.5 + Math.random() * 0.5, 'hard'));
 check('makkelijk > normaal > lastig (doelpunten)', easy.goal > normal.goal && normal.goal > tough.goal,
   `${easy.goal} / ${normal.goal} / ${tough.goal} van 80`);
+
+// 7b. schothulp voor echte spelers: schuin naast wordt raak, een kaatsbal via de zijrand blijft
+function aimed(x, z, angle, help) {
+  const match = createMatch();
+  const me = withBall(match, x, z, angle);
+  me.help = help;
+  match.keepers.forEach((k) => { k.pos.z = 8; }); // uit de weg
+  const before = aimAt(me, match.ball, angle);
+  kick(me, match.ball, 0.5, []);
+  for (let i = 0; i < 2 / STEP; i++) {
+    stepBall(match.ball, STEP, []);
+    if (goalSide(match.ball)) return { angle: before, goal: true };
+  }
+  return { angle: before, goal: false };
+}
+check('een echte speler krijgt schothulp, een CPU niet', fullMatch().players.every((p) => Boolean(p.help) === !p.cpu));
+check('schot naast het doel: met hulp raak, zonder niet', aimed(8, 5, 0, SHOT.help).goal && !aimed(8, 5, 0, null).goal);
+check('schot naar de zijrand blijft zoals het is', aimed(0, 6, -Math.PI / 4, SHOT.help).angle === -Math.PI / 4);
 
 // 8. keeper pakt een losse bal in zijn gebied en gooit hem weer uit
 const km = createMatch();

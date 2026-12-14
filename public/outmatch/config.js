@@ -62,6 +62,7 @@ export const SHOT = {
   assist: 0.6, // deel van de hoek naar binnen de palen dat wordt bijgestuurd
   assistCone: 0.35, // alleen als het schot net naast zou gaan (radialen)
   inside: 0.35, // zo ver binnen de paal mikt de hulp
+  help: { cone: 0.9, assist: 1, inside: 0.7 }, // meer hulp voor echte spelers: geen paal maar raak
 };
 
 export const PASS = {
