@@ -4,7 +4,7 @@ import { createRun } from './physics.js';
 import { createInput } from './input.js';
 import { createView } from './view.js';
 import { loadSkin, saveSkin } from './skins.js';
-import { loadProgress, bestOf, recordPercent } from './progress.js';
+import { loadProgress, bestOf, recordPercent, rememberWorld } from './progress.js';
 import { createMenu } from './menu.js';
 import { updateHud, percentOf, setOverlayReady, hideOverlay } from './hud.js';
 import { showToast, clearToasts } from './toast.js';
@@ -28,13 +28,14 @@ let last = performance.now();
 function loadLevel(index) {
   g.worldIndex = index;
   g.level = WORLDS[index];
+  rememberWorld(progress, index);
   view.load(g.level);
   tutorial.load(g.level);
   g.run = createRun(g.level);
   tries.begin(g.level, false);
 }
 
-loadLevel(progress.unlocked - 1);
+loadLevel(progress.last);
 const firstSkin = loadSkin();
 view.setSkin(firstSkin);
 const menu = createMenu({ skin: firstSkin, worlds: WORLDS, progress, selected: g.worldIndex }, {

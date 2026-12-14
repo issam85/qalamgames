@@ -1,10 +1,13 @@
-// Welke werelden open zijn, het beste percentage en het kleinste aantal pogingen per wereld.
+// Welke werelden open zijn, welke het laatst gekozen is, het beste percentage en het kleinste aantal pogingen per wereld.
 import { readSave, patchSave } from './storage.js';
 
 export function loadProgress(worldCount) {
-  const { unlocked, best, attempts } = readSave();
+  const { unlocked, best, attempts, last } = readSave();
+  const open = Number.isInteger(unlocked) ? Math.min(worldCount, Math.max(1, unlocked)) : 1;
   return {
-    unlocked: Number.isInteger(unlocked) ? Math.min(worldCount, Math.max(1, unlocked)) : 1,
+    unlocked: open,
+    // de wereld die het laatst gekozen is; een oude opslag heeft die nog niet
+    last: Number.isInteger(last) ? Math.min(worldCount - 1, Math.max(0, last)) : open - 1,
     best: best && typeof best === 'object' ? best : {},
     attempts: attempts && typeof attempts === 'object' ? attempts : {},
   };
@@ -12,6 +15,12 @@ export function loadProgress(worldCount) {
 
 function store(progress) {
   patchSave({ unlocked: progress.unlocked, best: progress.best, attempts: progress.attempts });
+}
+
+export function rememberWorld(progress, index) {
+  if (index === progress.last) return;
+  progress.last = index;
+  patchSave({ last: index });
 }
 
 export const bestOf = (progress, level) => Number(progress.best[level.name]) || 0;

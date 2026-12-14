@@ -377,7 +377,9 @@ homepage in Lichting 4.
   Wereld 1 heeft geen drie punten op een rij meer (alleen `row(1)`/`row(2)`); wereld 3 heeft
   minstens 4 blokken rust tussen stukjes ('De top' 5). Alle werelden zijn open; 100% met
   Start (niet Oefenen) geeft een ster en het aantal pogingen. In `localStorage` (`sterrensprong`): kleuren, open werelden, beste
-  percentage (ook als je via ⌂ of het deurtje stopt, niet bij Oefenen) en `seen` (welke handjes al getoond zijn); altijd via `patchSave` (voegt samen).
+  percentage (ook als je via ⌂ of het deurtje stopt, niet bij Oefenen), `last` (de laatst gekozen
+  wereld; daar opent het menu) en `seen` (welke handjes al getoond zijn); altijd via `patchSave`
+  (voegt samen).
 - Invoer (`input.js`): elke vinger telt apart (pointerId). Na een botsing, tijdens het klaarstaan
   en na de pauze roept het spel `requireRelease()` aan: een vinger of toets die nog neer is,
   springt pas weer na loslaten, en tikken tijdens het klaarstaan tellen niet. In het menu start
