@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="screen.css">
   <link rel="stylesheet" href="meters.css">
   <link rel="stylesheet" href="touch.css">
+  <link rel="stylesheet" href="corner.css">
   <link rel="stylesheet" href="layout.css">
 <!-- qalam-seo -->
   <meta name="description" content="Speel OutMatch — voetbal 3 tegen 3 in een kooi op een dak in de avondstad. Passen, lobben, tackelen en scoren tegen de computer. Een zelfbedacht spel van leerlingen van basisschool Al Qalam in Gouda. Gratis online te spelen." />
@@ -45,6 +46,10 @@
   <p class="keys"></p>
   <div id="penalty" class="penalty" hidden><p id="penalty-text"></p><div class="track"><div id="penalty-fill"></div></div></div>
   <section id="screen" class="screen" hidden></section>
+  <div class="corner"><button id="mute" type="button" aria-label="Geluid uit">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor" /><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4" /><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5" />
+    </svg></button></div>
   <div id="toast"></div>
   <div id="goal"></div>
   <div id="rotate"><div class="phone"></div><p>Draai je scherm</p></div>

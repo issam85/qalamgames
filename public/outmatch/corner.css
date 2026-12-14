@@ -1,0 +1,35 @@
+/* Ronde knoppen linksboven, ook boven het start- en eindscherm. De eerste plek blijft vrij voor de ←-knop. */
+.corner {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  padding-left: 56px;
+  pointer-events: none;
+}
+
+.corner button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #1d2b53;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.corner button:active { transform: translateY(2px); }
+.corner .cross, .corner .off .waves { display: none; }
+.corner .off .cross { display: inline; stroke: #c62828; }
+
+/* smal venster: de stand onder de knoppen */
+@media (max-width: 560px) {
+  .top { top: calc(max(10px, env(safe-area-inset-top)) + 56px); }
+}

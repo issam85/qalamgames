@@ -109,8 +109,8 @@ function penaltyTick(match, intents) {
   const { kick, shootout } = match;
   const intent = intents[kick.shooter.id] || {};
   const press = Boolean(intent.shoot || intent.pass);
-  const pressed = press && !match.penaltyHeld;
-  match.penaltyHeld = press;
+  const pressed = press && !kick.held;
+  kick.held = press;
   if (!stepKick(match, kick, pressed)) return;
   const winner = recordKick(shootout, kick.team, kick.result === 'goal');
   if (winner !== null) {
@@ -136,6 +136,9 @@ export function stepMatch(match, intents, dt) {
     match.spare -= STEP;
   }
 }
+
+// de gebeurtenissen van dit beeld, elk één keer; daarna is de lijst leeg (ook als het spel stilstaat)
+export const takeEvents = (match) => match.events.splice(0);
 
 // wie er gewonnen heeft (0, 1) of null bij gelijkspel
 export function winnerOf(match) {

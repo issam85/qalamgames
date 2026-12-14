@@ -717,7 +717,7 @@ in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outm
   de homepage (eerder dan gepland, op verzoek van de gebruiker live gezet) en 5 (twee spelers,
   tablet en telefoon, zie hieronder). Nog te doen: 6 menu (moeilijkheid kiezen,
   teamnaam, namen en nummers; nu altijd Makkelijk, namen vast in `teams.js`), 7 toernooi en
-  training, 8 geluid en afwerking.
+  training, 8 afwerking (het geluid is klaar).
 - Wensen van de ontwerper (een leerling, 23 nov): het moet makkelijker ("als je Shift drukt is
   het al te laat"), trucs (klaar, zie hieronder), en een eigen team zoals in FC: munten verdienen
   (winst 300, verlies 50) en packs kopen (goud 1200, brons goedkoper; alleen munten uit het spel,
@@ -737,9 +737,11 @@ in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outm
   (`jesusUsed`). In beeld zweeft het lijf boven schaduw en ring. CPU's doen de trucs (nog) niet
   bewust. Test: `tools/outmatch-test-trucs.mjs`.
 - Penalty's (`shootout.js` volgorde en winnaar, `penalty.js` één penalty, `penalty3d.js`
-  doelwit en pijl): 3 per team om en om, daarna tot er een verschil is; stip op 5 m. Een echte
+  doelwit en pijl): 3 per team om en om, daarna tot er een verschil is; stip op 5 m (`MATCH.spot`, ook
+  de getekende stip). Een echte
   schutter drukt F of spatie twee keer: richten (pijl heen en weer) en kracht (balk; bijna vol =
-  over de lat). De CPU-keeper gokt een hoek (`guess` per niveau: 0,2 / 0,3 / 0,45); hoek ~75%
+  over de lat). Een toets die al ingedrukt was (`kick.held`) of een druk in de eerste 0,3 s telt
+  niet, zodat het richten niet wordt overgeslagen. De CPU-keeper gokt een hoek (`guess` per niveau: 0,2 / 0,3 / 0,45); hoek ~75%
   raak, midden ~62%. Het voorstel dat speler 1 bij penalty's van de tegenstander de keeper
   bestuurt, is nog niet bevestigd en niet gebouwd. Klok: `clock.js` (stopt tijdens het juichen).
 - Toetsen (`KEYS` in `input.js`): WASD lopen, Shift sprint, F vasthouden = schieten, Spatie pass,
@@ -757,7 +759,22 @@ in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outm
   en het spel pauzeert (`layout.css`); lage schermen (≤ 500 px) krijgen een compacte kaart en HUD.
   Testen zonder echt apparaat: `body.touch` zelf zetten en PointerEvents sturen; `touchState(id)`
   laat zien wat de knoppen doorgeven. Nog niet getest op een echte tablet of telefoon.
-- Regels zonder beeld, te testen in Node: `config.js` (alle getallen), `ball.js` + `collide.js`
+- Gebeurtenissen (`match.events`): `game.js` haalt ze elk beeld op met `takeEvents()`, dus elke
+  gebeurtenis wordt één keer afgehandeld, ook als het spel rechtop stilstaat.
+- Menu en toetsen: de toets waarmee je start, telt in het spel pas na loslaten (`player.wait`,
+  gezet in `start()`, gelezen in `doActions`). De grote knop heeft de focus; een andere knop met
+  focus doet zijn eigen ding. Het eindscherm reageert de eerste 0,7 s niet, en een toets die je
+  nog vasthoudt telt niet (`screens.js`).
+- Geluid (`sound.js`, WebAudio, geen bestanden en geen muziek): `play(e)` kiest op `e.type`; trap,
+  muur en stuit klinken harder naarmate de bal sneller gaat, hetzelfde geluid hooguit één keer per
+  60 ms. Fluit bij aftrap en eindsignaal, publiek bij een doelpunt (lager bij een tegengoal).
+  Geluidsknop linksboven (`mute.js`, `corner.css`), bewaard als `sound` in `localStorage` `outmatch`
+  (`storage.js`); de plek links ervan is vrij voor de ←-knop.
+  De `AudioContext` ontstaat pas bij de eerste klik, toets of tik. Nieuw geluid = regel in `SOUNDS`.
+- Lukt WebGL niet, dan toont `showNoWebgl()` een kaart "Dit spel werkt niet op dit apparaat."
+  (proef: Chrome met `--headless --disable-3d-apis --dump-dom`).
+- Regels zonder beeld, te testen in Node: `config.js` (alle getallen; `KEEPER`
+  en `CPU` staan in `config-cpu.js`), `ball.js` + `collide.js`
   (vloer, muren, plafondnet, palen, net vangt de bal), `player.js` + `actions.js` + `kick.js`
   (schothulp buigt alleen een schot dat net naast gaat naar binnen de palen) + `pass.js` +
   `tackle.js`, `keeper.js` + `save.js`, `teams.js` (rollen achter/links/rechts, speler 1 =

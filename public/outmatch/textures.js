@@ -1,6 +1,6 @@
 // Texturen getekend in code: kunstgras met lijnen, gaas, ramen, de bal en zachte schaduwen.
 import * as THREE from '../vendor/three/three.module.min.js';
-import { FIELD, GOAL } from './config.js';
+import { FIELD, GOAL, MATCH } from './config.js';
 
 function canvasOf(w, h) {
   const canvas = document.createElement('canvas');
@@ -44,7 +44,7 @@ export function pitchTexture() {
   const boxW = (GOAL.halfW + 2.5) * 2 * s, boxD = 4 * s;
   ctx.strokeRect(10, (h - boxW) / 2, boxD, boxW);
   ctx.strokeRect(w - 10 - boxD, (h - boxW) / 2, boxD, boxW);
-  [[10 + 3 * s], [w - 10 - 3 * s]].forEach(([x]) => {
+  [MATCH.spot * s, w - MATCH.spot * s].forEach((x) => { // de penaltystip, waar de bal ligt
     ctx.beginPath();
     ctx.arc(x, h / 2, 5, 0, Math.PI * 2);
     ctx.fill();

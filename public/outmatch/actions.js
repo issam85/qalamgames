@@ -27,6 +27,10 @@ function pressed(player, intent, name) {
 }
 
 export function doActions(player, intent, ball, mates, dt, events) {
+  if (player.wait) { // de toets waarmee je het spel startte, telt pas weer na loslaten
+    if (intent.shoot || intent.pass || intent.lob || intent.tackle) return;
+    player.wait = false;
+  }
   const busy = player.tackle > 0 || player.stumble > 0;
   if (busy) {
     player.charging = false;

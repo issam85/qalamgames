@@ -1,4 +1,4 @@
-/* Sprint- en krachtbalk per speler; op een tablet linksboven, zodat de duimen vrij zijn. */
+/* Sprint- en krachtbalk per speler; op een tablet linksboven onder de geluidsknop, zodat de duimen vrij zijn. */
 .meters {
   position: fixed;
   left: max(14px, env(safe-area-inset-left));
@@ -23,7 +23,7 @@
 .meter.charge { opacity: .35; transition: opacity .15s; }
 .meter.charge.on { opacity: 1; }
 
-.touch .meters { top: max(10px, env(safe-area-inset-top)); bottom: auto; gap: 6px; }
+.touch .meters { top: calc(max(10px, env(safe-area-inset-top)) + 56px); bottom: auto; gap: 6px; }
 .touch .meter { font-size: 12px; }
 .touch .meter span { width: 44px; }
 .touch .track { width: 96px; height: 10px; }
