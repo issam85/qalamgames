@@ -7,6 +7,26 @@
 // doneLabel = wat er op de groene knop staat · reset = false laat Opnieuw weg
 // het tekentje voor op de groene knop
 const DONE_ICON = { 'Klaar!': '✓', Slapen: '☾', Kopen: '★' };
+const SURE_MS = 3000; // zo lang wacht Opnieuw op de tweede tik
+
+// Opnieuw wist alles in een kamer en vraagt daarom een tweede tik: de eerste tik maakt
+// de knop goud met "? Zeker?" en komt niet bij de kamer aan
+function askTwice(btn) {
+  const label = btn.innerHTML;
+  let timer = 0;
+  const sure = (on) => {
+    clearTimeout(timer);
+    btn.toggleAttribute('data-sure', on);
+    btn.classList.replace(on ? 'blue' : 'gold', on ? 'gold' : 'blue');
+    btn.innerHTML = on ? '<span aria-hidden="true">?</span> Zeker?' : label;
+    if (on) timer = setTimeout(sure, SURE_MS, false);
+  };
+  return (e) => {
+    const first = !btn.hasAttribute('data-sure');
+    if (first) e.stopPropagation();
+    sure(first);
+  };
+}
 
 export function roomScreen({ room, title, nav, stage, heading = '', extra = '', doneLabel = 'Klaar!', reset = true }) {
   const el = document.createElement('section');
@@ -31,5 +51,11 @@ export function roomScreen({ room, title, nav, stage, heading = '', extra = '', 
         </div>
       </div>
     </div>`;
+  const btn = el.querySelector(`#${room}-reset`);
+  // capture op het scherm: dus vóór de luisteraar van de kamer op de knop zelf
+  if (btn) {
+    const ask = askTwice(btn);
+    el.addEventListener('click', (e) => { if (btn.contains(e.target)) ask(e); }, true);
+  }
   document.getElementById('photo').before(el);
 }

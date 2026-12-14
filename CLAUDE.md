@@ -310,7 +310,8 @@ https://claude.ai/artifact/PEg7qC9eBYx5Fp4X2mryHq (Kledingkast, Kapper, Het huis
   `rooms.js` sluit de kamers aan op het spel (wat een kamer mag lezen en bewaren, en
   de regel voor "Klaar!" per kamer); `app.js` houdt het spel, de sterren en de foto.
   `screen.js` bouwt het scherm van een kamer met de vaste indeling (balk, knoppen
-  links, tekening, paneel met meter, uitleg, Opnieuw en Klaar!); onderdelen heten
+  links, tekening, paneel met meter, uitleg, Opnieuw en Klaar!); Opnieuw vraagt in
+  elke kamer een tweede tik binnen 3 s ("? Zeker?", goud); onderdelen heten
   `<kamer>-nav`, `-stage`, `-title`, `-label`, `-meter`, `-hint`, `-reset`, `-done`.
   Alleen het huis en de kast staan nog in `index.html`.
   CSS: `base.css`, `huis.css`, `kast.css`, `kast-phone.css` (staand),
