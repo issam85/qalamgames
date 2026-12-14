@@ -42,7 +42,7 @@ export const GAMES = {
     title: 'OutMatch', src: '/outmatch/index.html', accent: '#e03131',
     blurb: 'Voetbal 3 tegen 3 in een kooi op een dak in de avondstad. De bal kaatst tegen de muren, er is geen buitenspel. Pass, lob, tackel en scoor langs de keeper!',
     controls: [['Lopen en sprinten', 'WASD en Shift'], ['Schieten', 'F vasthouden en loslaten'], ['Pass, lob, tackle', 'Spatie, R en E'], ['Om de bal roepen', 'Q']],
-    howto: 'Jij bent de speler met P1 en speelt samen met twee computerspelers tegen drie anderen. Houd F langer vast voor een harder schot. Druk Q en je teamgenoot passt naar je. Nu nog met toetsenbord; besturing voor de tablet komt eraan.',
+    howto: 'Jij bent de speler met P1 en speelt samen met twee computerspelers tegen drie anderen. Houd F langer vast voor een harder schot. Druk Q en je teamgenoot passt naar je. Op een tablet loop je met de joystick links en speel je met de knoppen rechts.',
   },
   fightnight: {
     title: 'Fight Night', src: '/fightnight.html', accent: '#FAC775', video: '/video/fightnight.mp4',
