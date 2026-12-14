@@ -709,6 +709,8 @@ in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outm
 - Geluid (`sound.js`, WebAudio, geen bestanden en geen muziek): `play(e)` kiest op `e.type`; trap,
   muur en stuit klinken harder naarmate de bal sneller gaat, hetzelfde geluid hooguit één keer per
   60 ms. Fluit bij aftrap en eindsignaal, publiek bij een doelpunt (lager bij een tegengoal).
+  Geluidsknop linksboven (`mute.js`, `corner.css`), bewaard als `sound` in `localStorage` `outmatch`
+  (`storage.js`); de plek links ervan is vrij voor de ←-knop.
   De `AudioContext` ontstaat pas bij de eerste klik, toets of tik. Nieuw geluid = regel in `SOUNDS`.
 - Lukt WebGL niet, dan toont `showNoWebgl()` een kaart "Dit spel werkt niet op dit apparaat."
   (proef: Chrome met `--headless --disable-3d-apis --dump-dom`).

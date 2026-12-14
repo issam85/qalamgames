@@ -35,7 +35,7 @@ window.addEventListener('keydown', (e) => {
   if (e.code !== 'Enter' && e.code !== 'Space') return;
   e.preventDefault();
   if (e.repeat) return; // een toets die je nog vasthoudt, telt niet
-  const focused = e.target.closest?.('#screen button');
+  const focused = e.target.closest?.('#screen button, .corner button');
   if (focused && !focused.classList.contains('big')) focused.click();
   else press();
 });

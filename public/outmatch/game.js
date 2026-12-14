@@ -8,6 +8,7 @@ import { setHumans } from './teams.js';
 import { setTouchPlayers } from './touch.js';
 import { keysLine } from './help.js';
 import { play } from './sound.js';
+import { initMute } from './mute.js';
 
 const match = createMatch({ level: 'easy' }); // de bots zijn te snel op normaal; kiezen komt in het menu
 const input = createInput();
@@ -61,6 +62,7 @@ function frame() {
   requestAnimationFrame(frame);
 }
 
+initMute();
 if (view) {
   showStart(start);
   requestAnimationFrame(frame);
