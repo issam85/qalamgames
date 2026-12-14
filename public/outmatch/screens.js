@@ -61,6 +61,12 @@ export function showStart(onStart) {
   choose(count);
 }
 
+// geen WebGL: een kaart zonder knop in plaats van een leeg scherm
+export function showNoWebgl() {
+  screen.innerHTML = '<div class="card"><h1>OutMatch</h1><p>Dit spel werkt niet op dit apparaat.</p></div>';
+  screen.hidden = false;
+}
+
 function goalLines(match) {
   if (!match.goals.length) return '<p class="muted">Geen doelpunten</p>';
   return `<ul class="goals">${match.goals.map((g) => `<li class="t${g.team}"><span>${clockText(g.at)}</span>

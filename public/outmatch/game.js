@@ -3,17 +3,22 @@ import { createMatch, resetMatch, stepMatch, takeEvents } from './rules.js';
 import { createInput } from './input.js';
 import { createView } from './view.js';
 import { updateHud, showGoal, showToast } from './hud.js';
-import { showStart, showEnd } from './screens.js';
+import { showStart, showEnd, showNoWebgl } from './screens.js';
 import { setHumans } from './teams.js';
 import { setTouchPlayers } from './touch.js';
 import { keysLine } from './help.js';
 
 const match = createMatch({ level: 'easy' }); // de bots zijn te snel op normaal; kiezen komt in het menu
 const input = createInput();
-const view = createView(document.getElementById('view'), match);
 const upright = window.matchMedia('(orientation: portrait) and (pointer: coarse)');
 let humans = ['p1'];
 let last = performance.now();
+let view = null;
+try {
+  view = createView(document.getElementById('view'), match);
+} catch {
+  showNoWebgl();
+}
 
 // count: 1 of 2 spelers; bij Opnieuw blijft het aantal hetzelfde
 function start(count = humans.length) {
@@ -53,5 +58,7 @@ function frame() {
   requestAnimationFrame(frame);
 }
 
-showStart(start);
-requestAnimationFrame(frame);
+if (view) {
+  showStart(start);
+  requestAnimationFrame(frame);
+}
