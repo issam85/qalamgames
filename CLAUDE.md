@@ -558,7 +558,7 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
   pijltjes of vinger (canvas 960 × 540, zee 2400 breed) en pak je bij 8 oesters de parel
   als de oester open is (3 s open, 2 s dicht). Parels = `game.pearls`, voor de Parelkroon
   en het Parelsnoer (prijs `[0, 0, parels]`). `sea-world.js` regels · `sea-scene.js` lucht,
-  water, golven, vissen · `sea-oysters.js` · `sea.js` · `sound.js` gedeelde "ting".
+  water, golven, vissen · `sea-oysters.js` · `sea.js` · `sound.js` geluid.
   Een oud bewaard spel zonder zwemkleding krijgt die uit de standaard (`fillOutfit`).
 - Vrienden op het strand (wens van de leerling): prins Adam, prins Yusuf (`prince.js`:
   kort haar, tuniek, lange broek, laarzen, cape, kroontje; zelfde gezicht zonder wimpers)
@@ -626,6 +626,9 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
   - Dempknop (`mute.js`): ronde luidspreker linksboven, naast de terugknop (niet rechtsonder:
     daar ligt de groene knop). Onthouden in `game.muted`; alle geluid gaat door één
     volumeknop in `sound.js` (`setMuted()`).
+  - Geluidjes (`sound-fx.js`, eigen klanken): `riedel()` bij een eindkaart, kopen en een
+    afgeronde douchestap, `plons()` bij een parel, `tik()` bij een keuze in het kleedhokje en
+    elke gewassen plek. `sound.js` levert `tone()`, `noise()` en de "ting" bij oprapen.
   - CSS: `start.css` (beginscherm), `kleed.css` en `kleed-phone.css` (kleedhokje, ook de
     indeling van de douche), `kleed-fit.css` (maten, kleurrijen, liggend alleen iconen),
     `strand.css` (strand, zee en eindkaart), `douche.css`, `extra.css` (niets te selecteren bij

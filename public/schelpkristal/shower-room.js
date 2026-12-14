@@ -5,6 +5,7 @@
 import { TOOLS, showerSvg } from './shower-scene.js';
 import { sandy, washed, progress, wash, stepDone, neededAt, lift } from './shower.js';
 import { trackPointer, onFrame } from './pointer.js';
+import { riedel, tik } from './sound-fx.js';
 import { button, withPicture } from './ui.js';
 
 const toolsEl = document.getElementById('douche-tools');
@@ -66,7 +67,10 @@ function drag(p) {
     return;
   }
   spots = next;
-  if (stepDone(spots, tool.key)) {
+  if (!stepDone(spots, tool.key)) {
+    tik();
+  } else {
+    riedel();
     say(NEXT[tool.key]);
     tool = TOOLS[TOOLS.indexOf(tool) + 1] || tool;
   }

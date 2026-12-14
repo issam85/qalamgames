@@ -15,6 +15,7 @@ import { CAT_ICONS, BUTTON_ICONS } from './icons.js';
 import { surprise } from './surprise.js';
 import { dollTouch, zoneAt } from './doll-touch.js';
 import { ting } from './sound.js';
+import { riedel, tik } from './sound-fx.js';
 
 const catsEl = document.getElementById('kleed-cats');
 const itemsEl = document.getElementById('kleed-items');
@@ -34,6 +35,7 @@ const shown = () => (trial ? { ...api.game.outfit, choice: { ...api.game.outfit.
 
 function change(patch) {
   const { outfit } = api.game;
+  tik();
   trial = null;
   clearNote();
   api.game.outfit = {
@@ -46,6 +48,7 @@ function change(patch) {
 }
 
 function pickLook(patch) {
+  tik();
   trial = null;
   clearNote();
   changeLook(api.game, patch);
@@ -64,6 +67,7 @@ function tryItem(key, i) {
     buy(game, key, i, item.price);
     api.counters();
     ting(true);
+    riedel(0.3);
     dollEl.parentElement.classList.remove('bought');
     requestAnimationFrame(() => dollEl.parentElement.classList.add('bought'));
     change({ choice: { [key]: i } });

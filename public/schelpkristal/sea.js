@@ -10,7 +10,7 @@ import { swimSvg } from './princess.js';
 import { sprite as toSprite, pixelRatio } from './sprites.js';
 import { countPart } from './pictures.js';
 import { showEnd } from './end-card.js';
-import { ting } from './sound.js';
+import { plons } from './sound-fx.js';
 
 const canvas = document.getElementById('zee-canvas');
 const ctx = canvas.getContext('2d');
@@ -67,7 +67,7 @@ function tick() {
     if (input.goal() && !swim.moving) input.clearGoal(); // aangekomen (of vast)
     if (picked.length) {
       api.game.pearls += picked.length;
-      ting(true);
+      plons();
       api.save();
       api.counters();
       progress();
