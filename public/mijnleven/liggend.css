@@ -112,6 +112,10 @@
     display: contents;
   }
 
+  .undo {
+    margin: 0;
+  }
+
   .kast-buttons {
     position: sticky;
     bottom: 0;

@@ -315,7 +315,8 @@ https://claude.ai/artifact/PEg7qC9eBYx5Fp4X2mryHq (Kledingkast, Kapper, Het huis
   elke kamer een tweede tik binnen 3 s ("? Zeker?", goud); onderdelen heten
   `<kamer>-nav`, `-stage`, `-title`, `-label`, `-meter`, `-hint`, `-reset`, `-done`.
   Alleen het huis en de kast staan nog in `index.html`.
-  CSS: `base.css`, `huis.css`, `kast.css`, `kast-phone.css` (staand),
+  CSS: `base.css`, `huis.css`, `kast.css`, `kleuren.css` (kleurknopjes van 44 px, met
+  een vinkje op de gekozen kleur), `kast-phone.css` (staand),
   `knoppen.css` (plaatjesknoppen, ←, oplichten, grijs), `liggend.css` (lage tablet of
   telefoon liggend: knoppen minstens 44 px, kolommen schuiven), `kapper.css`,
   `bad.css`, `keuken.css`, `winkel.css`, `overlay.css`. Elk scherm is één

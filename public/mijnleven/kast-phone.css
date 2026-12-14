@@ -36,6 +36,10 @@
     display: contents;
   }
 
+  .undo {
+    margin: 0;
+  }
+
   .items {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
@@ -44,16 +48,6 @@
   .item {
     padding: 8px 2px;
     font-size: 13px;
-  }
-
-  .swatches {
-    justify-content: space-between;
-    gap: 4px;
-  }
-
-  .swatch {
-    width: 32px;
-    height: 32px;
   }
 
   .kast-buttons {
