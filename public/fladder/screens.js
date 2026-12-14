@@ -7,6 +7,7 @@ const ui = { menu: $('menu'), pause: $('pause'), end: $('end'), back: $('to-menu
 export function show(name) {
   for (const key of ['menu', 'pause', 'end']) ui[key].hidden = key !== name;
   ui.back.hidden = name !== null;
+  $('mute').hidden = name === null; // tijdens het vliegen is ook die hoek een fladder
   if (name) $(MAIN[name]).focus({ preventScroll: true });
 }
 
