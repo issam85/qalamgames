@@ -111,5 +111,22 @@ for (const air of [true, false]) {
   check(air ? 'knal in de lucht: de ontvanger' : 'knal in je handen: jijzelf', g.air === air && g.loser === to);
 }
 
+// 7. alleen spelen, staand: je staat onderaan en het rondje blijft vrij, hoe klein de kring ook is
+{
+  const { scene, g } = setup(1, true);
+  const wrong = [];
+  for (let out = 0; out <= 4; out++) {
+    if (out) g.players[out].out = true;
+    settle(scene, g);
+    const q = scene.promptAt(scene.pos(0));
+    if (Math.hypot(scene.pos(0).x - 270, scene.pos(0).y - 768) > 1) wrong.push(`${out} eruit: plek`);
+    g.players.forEach((p, i) => {
+      const n = scene.pos(i);
+      if (!p.out && Math.hypot(q.x - n.x, q.y - n.y - 18) < 50) wrong.push(`${out} eruit: naam van ${i}`);
+    });
+  }
+  check('alleen en staand: onderaan, rondje vrij', wrong.length === 0, wrong.join('; '));
+}
+
 console.log(failed ? `\n${failed} test(s) mislukt` : '\nAlles groen');
 if (failed) throw new Error('tests mislukt');

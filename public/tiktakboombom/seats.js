@@ -6,11 +6,16 @@ const PORTRAIT = { w: 540, h: 860, cx: 270, cy: 500, rx: 176, ry: 268 };
 const SEAT = Math.PI / 3; // zes plekken in de kring
 export const CHEST = 44; // zo hoog boven de voeten houdt een kind de bom vast
 
-const baseOf = (g) => -Math.PI / 2 - (g.humans >= 2 ? SEAT : 0);
-
 export function createSeats() {
   let view = LANDSCAPE;
   const angles = [];
+
+  // Waar de kring begint. Alleen op een staand scherm: jij staat onderaan, want bovenaan
+  // valt je rondje over de rij met uitgevallen kinderen.
+  function baseOf(g) {
+    if (g.humans >= 2) return -Math.PI / 2 - SEAT;
+    return view.h > view.w ? Math.PI / 2 : -Math.PI / 2;
+  }
 
   const inCircle = (g, i) => !g.players[i].out
     || (i === g.loser && (g.phase === 'boom' || g.phase === 'over'));
