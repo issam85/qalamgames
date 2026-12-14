@@ -97,3 +97,8 @@
   font-size: 34px;
   line-height: 1;
 }
+
+.btn:focus-visible {
+  outline: 4px solid #ffd43b;
+  outline-offset: 3px;
+}

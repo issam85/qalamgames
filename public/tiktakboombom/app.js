@@ -8,6 +8,7 @@ import { createFx } from './fx.js';
 import { sound, unlockSound, isMuted, setMuted } from './sound.js';
 import { addDots, choosePlayers, showResult, showMute } from './menu.js';
 import { createPresses } from './presses.js';
+import { createScreenKeys } from './screen-keys.js';
 import { createHandler } from './events.js';
 
 const $ = (id) => document.getElementById(id);
@@ -39,6 +40,7 @@ function show(screen) {
   paused = screen === 'pause';
   $('to-menu').hidden = Boolean(screen);
   $('mute').hidden = !screen;
+  screenKeys.shown(screen);
 }
 
 const playing = () => $('menu').hidden && $('end').hidden && !paused;
@@ -69,6 +71,13 @@ function resume() {
   show(null);
   document.activeElement?.blur();
 }
+
+function choose(n) {
+  humans = n;
+  choosePlayers(n);
+}
+
+const screenKeys = createScreenKeys({ choose, start: begin, resume, again: begin });
 
 function showEnd() {
   const r = resultOf(game);
@@ -104,8 +113,8 @@ function frame(now) {
 addDots();
 document.querySelectorAll('[data-players]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    humans = Number(btn.dataset.players);
-    choosePlayers(humans);
+    choose(Number(btn.dataset.players));
+    screenKeys.focusMain(); // Enter start nu, in plaats van nog een keer te kiezen
   });
 });
 $('start').addEventListener('click', begin);
@@ -127,6 +136,7 @@ bindInput(stage, {
   getHumans: () => humans,
   playing,
   onKey: presses.onKey,
+  onScreenKey: screenKeys.onKey,
   onTap: presses.onTap,
   onEscape: () => (paused ? resume() : pause()),
   onActivity: unlockSound,

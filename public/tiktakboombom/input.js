@@ -32,7 +32,8 @@ export function keyName(human, humans) {
   return isTouch() ? '' : KEYS[LAYOUTS[humans][human]].name;
 }
 
-// h: getHumans(), playing(), onKey(who), onTap(clientX, clientY), onEscape(), onActivity()
+// h: getHumans(), playing(), onKey(who), onScreenKey(e), onTap(clientX, clientY),
+// onEscape(), onActivity()
 export function bindInput(stage, h) {
   addEventListener('keydown', (e) => {
     h.onActivity();
@@ -40,7 +41,10 @@ export function bindInput(stage, h) {
       h.onEscape();
       return;
     }
-    if (e.target.closest?.('.overlay') || !h.playing()) return;
+    if (!h.playing()) {
+      h.onScreenKey(e);
+      return;
+    }
     if (SCROLL.has(e.code)) e.preventDefault();
     if (e.repeat) return;
     const who = LAYOUTS[h.getHumans()].indexOf(e.code);

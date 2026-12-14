@@ -354,7 +354,8 @@ bordspel, daarom heet dit spel Tiktak Boom Bom. Maker voorlopig "Al Qalam kids".
   (`PLAYER_COLORS` in `data.js`): ring onder het poppetje, naam, toetsen en stipjes op het
   startscherm, de kring waar je tikt (grijs als het niet jouw beurt is) en de stand op het
   eindscherm. ← of Escape = pauze (Verder / Spelers kiezen); de geluidsknop staat alleen in
-  menu, pauze en eindscherm. De bom gaat met de klok mee; wie onderaan staat, ziet hem dus
+  menu, pauze en eindscherm. Toetsen op de schermen (`screen-keys.js`): spatie of Enter =
+  de grote knop (op het eindscherm pas na 1 s), 1–5 = aantal spelers. De bom gaat met de klok mee; wie onderaan staat, ziet hem dus
   naar links gaan (pijlen op de grond). Met 2 of meer spelers houdt iedereen zijn plek: wie
   eruit ligt laat een gat; alleen spelen: de kring sluit zich.
 - Lont 12–30 s, knippert steeds sneller. Druk je terwijl de bom nog naar je toe vliegt, dan
