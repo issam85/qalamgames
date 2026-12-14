@@ -1,19 +1,11 @@
 // Kleine plaatjes (SVG) voor meldingen, knoppen en het menu: zien in plaats van lezen.
 const svg = (body) => `<svg viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
 
-export const HEART_PATH = 'M12 21s-7.5-4.7-10-9.3C.5 8.2 2.4 4.5 6 4.5c2.2 0 3.9 1.2 6 3.6 2.1-2.4 3.8-3.6 6-3.6 3.6 0 5.5 3.7 4 7.2C19.5 16.3 12 21 12 21z';
-const CRACK = 'L10.5 10.5 13 13.5 11 16.5z';
 const STAR_PATH = 'M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z';
 
 const diamond = (color) => svg(`<path d="M12 2 21 12 12 22 3 12z" fill="${color}" stroke="#fff" stroke-width="1.6"/>`);
 
 export const ICONS = {
-  heart: svg(`<path d="${HEART_PATH}" fill="#ff4d6d"/>`),
-  // gebroken hartje: twee helften die uit elkaar vallen
-  broken: svg(`<g fill="#ff4d6d">
-    <path d="M12 21s-7.5-4.7-10-9.3C.5 8.2 2.4 4.5 6 4.5c2.2 0 3.9 1.2 6 3.6${CRACK}" transform="rotate(-12 12 21) translate(-1 0)"/>
-    <path d="M12 21s7.5-4.7 10-9.3C23.5 8.2 21.6 4.5 18 4.5c-2.2 0-3.9 1.2-6 3.6${CRACK}" transform="rotate(12 12 21) translate(1 0)"/>
-  </g>`),
   gold: diamond('#ffd43b'),
   green: diamond('#7dff9b'),
   star: svg(`<path d="${STAR_PATH}" fill="#ffd43b" stroke="#c62828" stroke-width="1"/>`),

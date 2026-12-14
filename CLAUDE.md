@@ -40,7 +40,8 @@ HTML-pagina in `public/`, geopend in een iframe (`components/GameView.jsx`).
 - Meer achtergrond: `PROJECT.md`.
 - Knoppen bij een spel: het deurtje (`GameView.jsx`, rechtsboven naast volledig scherm) gaat het
   spel uit. Linksboven is voor de eigen terugknop van het spel: een rond ←-knopje dat één stap
-  teruggaat (Mario Party `back.js`, Sterrensprong `#to-menu`, Tiktak Boom Bom `#to-menu`). Nieuw
+  teruggaat (Mario Party `back.js`, Tiktak Boom Bom `#to-menu`). Sterrensprong heeft daar ⏸ (`#pause`)
+  en via de pauze ⌂. Nieuw
   spel = ook zo'n ←-knop op elk scherm waar een stap terug kan.
 - Toetsen bij een spel: spatie en Enter doen wat de knop met de focus doet; staat de focus nergens,
   dan starten ze het spel. Vang een toets dus niet af als er een zichtbare knop onder zit:
@@ -401,12 +402,11 @@ homepage in Lichting 4.
 - In een tunnel of onder een blok stoot je lopend je hoofd (`physics.js` + `settleWalking` in
   `motion.js`) in plaats van af te gaan; tegen de zijkant ben je nog steeds af.
 - Beeld zonder lezen: meldingen (`toast.js`) zijn een groot plaatje met een woord eronder, in een
-  rij (minstens 0,8 s elk; poorten en checkpoints eerst). Plaatjes in `icons.js` (hartje,
-  gebroken hartje, ruitjes, ster met getal, slot, ▶, ⌂, ⏸, ∞, voortgangsring), handjes in
+  rij (minstens 0,8 s elk; poorten en checkpoints eerst). Plaatjes in `icons.js` (ruitjes, ster met getal, slot, ▶, ⌂, ⏸, ∞, voortgangsring), handjes in
   `hint.js` (tik, vasthouden, tik naar beneden, niet tikken). `tutorial.js`: de eerste keer een
   handje vóór de eerste punt, ring, tunnel en de eerste vlieg- en ondersteboven-poort; bewaard
   in `seen` zodra je er voorbij bent.
-- Pauze (`pause.js`): ⏸ linksboven, Escape of het tabblad weg; ▶ verder (eerst 0,7 s klaarstaan)
+- Pauze (`pause.js`): ⏸ linksboven, Escape of het tabblad weg; ▶ verder (eerst 3-2-1)
   of ⌂ menu. Eindscherm: na 1,5 s twee grote knoppen, ▶ volgende
   wereld (na Oefenen: Start) en ⌂ menu. ▶ gaat naar de eerstvolgende wereld die nog geen 100% heeft
   (`nextOpen` in `progress.js`, rondlopend); "Alles gehaald!" met alleen ⌂ komt pas als alle vier op
