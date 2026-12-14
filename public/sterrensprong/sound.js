@@ -2,6 +2,7 @@
 import { readSave, patchSave } from './storage.js';
 
 const VOLUME = 0.25;
+const PORTAL_TONES = { fly: 520, flip: 390, run: 660 };
 let ctx = null;
 let master = null;
 let paused = false; // in de pauze staat het geluid stil
@@ -61,4 +62,10 @@ export const sound = {
   land: () => tone(160, 0.05, 'sine', 0.12, 110),
   crash: () => tone(220, 0.3, 'sawtooth', 0.35, 60),
   checkpoint: () => [660, 880].forEach((f, i) => tone(f, 0.12, 'sine', 0.3, 0, i * 0.1)),
+  boost: (kind) => (kind === 'ring' ? tone(660, 0.12, 'sine', 0.3, 990) : tone(300, 0.16, 'square', 0.2, 900)),
+  // elke poort zijn eigen toon, met daarna een kwint hoger
+  portal: (mode) => [1, 1.5].forEach((up, i) => tone(PORTAL_TONES[mode] * up, 0.2, 'sine', 0.3, 0, i * 0.08)),
+  lamp: (color) => tone(color === 'gold' ? 880 : 440, 0.15, 'triangle', 0.3),
+  count: () => tone(440, 0.1, 'sine', 0.25),
+  finish: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.18, 'sine', 0.3, 0, i * 0.12)),
 };

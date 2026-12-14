@@ -15,6 +15,7 @@ export const RESPAWN_PAUSE = 0.7; // even klaarstaan op het checkpoint
 export function createRound(g, { input, view, tries, progress, clearRun }) {
   function finishWorld() {
     g.mode = 'won';
+    sound.finish();
     g.pause = WIN_PAUSE;
     if (!tries.practice) completeWorld(progress, g.level, g.worldIndex, WORLDS.length, tries.count);
     showWorldDone(g.level, nextOpen(progress, WORLDS, g.worldIndex), tries.practice, tries.count);

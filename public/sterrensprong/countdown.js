@@ -1,4 +1,6 @@
 // 3-2-1 na de pauze: grote cijfers midden in beeld voordat het spel weer begint.
+import { sound } from './sound.js';
+
 export const COUNT_STEP = 0.8; // seconden per cijfer
 export const COUNTDOWN = 3 * COUNT_STEP;
 
@@ -12,6 +14,7 @@ export function showCount(left) {
   const element = document.getElementById('count');
   element.hidden = !n;
   if (!n) return;
+  sound.count();
   element.textContent = n;
   element.classList.remove('pop');
   void element.offsetWidth; // de animatie opnieuw laten beginnen

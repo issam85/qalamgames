@@ -21,15 +21,18 @@ export function playEvents(run, fx, world) {
     }
     if (e.type === 'zone') showToast(e.title);
     if (e.type === 'portal') {
+      sound.portal(e.mode);
       fx.burst(e.x, e.y + 0.45, PORTAL_COLORS[e.mode], 22, 8);
       world.kick(0.14);
       showToast(...PORTAL_TEXT[e.mode], true);
     }
     if (e.type === 'lamp') {
+      sound.lamp(e.tone);
       fx.burst(e.x, e.y + 0.45, TONE_COLORS[e.tone], 20, 7);
       world.kick(0.1);
     }
     if (e.type === 'boost') {
+      sound.boost(e.kind);
       fx.burst(e.x, e.y + 0.45, e.kind === 'ring' ? '#5cf2d6' : '#ffd43b', 18, 8);
       world.kick(0.16);
     }

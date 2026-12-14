@@ -407,7 +407,7 @@ homepage in Lichting 4.
   handje vóór de eerste punt, ring, tunnel en de eerste vlieg- en ondersteboven-poort; bewaard
   in `seen` zodra je er voorbij bent.
 - Geluid (`sound.js`): korte eigen tonen via WebAudio, geen muziek en geen trillen: sprong, landen,
-  botsing, checkpoint. In de pauze staat het stil. Luidsprekerknop (`sound-button.js`, `sound.css`) onder ⏸ en
+  botsing, checkpoint, ring, veer, poorten, lampen, 3-2-1 en finish. In de pauze staat het stil. Luidsprekerknop (`sound-button.js`, `sound.css`) onder ⏸ en
   in de hoek van het menu (op een laag scherm ernaast); de stand staat als `muted` in de opslag.
 - Pauze (`pause.js`): ⏸ linksboven, Escape of het tabblad weg; ▶ verder (eerst 3-2-1)
   of ⌂ menu. Eindscherm: na 1,5 s twee grote knoppen, ▶ volgende
