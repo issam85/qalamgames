@@ -213,7 +213,8 @@ https://claude.ai/artifact/PEg7qC9eBYx5Fp4X2mryHq (Kledingkast, Kapper, Het huis
     in de volgorde van het briefje in de kom tikken (er staan er 6, twee horen er
     niet in). Stap 2: met de lepel rondjes roeren (slepen, 3 rondjes). Stap 3: het
     vuur: een pijl loopt in 3,2 s over een balk, tik als hij in het groen staat
-    (pannenkoeken 3 keer omdraaien, de andere 1 keer van het vuur); te vroeg of te
+    (pannenkoeken 3 keer omdraaien, de andere 1 keer van het vuur); een tik telt
+    alleen op de pan en pas na 0,7 s (`panTap`), de gouden knop altijd; te vroeg of te
     laat = opnieuw; na 3 keer mis wordt het groen 30% breder (`WIDER`). Zodra het
     gerecht af is staat het als `meal` bij het gezin (ook zonder "Klaar!"). Het blijft
     in de keuken staan tot "Klaar!", maar niet tot de volgende dag (`keepMeal`).

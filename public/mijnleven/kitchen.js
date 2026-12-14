@@ -3,7 +3,7 @@
 // (tikken als de pijl in het groen staat). Is het gerecht klaar, dan staat het meteen
 // bij het gezin. Het paneel zit in kitchen-panel.js.
 import { RECIPES } from './recipes.js';
-import { BAKE_MS, WIDER, freshCook, recipeOf, phase, add, stir, judge, keepMeal } from './cook.js';
+import { BAKE_MS, WIDER, freshCook, recipeOf, phase, add, stir, judge, keepMeal, panTap } from './cook.js';
 import { kitchenSvg } from './cook-scene.js';
 import { renderKitchenPanel, kitchenMeter } from './kitchen-panel.js';
 import { trackPointer, onFrame } from './pointer.js';
@@ -120,7 +120,7 @@ export function initKitchen(kitchenApi) {
   trackPointer(stageEl, {
     down: (p) => {
       pointer = p;
-      if (phase(cook) === 'vuur') flip();
+      if (phase(cook) === 'vuur' && panTap(p, performance.now() - fireStart)) flip();
       else draw();
     },
     move: onMove,

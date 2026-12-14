@@ -49,6 +49,12 @@ export function stir(cook, from, to) {
 // volgende dag. cookedDay = de dag waarop het af was, rewarded = "Klaar!" is al gedaan
 export const keepMeal = (cookedDay, day, rewarded) => cookedDay === day && !rewarded;
 
+// Bij het vuur telt een tik op de pan pas na een tel: wie net geroerd heeft, tikt nog
+// per ongeluk op dezelfde plek. sinceMs = hoe lang deze beurt op het vuur staat
+export const TAP_GRACE_MS = 700;
+export const onPan = (p) => Math.abs(p.x - 150) < 100 && p.y > 120 && p.y < 262;
+export const panTap = (p, sinceMs) => sinceMs >= TAP_GRACE_MS && onPan(p);
+
 // het groene stuk, extra = hoeveel breder aan elke kant (0 of WIDER)
 export const goodZone = (extra = 0) => [GOOD[0] - extra, GOOD[1] + extra];
 
