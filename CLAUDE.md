@@ -319,7 +319,8 @@ https://claude.ai/artifact/PEg7qC9eBYx5Fp4X2mryHq (Kledingkast, Kapper, Het huis
   een vinkje op de gekozen kleur), `kast-phone.css` (staand),
   `knoppen.css` (plaatjesknoppen, ←, oplichten, grijs), `liggend.css` (lage tablet of
   telefoon liggend: knoppen minstens 44 px, kolommen schuiven), `kapper.css`,
-  `bad.css`, `keuken.css`, `winkel.css`, `overlay.css`. Elk scherm is één
+  `bad.css`, `keuken.css`, `winkel.css`, `overlay.css`, `beweging.css` (als laatste:
+  knoppen en meter staan stil als het apparaat om minder beweging vraagt). Elk scherm is één
   schermhoogte; knoppen altijd in beeld.
 - Testen zonder scherm: `node tools/mijnleven-test.mjs` (keuken, badkamer, winkel, gezin,
   dag) moet `ok` geven; een nieuwe regel in de losse functies krijgt daar ook een controle.

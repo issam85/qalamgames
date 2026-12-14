@@ -1,0 +1,12 @@
+/* Minder beweging, als het apparaat daarom vraagt: de knop die je nodig hebt krijgt
+   alleen zijn groene rand (knoppen.css) en de meter verspringt. */
+
+@media (prefers-reduced-motion: reduce) {
+  .is-next {
+    animation: none;
+  }
+
+  .meter div {
+    transition: none;
+  }
+}
