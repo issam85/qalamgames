@@ -10,9 +10,9 @@ export const GAMES = {
   },
   mijnleven: {
     title: 'Mijn Leven', src: '/mijnleven/index.html', accent: '#c2419a',
-    blurb: "Kleed je eigen meisje aan: hoofddoeken, jurken en abaya's, schoenen, tassen en sieraden in allerlei kleuren. Maak een foto van je outfit en verdien sterren. Er komen nog meer kamers bij!",
+    blurb: 'Een huis met acht kamers. Kleed je aan, ga naar de kapper, kook voor je gezin en verdien sterren voor de winkel.',
     controls: [['Muis of vinger', 'Klik of tik']],
-    howto: 'Ga naar de Kledingkast, kies een soort kleding en een kleur, en druk op Klaar. Je outfit wordt bewaard op je eigen apparaat.',
+    howto: 'Kies een kamer in het huis. Maak af wat de kamer vraagt en druk op Klaar: dan krijg je sterren voor de winkel. Na drie kamers kun je gaan slapen en begint een nieuwe dag. Alles wordt bewaard op je eigen apparaat.',
   },
   tiktakboombom: {
     title: 'Tiktak Boom Bom', src: '/tiktakboombom/index.html', accent: '#e53935',
