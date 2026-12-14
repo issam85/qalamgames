@@ -71,5 +71,13 @@ for (const portrait of [false, true]) {
   }
 }
 
+// 4. de ruis van de knal ligt rond nul (sound.js luistert bij het laden naar document)
+globalThis.document = { addEventListener() {} };
+const { noiseData } = await import('../public/tiktakboombom/sound.js');
+const data = noiseData(48000, Math.random);
+const mean = data.reduce((sum, v) => sum + v, 0) / data.length;
+check('ruis van de knal ligt rond nul', Math.abs(mean) < 0.02 && Math.min(...data.slice(0, 1000)) < 0,
+  `gemiddelde ${mean.toFixed(4)}`);
+
 console.log(failed ? `\n${failed} test(s) mislukt` : '\nAlles groen');
 if (failed) throw new Error('tests mislukt');
