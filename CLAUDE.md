@@ -188,8 +188,8 @@ https://claude.ai/artifact/PEg7qC9eBYx5Fp4X2mryHq (Kledingkast, Kapper, Het huis
   `/mijnleven/index.html` of `/#mijnleven`. Op de homepage in Lichting 4 met badge
   "Nieuw", maker voorlopig "Al Qalam kids" (vervang zodra de leerling bekend is).
   `thumbs/mijnleven.webp` en `og/mijnleven.jpg` zijn gemaakt uit de eigen tekeningen
-  van het spel: een HTML-pagina met drie meisjes (`dollSvg`) en de titel, gerenderd met
-  headless Chrome op 960×540 en 1200×630. Het hulpscript staat niet in de repo.
+  van het spel: drie meisjes (`dollSvg`) in een kamer (`decor.js`) met de titel. Opnieuw maken:
+  `sh tools/mijnleven-beeld.sh` (pagina `tools/mijnleven-beeld.html`, headless Chrome).
 - Klaar: het huis (overzicht) en alle acht kamers, in deze volgorde: Badkamer,
   Kledingkast, Kapper, Keuken, Gezin, Moskee en Mekka, Slaapkamer, Winkel. Alles wordt
   bewaard in `localStorage` (`mijnleven`); "Klaar!" geeft per kamer de eerste keer per
