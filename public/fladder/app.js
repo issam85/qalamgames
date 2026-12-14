@@ -1,7 +1,8 @@
 // Fladder over Gouda: spelverloop, spellus en invoer.
 import { fieldSize } from './config.js';
 import { createWorld, flap, step } from './world.js';
-import { createFx, addPoint, addCrash, updateFx } from './fx.js';
+import { createFx, updateFx } from './fx.js';
+import { handle } from './events.js';
 import { createSky, updateSky, drawScene } from './scene.js';
 import { loadBest, saveBest } from './storage.js';
 import { sound, unlockSound } from './sound.js';
@@ -74,24 +75,12 @@ function toMenu() {
   showMenu(best);
 }
 
-function handle(events) {
-  for (const e of events) {
-    if (e.type === 'point') {
-      sound.point();
-      addPoint(fx, world.bird.x + 30, world.bird.y - 30);
-    } else if (e.type === 'hit') {
-      sound.hit();
-      addCrash(fx, world.bird.x, world.bird.y);
-    } else if (e.type === 'land') {
-      sound.land();
-    }
-  }
-}
-
 function press() {
   unlockSound();
-  if (mode === 'play' && flap(world)) sound.flap();
-  else if (mode === 'end' && endReady()) startGame();
+  if (mode === 'menu') startGame();
+  else if (mode === 'pause') resume();
+  else if (mode === 'end') endReady() && startGame();
+  else if (flap(world)) sound.flap();
 }
 
 // Tijd zelf meten: requestAnimationFrame geeft niet overal een tijd mee.
@@ -109,7 +98,7 @@ function frame() {
       updateFx(fx, part);
       dt -= part;
     }
-    handle(events);
+    handle(events, fx, world.bird);
     updateSky(sky, world.score, total);
     if (mode === 'play' && world.state === 'over') {
       overFor += total;
@@ -125,7 +114,7 @@ function frame() {
 
 bindControls({
   press,
-  start: () => mode === 'menu' && startGame(),
+  main: () => mode !== 'play' && press(),
   togglePause: () => (mode === 'play' ? pause() : mode === 'pause' && resume()),
 });
 bindButtons({

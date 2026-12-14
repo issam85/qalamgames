@@ -1,11 +1,13 @@
 // De schermen (menu, pauze, einde): tonen, cijfers invullen en de knoppen.
 const $ = (id) => document.getElementById(id);
+const MAIN = { menu: 'start', pause: 'resume', end: 'again' }; // hoofdknop per scherm
 const ui = { menu: $('menu'), pause: $('pause'), end: $('end'), back: $('to-menu') };
 
 // Toon één scherm; null = het spel zelf.
 export function show(name) {
   for (const key of ['menu', 'pause', 'end']) ui[key].hidden = key !== name;
   ui.back.hidden = name !== null;
+  if (name) $(MAIN[name]).focus({ preventScroll: true });
 }
 
 export function showMenu(best) {
@@ -31,7 +33,10 @@ export function bindButtons({ start, again, endMenu, menu, resume, pause, press 
   $('end-menu').addEventListener('click', endMenu);
   $('resume').addEventListener('click', resume);
   $('pause-menu').addEventListener('click', menu);
-  ui.back.addEventListener('click', pause);
+  ui.back.addEventListener('click', () => {
+    ui.back.blur();
+    pause();
+  });
   // Naast de knoppen tikken is ook goed: opnieuw. Met 'click', want na 'pointerdown' zou
   // dezelfde tik nog op de pauzeknop vallen die dan net verschijnt.
   ui.end.addEventListener('click', (e) => {

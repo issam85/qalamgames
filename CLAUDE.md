@@ -628,7 +628,8 @@ uiterlijk horen bij dat spel): dit is een eigen één-knop-fladderspel. Een musj
 Gouda tussen torens van Goudse kaas door (keuze van de gebruiker). Maker voorlopig "Al Qalam
 kids". Staat in `public/fladder/` (ES-modules zonder build), op de homepage in Lichting 4.
 
-- Eén knop (spatie, pijl omhoog, W, klik, tik). Elke toren = 1 punt; kaas, straat of bovenkant
+- Eén knop (spatie, pijl omhoog, W, klik, tik). Spatie en Enter doen in een kaart de hoofdknop
+  (die heeft focus), Escape of P is pauze, M is geluid. Elke toren = 1 punt; kaas, straat of bovenkant
   raken = einde. De eerste 3 torens hebben een opening van 210, daarna 3 kleiner per toren tot
   150; snelheid 170 + 3 per punt tot 250. Na elke 10 punten: avond → nacht → ochtend.
   Beste score en geluid aan/uit in `localStorage` (`fladder`).
@@ -641,7 +642,7 @@ kids". Staat in `public/fladder/` (ES-modules zonder build), op de homepage in L
   straat · `cheese.js` kaastorens · `bird.js` musje · `fx.js` +1, sterretjes, veertjes ·
   `controls.js` toetsen, tikken, geluidsknop · `sound.js` · `storage.js` · `screens.js`
   menu, pauze en eindscherm met hun knoppen · `stage.js` canvas passend op het scherm ·
-  `app.js` spelverloop en spellus. Thumbnail en deelbeeld zijn gerenderd uit de eigen
+  `events.js` geluid en effecten bij punt, botsing en landen · `app.js` spelverloop en spellus. Thumbnail en deelbeeld zijn gerenderd uit de eigen
   tekeningen (headless Chrome); het hulpscript staat niet in de repo.
 - Het eindscherm wacht 1 s (`END_WAIT` in `app.js`, knoppen flets), zodat een kind dat nog
   aan het tikken is eerst zijn score ziet; daarna is een tik naast de kaart ook "Opnieuw".
