@@ -81,6 +81,7 @@ export function createScene(keyGlyph, keyName) {
       const wobble = Math.sin(t * 34) * (1 + progress(g) * 2);
       return { mood: 'scared', arms: 'hold', look, wobble };
     }
+    if (!flight && g.holder === i && g.drop > 0) return { mood: 'scared', arms: 'down', look };
     return { mood: 'happy', arms: 'down', look };
   }
 
