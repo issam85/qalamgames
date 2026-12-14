@@ -8,7 +8,7 @@ import { DRY_STEPS, TAP_DRY, onHair, untangle, tapHair } from './salon-actions.j
 import { createCutter } from './salon-cut.js';
 import { renderSalonPanel } from './salon-panel.js';
 import { trackPointer, onFrame } from './pointer.js';
-import { today } from './ui.js';
+import { today, toolPoint } from './ui.js';
 
 const [stageEl, hintEl] = ['stage', 'hint'].map((name) => document.getElementById(`kapper-${name}`));
 
@@ -91,14 +91,16 @@ function drag(p, from) {
 function onDown(p) {
   pointer = p;
   tap(p);
-  drag(p, p);
+  const t = toolPoint(p);
+  drag(t, t);
   draw();
 }
 
 function onMove(p, pressed) {
-  const from = pointer || p;
+  const from = toolPoint(pointer);
   pointer = p;
-  if (p && pressed) drag(p, from);
+  const t = toolPoint(p);
+  if (p && pressed) drag(t, from || t);
   redraw();
 }
 

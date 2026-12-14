@@ -5,7 +5,7 @@ import { MEMBERS, READ_STEPS, freshFamily, newDay, progress, allFed, memberAt, r
 import { familySvg } from './family-scene.js';
 import { trackPointer, onFrame } from './pointer.js';
 import { roomScreen } from './screen.js';
-import { button, keyed, glyphIcon, cursorSvg, today } from './ui.js';
+import { button, keyed, glyphIcon, cursorSvg, today, toolPoint } from './ui.js';
 
 roomScreen({ room: 'gezin', title: 'Gezin', nav: 'Wat ga je doen', stage: 'salon-stage', heading: 'Gelukkig' });
 const navEl = document.getElementById('gezin-nav');
@@ -100,13 +100,13 @@ export function initFamily(familyApi) {
   trackPointer(stageEl, {
     down: (p) => {
       pointer = p;
-      if (tool.key === 'boek') read(p);
+      if (tool.key === 'boek') read(toolPoint(p));
       else tap(p);
       draw();
     },
     move: (p, pressed) => {
       pointer = p;
-      if (p && pressed && tool.key === 'boek') read(p);
+      if (p && pressed && tool.key === 'boek') read(toolPoint(p));
       redraw();
     },
     up: () => {},

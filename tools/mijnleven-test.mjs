@@ -4,7 +4,7 @@ import { freshCook, recipeOf, phase, add, stir, judge, keepMeal, panTap, BOWL } 
 import { SPOTS, wash, stepDone } from '../public/mijnleven/bath.js';
 import { ITEMS, buy } from '../public/mijnleven/shop.js';
 import { MEMBERS, freshFamily, act, readTo, progress, THROWS } from '../public/mijnleven/family.js';
-import { localDate, today, setNights } from '../public/mijnleven/ui.js';
+import { localDate, today, setNights, toolPoint } from '../public/mijnleven/ui.js';
 
 let count = 0;
 let failed = 0;
@@ -45,6 +45,12 @@ const dirty = SPOTS.map(() => 0);
 SPOTS.forEach(([x, y], i) => check(`spons op plek ${i}`, wash(dirty, { x, y }, 'spons')?.[i] === 1));
 check('handdoek op een vieze plek doet niets', wash(dirty, { x: SPOTS[0][0], y: SPOTS[0][1] }, 'handdoek') === null);
 check('overal schuim = spons klaar', stepDone(SPOTS.map(() => 1), 'spons') && !stepDone(dirty, 'spons'));
+
+// een vinger staat 40 onder het plaatje: het gereedschap werkt waar het plaatje is
+const finger = SPOTS.map(([x, y]) => ({ x, y: y + 40, touch: true }));
+check('vinger onder de plek wast de plek', finger.every((p) => wash(dirty, toolPoint(p), 'spons')));
+check('zonder toolPoint is het mis', !finger.every((p) => wash(dirty, p, 'spons')));
+check('de muis wijst zelf', toolPoint({ x: 1, y: 50, touch: false }).y === 50 && toolPoint(null) === null);
 
 // de winkel: 16 dingen voor samen 69 sterren
 const total = ITEMS.reduce((sum, item) => sum + item.price, 0);

@@ -6,7 +6,7 @@ import { BRUSH_STEPS, freshBath, newDay, washed, progress, wash, stepDone, neede
 import { showerSvg, mirrorSvg } from './bath-scene.js';
 import { trackPointer, onFrame } from './pointer.js';
 import { roomScreen } from './screen.js';
-import { button, swatch, keyed, pulse, today } from './ui.js';
+import { button, swatch, keyed, pulse, today, toolPoint } from './ui.js';
 
 roomScreen({
   room: 'bad', title: 'Badkamer', nav: 'Spullen in de badkamer', stage: 'salon-stage', heading: 'Schoon',
@@ -112,12 +112,12 @@ export function initBathroom(bathApi) {
     down: (p) => {
       pointer = p;
       tap(p);
-      drag(p);
+      drag(toolPoint(p));
       draw();
     },
     move: (p, pressed) => {
       pointer = p;
-      if (p && pressed) drag(p);
+      if (p && pressed) drag(toolPoint(p));
       redraw();
     },
     up: () => {},

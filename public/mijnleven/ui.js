@@ -51,12 +51,16 @@ export function pulse(btn) {
 // een tekening van een kamer, in hetzelfde vak als de kapper (30,0 – 270,340)
 export const sceneSvg = (label, inner) => scoped(`<svg viewBox="30 0 240 340" role="img" aria-label="${label}">${inner}</svg>`);
 
+// Bij een vinger staat het plaatje zoveel hoger, anders zit je vinger erop. Het
+// gereedschap werkt bij het slepen ook op die plek: toolPoint(p) = waar het plaatje is
+const LIFT = 40;
+export const toolPoint = (p) => (p && p.touch ? { ...p, y: p.y - LIFT } : p);
+
 // Het plaatje dat met muis of vinger meebeweegt; p = { x, y, touch } in het vak van de
-// tekening. Bij een vinger staat het plaatje iets hoger, anders zit je vinger erop.
+// tekening.
 export function cursorSvg(glyph, p, turn = -20) {
   if (!p) return '';
-  const y = p.touch ? p.y - 40 : p.y;
-  return `<g transform="translate(${p.x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn})" opacity="0.95" pointer-events="none">${glyph}</g>`;
+  return `<g transform="translate(${p.x.toFixed(1)} ${toolPoint(p).y.toFixed(1)}) rotate(${turn})" opacity="0.95" pointer-events="none">${glyph}</g>`;
 }
 
 // De dag in het spel: de echte datum (hier, niet in Londen), plus het aantal nachten

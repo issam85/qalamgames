@@ -7,7 +7,7 @@ import { BAKE_MS, WIDER, freshCook, recipeOf, phase, add, stir, judge, keepMeal,
 import { kitchenSvg } from './cook-scene.js';
 import { renderKitchenPanel, kitchenMeter } from './kitchen-panel.js';
 import { trackPointer, onFrame } from './pointer.js';
-import { cursorSvg, pulse, today } from './ui.js';
+import { cursorSvg, pulse, today, toolPoint } from './ui.js';
 
 const screenEl = document.getElementById('screen-keuken');
 const stageEl = document.getElementById('keuken-stage');
@@ -106,7 +106,7 @@ function onMove(p, pressed) {
   const from = pointer || p;
   pointer = p;
   if (p && pressed && phase(cook) === 'roeren') {
-    cook = stir(cook, from, p);
+    cook = stir(cook, toolPoint(from), toolPoint(p));
     if (phase(cook) === 'vuur') {
       light();
       render();

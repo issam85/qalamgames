@@ -280,7 +280,8 @@ https://claude.ai/artifact/PEg7qC9eBYx5Fp4X2mryHq (Kledingkast, Kapper, Het huis
   · `storage.js` (kijkt de outfit per categorie na) · `ui.js` · `pointer.js` slepen
   met muis of vinger op een tekening (rekent om naar de viewBox, met pointer capture
   omdat de SVG bij elke beweging opnieuw wordt gemaakt; alleen de eerste vinger telt;
-  `p.touch` = vinger, dan staat het plaatje 40 hoger; `onFrame(draw)` tekent hooguit
+  `p.touch` = vinger, dan staat het plaatje 40 hoger en werkt het gereedschap bij het
+  slepen op die plek: `toolPoint(p)` in `ui.js`; `onFrame(draw)` tekent hooguit
   één keer per beeldje; gebruik dit voor elke kamer waar je sleept) ·
   `thumbs.js` + `thumbs-hair.js` plaatjes van kleding, kapsels en haarspullen ·
   decor: `decor.js` kamerdecor · `house-icons.js` icoontjes in het huis ·
