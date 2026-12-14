@@ -1,26 +1,16 @@
 // De spelregels, zonder tekenen of geluid (zo te testen). Spelers zitten op volgorde
 // in de kring; de bom gaat altijd naar de volgende die nog meedoet.
 import { cpuPlan } from './cpu.js';
+import { progress, alive, emit, nextAlive } from './game-util.js';
+import { explode, isFinished, finish } from './ending.js';
+
+export { progress, nextAlive };
 
 export const FUSE_MIN = 12;
 export const FUSE_MAX = 30;
 const INTRO = 1.8;
-const BOOM = 2.6;
 const DROP = 0.8; // zo lang ben je de bom kwijt als je hem laat vallen
 const GRACE = 0.16; // zo kort voor de landing telt een druk nog als goed
-
-export const progress = (g) => Math.min(1, g.elapsed / g.fuse);
-const alive = (g) => g.players.filter((p) => !p.out);
-const emit = (g, type, data = {}) => g.events.push({ type, ...data });
-
-export function nextAlive(g, i) {
-  const n = g.players.length;
-  for (let k = 1; k <= n; k++) {
-    const j = (i + k) % n;
-    if (!g.players[j].out) return j;
-  }
-  return i;
-}
 
 export function startRound(g) {
   const first = g.loser >= 0 ? nextAlive(g, g.loser)
@@ -53,9 +43,10 @@ function land(g) {
     if (early) {
       g.drop = DROP;
       emit(g, 'drop', { who: to });
-    } else if (buffered) {
-      throwBomb(g, to);
+      return;
     }
+    emit(g, 'land', { who: to });
+    if (buffered) throwBomb(g, to);
     return;
   }
   const plan = cpuPlan(progress(g), g.rng);
@@ -64,31 +55,6 @@ function land(g) {
     g.drop = DROP;
     emit(g, 'drop', { who: to });
   }
-}
-
-function explode(g) {
-  // Ontploft hij in de lucht, dan is de ontvanger de pineut: doorgeven is doorgeven.
-  const loser = g.flight ? g.flight.to : g.holder;
-  g.flight = null;
-  g.holder = loser;
-  g.loser = loser;
-  g.players[loser].place = alive(g).length;
-  g.players[loser].out = true;
-  g.phase = 'boom';
-  g.timer = BOOM;
-  emit(g, 'boom', { who: loser });
-}
-
-function isFinished(g) {
-  const left = alive(g);
-  return left.length === 1 || !left.some((p) => p.human >= 0);
-}
-
-function finish(g) {
-  const left = alive(g);
-  if (left.length === 1) left[0].place = 1;
-  g.phase = 'over';
-  emit(g, 'over');
 }
 
 function play(g, dt) {
@@ -100,7 +66,7 @@ function play(g, dt) {
   const p = progress(g);
   const before = Math.floor(g.blink);
   g.blink += dt * (1.4 + 9.6 * p * p);
-  if (Math.floor(g.blink) > before) emit(g, 'tick', { n: Math.floor(g.blink) });
+  if (Math.floor(g.blink) > before) emit(g, 'tick', { n: Math.floor(g.blink), p });
   if (g.flight) {
     g.flight.t += dt;
     if (g.flight.t >= g.flight.dur) land(g);

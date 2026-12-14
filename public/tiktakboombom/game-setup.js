@@ -29,6 +29,6 @@ export function createGame(humans, rng = Math.random) {
   });
   return {
     players, humans, rng, phase: 'menu', round: 0, timer: 0, fuse: 1, elapsed: 0, blink: 0,
-    holder: 0, flight: null, drop: 0, wait: 0, loser: -1, events: [],
+    holder: 0, flight: null, drop: 0, wait: 0, loser: -1, air: false, events: [],
   };
 }

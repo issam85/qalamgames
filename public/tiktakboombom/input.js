@@ -1,6 +1,9 @@
 // Doorgeven met één toets per speler, ver uit elkaar over het toetsenbord.
 // Op een tablet tik je bij je eigen poppetje (app.js zoekt uit wie dat is).
-export const isTouch = () => matchMedia('(hover: none)').matches;
+// Toont het spel een handje of een toets? Dat volgt wat je het laatst gebruikte, want een
+// Chromebook heeft vaak allebei.
+let touch = matchMedia('(hover: none)').matches;
+export const isTouch = () => touch;
 
 // e.code, zodat het ook werkt met een ander toetsenbord of hoofdletters.
 const KEYS = {
@@ -32,21 +35,35 @@ export function keyName(human, humans) {
   return isTouch() ? '' : KEYS[LAYOUTS[humans][human]].name;
 }
 
-// h: getHumans(), playing(), onKey(who), onTap(clientX, clientY), onEscape(), onActivity()
+// h: getHumans(), playing(), onKey(who), onScreenKey(e), onTap(clientX, clientY),
+// onEscape(), onActivity(), onSwitch() = van toetsen naar tikken of terug
 export function bindInput(stage, h) {
+  function use(byTouch) {
+    if (touch === byTouch) return;
+    touch = byTouch;
+    h.onSwitch();
+  }
+
   addEventListener('keydown', (e) => {
     h.onActivity();
+    if (KEYS[e.code] || /^(Digit|Numpad)[1-5]$/.test(e.code)) use(false);
     if (e.code === 'Escape') {
       h.onEscape();
       return;
     }
-    if (e.target.closest?.('.overlay') || !h.playing()) return;
+    if (!h.playing()) {
+      h.onScreenKey(e);
+      return;
+    }
     if (SCROLL.has(e.code)) e.preventDefault();
     if (e.repeat) return;
     const who = LAYOUTS[h.getHumans()].indexOf(e.code);
     if (who >= 0) h.onKey(who);
   });
-  addEventListener('pointerdown', h.onActivity);
+  addEventListener('pointerdown', (e) => {
+    h.onActivity();
+    if (e.pointerType === 'touch') use(true);
+  });
   stage.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     h.onTap(e.clientX, e.clientY);

@@ -1,56 +1,14 @@
-// Tekent de kring: wie staat waar, waar is de bom en wie kijkt er bang.
+// Tekent de kring: de kinderen, de bom en wie er bang kijkt (wie waar staat: seats.js).
 import { progress } from './game.js';
 import { drawKid, drawSweat } from './kid.js';
 import { drawBomb } from './bomb.js';
-import { drawGround, drawArrows, drawDanger, ellipsePoint } from './scene-bg.js';
+import { createSeats, CHEST } from './seats.js';
+import { drawGround, drawArrows, drawDanger } from './scene-bg.js';
 import { drawName, drawKeyPrompt, drawWait, drawTikTak, drawTopBar, drawBanners } from './scene-hud.js';
 
-const LANDSCAPE = { w: 960, h: 540, cx: 480, cy: 332, rx: 318, ry: 152 };
-const PORTRAIT = { w: 540, h: 860, cx: 270, cy: 500, rx: 176, ry: 268 };
-const CHEST = 44;
-
 export function createScene(keyGlyph, keyName) {
-  let view = LANDSCAPE;
-  const angles = [];
-
-  const inCircle = (g, i) => !g.players[i].out
-    || (i === g.loser && (g.phase === 'boom' || g.phase === 'over'));
-  const seated = (g) => g.players.map((_, i) => i).filter((i) => inCircle(g, i));
-  const pos = (i) => ellipsePoint(view, angles[i] ?? 0);
-
-  function targets(g) {
-    const list = seated(g);
-    const base = -Math.PI / 2 - (g.humans >= 2 ? Math.PI / 3 : 0);
-    const map = {};
-    list.forEach((i, k) => { map[i] = base + (k * Math.PI * 2) / list.length; });
-    return map;
-  }
-
-  function update(g, dt) {
-    const map = targets(g);
-    Object.entries(map).forEach(([i, target]) => {
-      if (angles[i] === undefined) angles[i] = target;
-      let d = (target - angles[i]) % (Math.PI * 2);
-      if (d > Math.PI) d -= Math.PI * 2;
-      if (d < -Math.PI) d += Math.PI * 2;
-      angles[i] += d * Math.min(1, dt * 5);
-    });
-  }
-
-  // Op een tablet: welke speler staat het dichtst bij waar je tikt (op het veld)?
-  // Je tikt meestal op het lijf, dus rekenen vanaf een stukje lager: de voeten.
-  function nearestHuman(g, x, y) {
-    const a = Math.atan2((y + CHEST - view.cy) / view.ry, (x - view.cx) / view.rx);
-    let best = -1;
-    let bestD = Infinity;
-    g.players.forEach((p, i) => {
-      if (p.out || p.human < 0 || angles[i] === undefined) return;
-      let d = Math.abs(a - angles[i]) % (Math.PI * 2);
-      if (d > Math.PI) d = Math.PI * 2 - d;
-      if (d < bestD) [best, bestD] = [p.human, d];
-    });
-    return best;
-  }
+  const seats = createSeats();
+  const { seated, pos, promptAt } = seats;
 
   function bombPos(g) {
     const { flight } = g;
@@ -81,6 +39,7 @@ export function createScene(keyGlyph, keyName) {
       const wobble = Math.sin(t * 34) * (1 + progress(g) * 2);
       return { mood: 'scared', arms: 'hold', look, wobble };
     }
+    if (!flight && g.holder === i && g.drop > 0) return { mood: 'scared', arms: 'down', look };
     return { mood: 'happy', arms: 'down', look };
   }
 
@@ -100,21 +59,22 @@ export function createScene(keyGlyph, keyName) {
     if (pose.arms === 'hold' && progress(g) > 0.35) drawSweat(c, p.x, p.y, t);
     drawName(c, player, p.x, p.y, g.humans > 1 && player.human >= 0 ? keyName(player.human, g.humans) : '');
     if (player.human < 0 || player.out || g.phase !== 'play') return;
+    const at = promptAt(p);
     if (!g.flight && g.holder === i && g.drop <= 0) {
-      drawKeyPrompt(c, keyGlyph(player.human, g.humans), p.x, Math.max(36, p.y - 142), t);
+      drawKeyPrompt(c, keyGlyph(player.human, g.humans), at.x, at.y, t);
     } else if (g.flight?.to === i) {
-      drawWait(c, p.x, Math.max(30, p.y - 134));
+      drawWait(c, at.x, at.y + 8);
     }
   }
 
   function draw(c, g, t) {
-    const v = view;
+    const v = seats.view;
     const p = g.phase === 'play' ? progress(g) : 0;
     const lit = (g.blink % 1) < 0.55;
     const showBomb = g.phase === 'play' || g.phase === 'intro' || g.phase === 'menu';
     const bomb = bombPos(g);
     drawGround(c, v);
-    drawArrows(c, v, seated(g).map((i) => angles[i] ?? 0));
+    drawArrows(c, v, seated(g).map(seats.angle));
     drawTopBar(c, v, g);
     [...seated(g)].sort((a, b) => pos(a).y - pos(b).y).forEach((who) => drawPerson(c, g, who, bomb, t));
     if (showBomb) drawBomb(c, bomb.x, bomb.y, 19 + p * 5, lit, t);
@@ -124,13 +84,14 @@ export function createScene(keyGlyph, keyName) {
   }
 
   return {
-    update,
+    update: seats.update,
     draw,
-    drawBanners: (c, g, touch) => drawBanners(c, view, g, touch),
+    drawBanners: (c, g, touch) => drawBanners(c, seats.view, g, touch),
     pos,
-    nearestHuman,
-    reset() { angles.length = 0; },
-    setPortrait(portrait) { view = portrait ? PORTRAIT : LANDSCAPE; return view; },
-    get view() { return view; },
+    promptAt,
+    humanAt: seats.humanAt,
+    reset: seats.reset,
+    setPortrait: seats.setPortrait,
+    get view() { return seats.view; },
   };
 }

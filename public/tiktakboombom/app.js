@@ -8,6 +8,8 @@ import { createFx } from './fx.js';
 import { sound, unlockSound, isMuted, setMuted } from './sound.js';
 import { addDots, choosePlayers, showResult, showMute } from './menu.js';
 import { createPresses } from './presses.js';
+import { createScreenKeys } from './screen-keys.js';
+import { createHandler } from './events.js';
 
 const $ = (id) => document.getElementById(id);
 const stage = $('stage');
@@ -38,6 +40,7 @@ function show(screen) {
   paused = screen === 'pause';
   $('to-menu').hidden = Boolean(screen);
   $('mute').hidden = !screen;
+  screenKeys.shown(screen);
 }
 
 const playing = () => $('menu').hidden && $('end').hidden && !paused;
@@ -69,6 +72,13 @@ function resume() {
   document.activeElement?.blur();
 }
 
+function choose(n) {
+  humans = n;
+  choosePlayers(n);
+}
+
+const screenKeys = createScreenKeys({ choose, start: begin, resume, again: begin });
+
 function showEnd() {
   const r = resultOf(game);
   showResult(r);
@@ -77,21 +87,7 @@ function showEnd() {
   else sound.lose();
 }
 
-function handle(e) {
-  const at = e.who === undefined ? null : scene.pos(e.who);
-  if (e.type === 'tick') sound.tick(e.n);
-  else if (e.type === 'throw') sound.toss();
-  else if (e.type === 'go') sound.go();
-  else if (e.type === 'over') showEnd();
-  else if (e.type === 'early') fx.pop('✋ Te vroeg!', at.x, at.y - 120, '#ffd43b');
-  else if (e.type === 'drop') {
-    sound.oops();
-    fx.pop('😬 Oeps!', at.x, at.y - 120, '#ff8a65');
-  } else if (e.type === 'boom') {
-    sound.boom();
-    fx.boom(at.x, at.y - 44);
-  }
-}
+const handle = createHandler({ scene, fx, sound, showEnd });
 
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
@@ -117,8 +113,8 @@ function frame(now) {
 addDots();
 document.querySelectorAll('[data-players]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    humans = Number(btn.dataset.players);
-    choosePlayers(humans);
+    choose(Number(btn.dataset.players));
+    screenKeys.focusMain(); // Enter start nu, in plaats van nog een keer te kiezen
   });
 });
 $('start').addEventListener('click', begin);
@@ -140,9 +136,11 @@ bindInput(stage, {
   getHumans: () => humans,
   playing,
   onKey: presses.onKey,
+  onScreenKey: screenKeys.onKey,
   onTap: presses.onTap,
   onEscape: () => (paused ? resume() : pause()),
   onActivity: unlockSound,
+  onSwitch: () => choosePlayers(humans),
 });
 addEventListener('resize', fit);
 fit();

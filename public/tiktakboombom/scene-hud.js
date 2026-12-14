@@ -61,11 +61,13 @@ export function drawTikTak(c, v, text, urgent) {
 export function drawTopBar(c, v, g) {
   // Staand bovenaan in het midden; liggend rechtsboven, want daar zou de toets van het
   // kind bovenaan in de kring eroverheen vallen.
-  const x = v.h > v.w ? v.w / 2 : v.w - 110;
+  const portrait = v.h > v.w;
+  const x = portrait ? v.w / 2 : v.w - 110;
   if (g.round > 0) pill(c, `Ronde ${g.round}`, x, 30, 19, 'rgba(255,255,255,.92)', '#1565c0');
   const justHit = g.phase === 'boom' || g.phase === 'over' ? g.players[g.loser] : null;
   g.players.filter((p) => p.out && p !== justHit).forEach((p, i) => {
-    drawKid(c, p.kid, 100 + i * 56, 72, 0.5, { mood: 'soot' });
+    // staand dichter op elkaar: tussen de knop linksboven en het rondje in het midden
+    drawKid(c, p.kid, portrait ? 74 + i * 44 : 100 + i * 56, 72, 0.5, { mood: 'soot' });
   });
 }
 
@@ -81,7 +83,7 @@ export function drawBanners(c, v, g, touch) {
     banner(c, v, `Ronde ${g.round}`, touch ? 'Tik zodra de bom bij je is!' : 'Klaar om door te geven?', '#ffd43b');
   } else if (g.phase === 'boom') {
     const p = g.players[g.loser];
-    const small = `${p.name} hield de bom vast!`;
+    const small = g.air ? `${p.name} kreeg hem te laat!` : `${p.name} hield de bom vast!`;
     banner(c, v, 'BOEM!', small, '#ff7043');
     // het uitgevallen kind, met roet, links naast de tekst
     const half = Math.max(c.measureText(small).width / 2, 120);

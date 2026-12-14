@@ -1,6 +1,7 @@
 // Geluiden, gemaakt met Web Audio (geen bestanden). De aan/uit-stand wordt onthouden.
 const KEY = 'tiktakboombom-geluid';
 let ctx = null;
+let out = null; // één uitgang voor alles, zodat een harde knal niet kraakt
 
 function readMuted() {
   try {
@@ -26,7 +27,12 @@ export function setMuted(value) {
 // Moet na een klik of toets, anders blokkeert de browser het geluid.
 export function unlockSound() {
   const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!ctx && Audio) ctx = new Audio();
+  if (!ctx && Audio) {
+    ctx = new Audio();
+    out = ctx.createGain();
+    out.gain.value = 0.7;
+    out.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
+  }
   ctx?.resume().catch(() => {});
 }
 
@@ -46,17 +52,21 @@ function tone(freq, dur, type, vol, slideTo, delay = 0) {
   if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, at + dur);
   gain.gain.setValueAtTime(vol, at);
   gain.gain.exponentialRampToValueAtTime(0.001, at + dur);
-  osc.connect(gain).connect(ctx.destination);
+  osc.connect(gain).connect(out);
   osc.start(at);
   osc.stop(at + dur);
+}
+
+// Ruis die wegsterft, evenveel boven als onder nul (anders kraakt de luidspreker).
+export function noiseData(size, rand) {
+  return Float32Array.from({ length: size }, (_, i) => (rand() * 2 - 1) * (1 - i / size));
 }
 
 function noise(dur, vol) {
   if (muted || !ctx) return;
   const size = Math.floor(ctx.sampleRate * dur);
   const buffer = ctx.createBuffer(1, size, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < size; i++) data[i] = Math.random() * (1 - i / size);
+  buffer.copyToChannel(noiseData(size, Math.random), 0);
   const src = ctx.createBufferSource();
   const filter = ctx.createBiquadFilter();
   const gain = ctx.createGain();
@@ -65,18 +75,20 @@ function noise(dur, vol) {
   filter.frequency.setValueAtTime(1800, ctx.currentTime);
   filter.frequency.exponentialRampToValueAtTime(120, ctx.currentTime + dur);
   gain.gain.value = vol;
-  src.connect(filter).connect(gain).connect(ctx.destination);
+  src.connect(filter).connect(gain).connect(out);
   src.start();
 }
 
 export const sound = {
-  tick: (n) => tone(n % 2 ? 1250 : 930, 0.05, 'square', 0.06),
+  // p = hoe ver de lont is (0 tot 1): hoger en iets harder naar het einde toe
+  tick: (n, p) => tone((n % 2 ? 1000 : 800) + 500 * p, 0.05, 'square', 0.05 + 0.04 * p),
   toss: () => tone(420, 0.16, 'triangle', 0.14, 820),
+  catch: () => tone(300, 0.06, 'sine', 0.12, 200),
   oops: () => tone(320, 0.32, 'sawtooth', 0.12, 90),
   go: () => tone(880, 0.16, 'triangle', 0.18),
   boom() {
-    noise(1.3, 0.9);
-    tone(120, 0.9, 'sine', 0.6, 30);
+    noise(1.3, 0.5);
+    tone(140, 0.9, 'sine', 0.4, 40);
   },
   win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.24, 'triangle', 0.2, null, i * 0.14)),
   lose: () => [392, 330, 262].forEach((f, i) => tone(f, 0.3, 'triangle', 0.16, null, i * 0.2)),
