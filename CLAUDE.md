@@ -636,7 +636,8 @@ kids". Staat in `public/fladder/` (ES-modules zonder build), op de homepage in L
 - Maat van het musje (`SIZE`, wens van de gebruiker): begint 1,3× zo groot, vanaf 10 punten
   gewoon (1×), vanaf 20 punten 0,85×. In en vlak bij de opening van een kaastoren krimpt het
   vanzelf naar 0,75× daarvan en daarna groeit het weer; botsen rekent met de maat.
-- Alle getallen om het makkelijker of moeilijker te maken staan in `config.js`.
+- Alle getallen om het makkelijker of moeilijker te maken staan in `config.js`. Na een wijziging
+  aan `config.js` of `world.js`: `node tools/fladder-proef.mjs` (40 van 40 op elke maat, ± 30 s).
 - `world.js` regels (zonder tekenen, zo te testen) · `scene.js` alles samen tekenen ·
   `sky.js` lucht, sterren, zon/maan, wolken · `skyline.js` grachtenhuizen, stadhuis, molen,
   straat · `cheese.js` kaastorens · `bird.js` musje · `fx.js` +1, sterretjes, veertjes ·
