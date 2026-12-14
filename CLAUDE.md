@@ -358,7 +358,8 @@ bordspel, daarom heet dit spel Tiktak Boom Bom. Maker voorlopig "Al Qalam kids".
 - Lont 12–30 s, knippert steeds sneller. Druk je terwijl de bom nog naar je toe vliegt, dan
   valt hij (0,8 s kwijt); in de laatste 0,16 s van de vlucht telt een druk al als goed. Ontploft hij in de lucht, dan ligt de ontvanger eruit. Het spel
   stopt zodra er één over is of geen enkele speler meer meedoet.
-- `game.js` regels (zonder tekenen, zo te testen) · `game-setup.js` · `result.js` · `cpu.js` ·
+- `game.js` regels (zonder tekenen, zo te testen) · `game-util.js` hulpjes · `ending.js` knal en
+  einde · `game-setup.js` · `result.js` · `cpu.js` · `events.js` geluid en effect per gebeurtenis ·
   `scene.js` + `scene-bg.js` + `scene-hud.js` · `kid.js` · `bomb.js` · `fx.js` · `sound.js` ·
   `input.js` · `presses.js` (toets of tik → speler, kring) · `menu.js` (startscherm,
   eindscherm, geluidsknop) · `app.js` · `controls.css`. Thumbnail en deelbeeld zijn gemaakt uit de eigen tekeningen.

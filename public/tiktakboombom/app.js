@@ -8,6 +8,7 @@ import { createFx } from './fx.js';
 import { sound, unlockSound, isMuted, setMuted } from './sound.js';
 import { addDots, choosePlayers, showResult, showMute } from './menu.js';
 import { createPresses } from './presses.js';
+import { createHandler } from './events.js';
 
 const $ = (id) => document.getElementById(id);
 const stage = $('stage');
@@ -77,21 +78,7 @@ function showEnd() {
   else sound.lose();
 }
 
-function handle(e) {
-  const at = e.who === undefined ? null : scene.pos(e.who);
-  if (e.type === 'tick') sound.tick(e.n);
-  else if (e.type === 'throw') sound.toss();
-  else if (e.type === 'go') sound.go();
-  else if (e.type === 'over') showEnd();
-  else if (e.type === 'early') fx.pop('✋ Te vroeg!', at.x, at.y - 120, '#ffd43b');
-  else if (e.type === 'drop') {
-    sound.oops();
-    fx.pop('😬 Oeps!', at.x, at.y - 120, '#ff8a65');
-  } else if (e.type === 'boom') {
-    sound.boom();
-    fx.boom(at.x, at.y - 44);
-  }
-}
+const handle = createHandler({ scene, fx, sound, showEnd });
 
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
