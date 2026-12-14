@@ -27,10 +27,10 @@ export function createPlayer({ id, team = 0, attack = 1, x = 0, z = 0 }) {
     tackleHit: false,
     stumble: 0, // even niets kunnen na een gemiste tackle
     held: {}, // welke actietoetsen vorige stap ingedrukt waren
-    y: 0, // hoogte boven de vloer (Jezusloop)
+    y: 0, // hoogte boven de vloer (Luchtloop)
     air: 0, // tijd over in de lucht
     flip: 0, // tijd over voor een krulschot
-    jesusUsed: false, // de Jezusloop kan één keer per wedstrijd
+    airUsed: false, // de Luchtloop kan één keer per wedstrijd
   };
 }
 

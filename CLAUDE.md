@@ -736,10 +736,10 @@ in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outm
   gezet in `collide.js`) en neem je hem binnen 2 s zelf weer aan, dan begint de flip reset (3 s).
   Schiet je dan, dan krijg je een krulschot: 15% harder, eerst 0,26 rad naar buiten en per
   afgelegde meter terug naar waar je mikte (`ball.curve`); tegen de keeper op Lastig 28/40 raak
-  tegen 16/40 gewoon. Druk je Lob (of op een losse eigen kaatsbal dichtbij), dan de Jezusloop: 5 s
+  tegen 16/40 gewoon. Druk je Lob (of op een losse eigen kaatsbal dichtbij), dan de Luchtloop: 5 s
   met de bal 1,3 m boven de grond (`player.y`, `player.air`), niemand kan tackelen, over anderen
   heen, schieten gaat omlaag naar het doel; bal weg = landen; één keer per wedstrijd
-  (`jesusUsed`). In beeld zweeft het lijf boven schaduw en ring. CPU's doen de trucs (nog) niet
+  (`airUsed`). In beeld zweeft het lijf boven schaduw en ring. CPU's doen de trucs (nog) niet
   bewust. Test: `tools/outmatch-test-trucs.mjs`.
 - Penalty's (`shootout.js` volgorde en winnaar, `penalty.js` één penalty, `penalty3d.js`
   doelwit en pijl): 3 per team om en om, daarna tot er een verschil is; stip op 5 m (`MATCH.spot`, ook

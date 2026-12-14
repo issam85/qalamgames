@@ -1,5 +1,5 @@
 // Trucs na een kaatsbal: schiet de bal tegen de rand en neem hem zelf weer aan.
-// Flip reset: schiet binnen 3 s = een krulschot. Jezusloop: Lob = springen en 5 s door de lucht lopen.
+// Flip reset: schiet binnen 3 s = een krulschot. Luchtloop: Lob = springen en 5 s door de lucht lopen.
 import { TRICK, BALL, FIELD } from './config.js';
 
 // de bal kaatst hard tegen de rand (aangeroepen vanuit collide.js)
@@ -26,15 +26,15 @@ export function onControl(player, ball, events) {
 }
 
 // Lob na een kaatsbal: springen, de bal pakken en door de lucht lopen (één keer per wedstrijd)
-export function tryJesus(player, ball, events) {
-  if (player.jesusUsed || player.air > 0) return false;
+export function tryAirWalk(player, ball, events) {
+  if (player.airUsed || player.air > 0) return false;
   const r = ball.rebound;
   const near = Math.hypot(ball.pos.x - player.pos.x, ball.pos.z - player.pos.z) < TRICK.reach;
   const loose = !ball.owner && r && r.by === player && near && ball.pos.y < 3;
   if (!(ball.owner === player && player.flip > 0) && !loose) return false;
   Object.assign(ball, { owner: player, lastTouch: player, ownTime: 0, rebound: null });
-  Object.assign(player, { flip: 0, air: TRICK.air, jesusUsed: true });
-  events.push({ type: 'jesus', player });
+  Object.assign(player, { flip: 0, air: TRICK.air, airUsed: true });
+  events.push({ type: 'airwalk', player });
   return true;
 }
 

@@ -123,7 +123,7 @@ export function poseFigure(fig, player, dt) {
     fig.legs[1].rotation.z = -0.9 + t * 2.2; // de trap naar voren
     fig.arms[0].rotation.z = 0.7;
   }
-  const lift = player.y || 0; // Jezusloop: het lijf zweeft boven zijn schaduw
+  const lift = player.y || 0; // Luchtloop: het lijf zweeft boven zijn schaduw
   fig.body.position.y += lift;
   if (fig.tag) fig.tag.children[1].position.y = 2.15 + lift;
 }

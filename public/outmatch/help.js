@@ -28,11 +28,11 @@ function touch(count) {
     <li>${kbd('Sprint')}vasthouden = rennen</li></ul>`;
 }
 
-// de trucs: flip reset en Jezusloop
+// de trucs: flip reset en Luchtloop
 function tricks(count, touchMode) {
   const [shoot, lob] = touchMode ? ['Schiet', 'Lob'] : count > 1 ? ['F / Enter', 'R / .'] : ['F', 'R'];
   return `<p class="tricks"><b>Trucs:</b> schiet de bal hard tegen de rand en neem hem zelf weer aan.
-  Binnen 3 seconden ${kbd(shoot)} = krulschot (flip reset). ${kbd(lob)} = Jezusloop: 5 seconden met de bal
+  Binnen 3 seconden ${kbd(shoot)} = krulschot (flip reset). ${kbd(lob)} = Luchtloop: 5 seconden met de bal
   door de lucht, niemand kan je tackelen (één keer per wedstrijd).</p>`;
 }
 

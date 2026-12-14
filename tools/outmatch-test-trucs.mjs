@@ -1,4 +1,4 @@
-// Test de trucs van OutMatch (flip reset en Jezusloop) zonder beeld: node tools/outmatch-test-trucs.mjs
+// Test de trucs van OutMatch (flip reset en Luchtloop) zonder beeld: node tools/outmatch-test-trucs.mjs
 import { STEP, FIELD, TRICK } from '../public/outmatch/config.js';
 import { createMatch, stepMatch } from '../public/outmatch/rules.js';
 
@@ -84,18 +84,18 @@ check('een krulschot buigt', curled.bent > 30 && plain.bent < 3, `(${curled.bent
 check('een krulschot gaat vaker raak dan een gewoon schot', curled.goals > plain.goals);
 check('maar niet altijd', curled.goals < 40);
 
-// Jezusloop: na de kaatsbal op Lob drukken
+// Luchtloop: na de kaatsbal op Lob drukken
 events.length = 0;
 const j = rebound();
 run(j.match, 0.05, { lob: true });
-check('Lob na de kaatsbal = Jezusloop', j.me.air > 4.5 && events.some((e) => e.type === 'jesus'));
+check('Lob na de kaatsbal = Luchtloop', j.me.air > 4.5 && events.some((e) => e.type === 'airwalk'));
 run(j.match, 0.6, { x: 0.3, z: 0 });
 check('je loopt boven de anderen uit', j.me.y > 1.1 && j.match.ball.pos.y > 1.2, `(${j.me.y.toFixed(2)} m)`);
 check('met de bal', j.match.ball.owner === j.me);
 run(j.match, 5, { x: -0.3, z: 0 });
 check('na 5 seconden land je, met de bal aan je voet', j.me.air === 0 && j.me.y < 0.05 && j.match.ball.owner === j.me);
 const again = rebound();
-again.me.jesusUsed = true;
+again.me.airUsed = true;
 run(again.match, 0.05, { lob: true });
 check('maar één keer per wedstrijd', again.me.air === 0);
 
@@ -103,7 +103,7 @@ check('maar één keer per wedstrijd', again.me.air === 0);
 const t = setup(true);
 const rival = t.match.players.find((p) => p.team === 1);
 withBall(t.match, t.me, 0, 0, 0);
-Object.assign(t.me, { air: TRICK.air, y: TRICK.height, jesusUsed: true });
+Object.assign(t.me, { air: TRICK.air, y: TRICK.height, airUsed: true });
 let lost = false;
 run(t.match, 3, () => {
   Object.assign(rival.pos, { x: t.me.pos.x + 0.9, z: t.me.pos.z });
@@ -120,7 +120,7 @@ for (let n = 0; n < 12; n++) {
   run(a.match, 0.5);
   const z = (n % 3) - 1, target = n % 2 ? 1.5 : -1.5;
   withBall(a.match, a.me, 4 + (n % 4), z, Math.atan2(-(target - z), FIELD.halfL - 4));
-  Object.assign(a.me, { air: TRICK.air, y: TRICK.height, jesusUsed: true });
+  Object.assign(a.me, { air: TRICK.air, y: TRICK.height, airUsed: true });
   run(a.match, 0.5, { shoot: true });
   run(a.match, 2, {}, () => a.match.score[0] > 0);
   if (a.match.score[0]) airGoals++;
