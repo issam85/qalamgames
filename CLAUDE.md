@@ -639,9 +639,10 @@ kids". Staat in `public/fladder/` (ES-modules zonder build), op de homepage in L
 - `world.js` regels (zonder tekenen, zo te testen) · `scene.js` alles samen tekenen ·
   `sky.js` lucht, sterren, zon/maan, wolken · `skyline.js` grachtenhuizen, stadhuis, molen,
   straat · `cheese.js` kaastorens · `bird.js` musje · `fx.js` +1, sterretjes, veertjes ·
-  `controls.js` toetsen, tikken, geluidsknop · `sound.js` · `storage.js` · `app.js` schermen
-  en spellus. Thumbnail en deelbeeld zijn gerenderd uit de eigen tekeningen (headless
-  Chrome); het hulpscript staat niet in de repo.
+  `controls.js` toetsen, tikken, geluidsknop · `sound.js` · `storage.js` · `screens.js`
+  menu, pauze en eindscherm met hun knoppen · `app.js` spelverloop en spellus. Thumbnail en
+  deelbeeld zijn gerenderd uit de eigen tekeningen (headless Chrome); het hulpscript staat
+  niet in de repo.
 
 ## OutMatch (nieuw spel, november 2026)
 

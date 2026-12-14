@@ -1,4 +1,4 @@
-// Fladder over Gouda: schermen, spellus en invoer.
+// Fladder over Gouda: spelverloop, spellus en invoer.
 import { fieldSize } from './config.js';
 import { createWorld, flap, step } from './world.js';
 import { createFx, addPoint, addCrash, updateFx } from './fx.js';
@@ -6,11 +6,10 @@ import { createSky, updateSky, drawScene } from './scene.js';
 import { loadBest, saveBest } from './storage.js';
 import { sound, unlockSound } from './sound.js';
 import { bindControls } from './controls.js';
+import { show, showMenu, showEnd, bindButtons } from './screens.js';
 
-const $ = (id) => document.getElementById(id);
-const canvas = $('canvas');
+const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
-const ui = { menu: $('menu'), pause: $('pause'), end: $('end'), back: $('to-menu') };
 
 let world;
 let fx = createFx();
@@ -37,11 +36,6 @@ function newWorld() {
   fit();
 }
 
-function show(name) {
-  for (const key of ['menu', 'pause', 'end']) ui[key].hidden = key !== name;
-  ui.back.hidden = name !== null;
-}
-
 function startGame() {
   unlockSound();
   newWorld();
@@ -58,10 +52,7 @@ function endGame() {
     saveBest(best);
     sound.record();
   }
-  $('end-score').textContent = world.score;
-  $('end-best').textContent = best;
-  $('end-record').hidden = !record;
-  show('end');
+  showEnd(world.score, best, record);
 }
 
 function pause() {
@@ -78,8 +69,7 @@ function resume() {
 function toMenu() {
   newWorld();
   mode = 'menu';
-  $('menu-best').textContent = best;
-  show('menu');
+  showMenu(best);
 }
 
 function handle(events) {
@@ -130,12 +120,7 @@ bindControls({
   start: () => mode === 'menu' && startGame(),
   togglePause: () => (mode === 'play' ? pause() : mode === 'pause' && resume()),
 });
-$('start').addEventListener('click', startGame);
-$('again').addEventListener('click', startGame);
-$('end-menu').addEventListener('click', toMenu);
-$('resume').addEventListener('click', resume);
-$('pause-menu').addEventListener('click', toMenu);
-ui.back.addEventListener('click', pause);
+bindButtons({ start: startGame, again: startGame, menu: toMenu, resume, pause });
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') pause();
