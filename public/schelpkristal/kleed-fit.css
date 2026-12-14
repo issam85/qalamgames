@@ -43,12 +43,15 @@
 @media (prefers-reduced-motion: reduce) { .tap-hand { animation: none; } }
 
 /* kleurrijen: per rij het icoon van wat je kleurt, de kleuren in een strook die opzij
-   schuift; elk rondje minstens 36 px, ook op een kleine tablet */
+   schuift en een pijl naar de rest; elk rondje 40 px, ook op een kleine tablet */
 .swatches { flex-direction: column; flex-wrap: nowrap; gap: 4px; }
 .color-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .row-ico svg { display: block; width: 30px; height: 30px; }
 .strip { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; padding: 4px 3px; }
-.strip .swatch { flex: none; width: 36px; height: 36px; border-width: 3px; }
+.strip .swatch { flex: none; width: 40px; height: 40px; border-width: 3px; }
+.strip-more { flex: none; width: 40px; height: 40px; padding: 6px; border: 0; border-radius: 50%; background: #ffe3f3; }
+.strip-more svg { display: block; width: 100%; height: 100%; }
+.strip-more[hidden] { display: none; }
 
 /* kopje boven een rij in een soort met twee rijen (jurk + patroon, oorbellen + armband) */
 .row-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; font-weight: 800; color: #c2419a; font-size: 14px; }
@@ -72,8 +75,9 @@
 /* telefoon of kleine tablet liggend: soorten alleen als icoon, zodat het paneel meer ruimte
    heeft voor de plaatjes */
 @media (max-height: 520px) and (orientation: landscape) {
-  .kleed { grid-template-columns: 62px minmax(0, 1fr) 340px; }
-  .cats { gap: 4px; }
+  .kleed { grid-template: "cats stage panel" minmax(0, 1fr) / 62px minmax(0, 1fr) 340px; }
+  .cats { display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow-y: auto; }
+  .items { max-height: none; }
   .cat { justify-content: center; padding: 3px; }
   .cat .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   #kleed-title { display: none; }

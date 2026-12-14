@@ -6,7 +6,7 @@
 import { CATS, randomOutfit } from './data.js';
 import { changeLook, lookChoices } from './hair-pick.js';
 import { outfitChoices, catOf } from './outfit-pick.js';
-import { SCREEN_CATS, colorRow } from './dressing-rows.js';
+import { SCREEN_CATS, showColorRows } from './dressing-rows.js';
 import { tryNote, boughtNote, buy } from './unlock.js';
 import { princessSvg, swimSvg } from './princess.js';
 import { button, withPicture } from './ui.js';
@@ -83,7 +83,7 @@ function render() {
   const look = current.look ? lookChoices(cat, game, pickLook) : { tiles: [], colorRows: [] };
   const wear = outfitChoices(current.rows, game, shown(), { change, tryItem, trial });
   itemsEl.replaceChildren(...look.tiles, ...wear.tiles);
-  swatchesEl.replaceChildren(...[...look.colorRows, ...wear.colorRows].map(colorRow));
+  showColorRows(swatchesEl, [...look.colorRows, ...wear.colorRows]);
   dollEl.innerHTML = cat === 'zwem' ? swimSvg(game.princess, shown()) : princessSvg(game.princess, shown());
   const swim = cat === 'zwem';
   const doneText = swim ? 'Naar de zee!' : 'Klaar!';

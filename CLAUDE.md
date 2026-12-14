@@ -580,8 +580,9 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
 - Verbeterronde (nov 2026, branch `lichting4-verbeteren`):
   - Kleedhokje met acht soorten: Jurk (+ rij Patroon), Kroon, Haar (+ rij Haarversiering),
     Gezicht, Ketting, Sieraden (oorbellen + armband), Schoenen, Zwemkleding. De soorten op het
-    scherm staan in `SCREEN_CATS` (`dressing-rows.js`, met `colorRow()`); per rij een kleurrij met het icoon van wat je
-    kleurt (strook die opzij schuift, rondjes 36 px). Nieuwe soorten in `CATS` (`data.js`):
+    scherm staan in `SCREEN_CATS` (`dressing-rows.js`, met `showColorRows()`); per rij een kleurrij met het icoon van wat je
+    kleurt (strook die opzij schuift en na een tik blijft staan, rondjes 40 px, pijl naar
+    de rest). Nieuwe soorten in `CATS` (`data.js`):
     `patroon`, `oorbellen`, `armband`, `speld`; nummer 0 = geen/effen (dan geen kleurrij).
     Tekeningen in `extras.js` (oorbellen ná de lokken, armband om de linkerpols, versiering
     opzij van het hoofd; bij een staart vervangt hij het elastiekje, `replacesTie`); patroon =
