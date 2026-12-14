@@ -79,7 +79,7 @@ export default function GameView({ gameKey, onBack }) {
               allow="fullscreen; accelerometer; gyroscope; autoplay; xr-spatial-tracking"
               allowFullScreen
               title={game.title}
-              onLoad={(e) => e.target.focus()}
+              onLoad={(e) => e.target.contentWindow.focus()}
             />
           )}
         </div>
