@@ -8,8 +8,11 @@ import { lampWalls, lampBridges, lampOrbs, lampStairs, lampFlight } from './patt
 const AIR = 0.548; // zo lang duurt een gewone sprong
 const LEAD_IN = 14; // vrije aanloop
 const CHECKPOINT_BACK = 3; // minstens zo ver vóór een stukje begin je na een botsing
-const LIFE_W1 = [0.17, 0.33, 0.5, 0.67, 0.83]; // wereld 1: vaker een checkpoint
-const LIFE = [0.2, 0.4, 0.6, 0.8];
+// Start: checkpoints per wereld, zo dat een stuk ertussen hooguit 24 s duurt (in de test)
+const LIFE_W1 = [0.17, 0.33, 0.5, 0.67, 0.83];
+const LIFE_W2 = [0.13, 0.25, 0.38, 0.5, 0.63, 0.75, 0.88];
+const LIFE_W3 = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+const LIFE_W4 = LIFE_W3;
 
 // kleuren per stuk: muur, vloer en de lichtlijnen langs de baan
 const NIGHT = { wall: '#4a35ac', floor: '#5a44c8', glow: '#38e8d8' };
@@ -65,7 +68,7 @@ const WORLD_1 = buildWorld('Lantaarnstad', 'stad', LIFE_W1, [
   ] },
 ]);
 
-const WORLD_2 = buildWorld('Sterrenbazaar', 'bazaar', LIFE, [
+const WORLD_2 = buildWorld('Sterrenbazaar', 'bazaar', LIFE_W2, [
   { title: 'De markt', colors: ROSE, speed: 10, rest: 6, pieces: [
     row(2), rhythm(4), sawRow(3), stairs(3), shelf(11, 2), rhythm(5, 2), padOver(), tunnel(6), maceRow(2),
     towers(4, 1, 3), row(3), stairs(4, true),
@@ -86,7 +89,7 @@ const WORLD_2 = buildWorld('Sterrenbazaar', 'bazaar', LIFE, [
   ] },
 ]);
 
-const WORLD_3 = buildWorld('Hemelpaleis', 'paleis', LIFE, [
+const WORLD_3 = buildWorld('Hemelpaleis', 'paleis', LIFE_W3, [
   { title: 'De poort', colors: CRIMSON, speed: 11.5, rest: 4, pieces: [
     rhythm(6), sawTowers(5, 1, 2), sawRow(4), ringChain(3), stairs(4, true), tunnel(8), maceRow(3),
     towers(5, 3, 2), padOver(), shelf(15, 2), ringChain(4), row(3),
@@ -109,7 +112,7 @@ const WORLD_3 = buildWorld('Hemelpaleis', 'paleis', LIFE, [
 ]);
 
 // wereld 4: kleurlampen. Alleen de kleur die aan staat is vast (lamps.js)
-const WORLD_4 = buildWorld('Woestijnoase', 'oase', LIFE, [
+const WORLD_4 = buildWorld('Woestijnoase', 'oase', LIFE_W4, [
   { title: 'De oase', colors: AMBER, speed: 10, rest: 6, pieces: [
     lampWalls(4), row(2), lampBridges(3), stairs(3), lampStairs(3), shelf(11, 2), lampBridges(4),
     padOver(), lampOrbs(3), lampStairs(4), ringChain(2),

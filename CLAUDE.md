@@ -413,7 +413,7 @@ homepage in Lichting 4.
   start spatie het spel. Enter start ook, kiest op een wereld of kleur die knop, en is geen sprong.
 - Start: geen levens (keuze gebruiker, 16 nov) maar checkpoints (gouden ruitjes op de balk, uit
   `level.lifeCheckpoints`) op de veilige plek het dichtst bij `lifeAt` van de wereld: wereld 1
-  17, 33, 50, 67 en 83%, de andere 20, 40, 60 en 80%. Een checkpoint ligt
+  vijf, wereld 2 zeven, wereld 3 en 4 negen, zodat een stuk ertussen hooguit 24 s duurt. Een checkpoint ligt
   `max(3, snelheid × 0,8)` blokken vóór het stukje (hooguit rust − 0,6). Botsen = terug naar het
   laatste checkpoint, onbeperkt; `tries.js` telt de pogingen. Na elke botsing "Poging N", op het
   eindscherm "in N pogingen"; het kleinste aantal per wereld staat in `attempts` (`progress.js`)

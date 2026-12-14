@@ -36,5 +36,18 @@ delete store.sterrensprong;
 completeWorld(loadProgress(WORLDS.length), WORLDS[0], 0, WORLDS.length, 3);
 check('wereld 1 gehaald: het menu blijft op wereld 1', loadProgress(WORLDS.length).last === 0);
 
+// 3. gouden checkpoints: genoeg, en nooit lang foutloos moeten spelen
+const timeAt = (level, x) => level.zones.reduce((t, zone, i) => {
+  const end = Math.min(x, level.zones[i + 1]?.x ?? level.length);
+  return t + Math.max(0, end - zone.x) / zone.speed;
+}, 0);
+const counts = WORLDS.map((w) => w.lifeCheckpoints.length);
+check('gouden checkpoints per wereld', counts.join() === '5,7,9,9', counts.join(' / '));
+WORLDS.forEach((w) => {
+  const spots = [0, ...w.lifeCheckpoints, w.length].map((x) => timeAt(w, x));
+  const parts = spots.slice(1).map((t, i) => t - spots[i]);
+  check(`${w.name}: geen stuk langer dan 24 s`, parts.every((t) => t > 0 && t <= 24), parts.map(Math.round).join(' / '));
+});
+
 console.log(failed ? `${failed} fout` : 'alles goed');
 process.exitCode = failed ? 1 : 0;

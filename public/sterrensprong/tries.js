@@ -1,5 +1,5 @@
 // Pogingen en checkpoints. Start: geen levens; na een botsing begin je bij het laatste checkpoint
-// uit level.lifeCheckpoints (wereld 1 vijf, de andere vier). Oefenen: met de checkpoints vóór
+// uit level.lifeCheckpoints (5, 7, 9 en 9 in wereld 1 tot en met 4). Oefenen: met de checkpoints vóór
 // bijna elk stukje. count = de hoeveelste poging dit is.
 export function createTries() {
   let points = [];
