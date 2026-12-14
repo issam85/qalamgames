@@ -1,71 +1,62 @@
-// Fladder over Gouda: schermen, spellus en invoer.
+// Fladder over Gouda: spelverloop, spellus en invoer.
 import { fieldSize } from './config.js';
 import { createWorld, flap, step } from './world.js';
-import { createFx, addPoint, addCrash, updateFx } from './fx.js';
+import { createFx, updateFx } from './fx.js';
+import { handle } from './events.js';
 import { createSky, updateSky, drawScene } from './scene.js';
 import { loadBest, saveBest } from './storage.js';
 import { sound, unlockSound } from './sound.js';
 import { bindControls } from './controls.js';
+import { show, showMenu, showEnd, setWaiting, bindButtons } from './screens.js';
+import { ctx, fit } from './stage.js';
 
-const $ = (id) => document.getElementById(id);
-const canvas = $('canvas');
-const ctx = canvas.getContext('2d');
-const ui = { menu: $('menu'), pause: $('pause'), end: $('end'), back: $('to-menu') };
+const END_WAIT = 1000; // ms dat het eindscherm op zijn minst te zien is
 
 let world;
 let fx = createFx();
 let sky = createSky();
 let mode = 'menu'; // menu, play, pause, end
 let endAt = 0;
+let overFor = 0; // seconden sinds het landen
 let best = loadBest();
-
-function fit() {
-  const scale = Math.max(0.1, Math.min(innerWidth / world.w, innerHeight / world.h));
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  canvas.style.width = `${world.w * scale}px`;
-  canvas.style.height = `${world.h * scale}px`;
-  canvas.width = Math.round(world.w * scale * dpr);
-  canvas.height = Math.round(world.h * scale * dpr);
-  ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
-}
+let bestBefore = 0; // beste score toen dit potje begon
 
 function newWorld() {
   const { w, h } = fieldSize(innerWidth, innerHeight);
   world = createWorld(w, h);
+  overFor = 0;
   fx = createFx();
   sky = createSky();
-  fit();
-}
-
-function show(name) {
-  for (const key of ['menu', 'pause', 'end']) ui[key].hidden = key !== name;
-  ui.back.hidden = name !== null;
+  fit(world);
 }
 
 function startGame() {
   unlockSound();
+  bestBefore = best;
   newWorld();
   mode = 'play';
   show(null);
 }
 
+// Bewaart een record meteen, ook als het potje niet wordt uitgespeeld.
+function keepBest() {
+  if (!world || world.score <= best) return;
+  best = world.score;
+  saveBest(best);
+}
+
 function endGame() {
   mode = 'end';
   endAt = performance.now();
-  const record = world.score > best;
-  if (record) {
-    best = world.score;
-    saveBest(best);
-    sound.record();
-  }
-  $('end-score').textContent = world.score;
-  $('end-best').textContent = best;
-  $('end-record').hidden = !record;
-  show('end');
+  const record = world.score > bestBefore;
+  keepBest();
+  if (record) sound.record();
+  showEnd(world.score, best, record);
 }
 
+// Na een botsing kan pauze niet meer: dan komt het eindscherm vanzelf.
 function pause() {
-  if (mode !== 'play') return;
+  if (mode !== 'play' || world.state === 'fall' || world.state === 'over') return;
   mode = 'pause';
   show('pause');
 }
@@ -75,32 +66,21 @@ function resume() {
   show(null);
 }
 
+const endReady = () => performance.now() - endAt >= END_WAIT;
+
 function toMenu() {
+  keepBest();
   newWorld();
   mode = 'menu';
-  $('menu-best').textContent = best;
-  show('menu');
-}
-
-function handle(events) {
-  for (const e of events) {
-    if (e.type === 'point') {
-      sound.point();
-      addPoint(fx, world.bird.x + 30, world.bird.y - 30);
-    } else if (e.type === 'hit') {
-      sound.hit();
-      addCrash(fx, world.bird.x, world.bird.y);
-    } else if (e.type === 'land') {
-      sound.land();
-      setTimeout(() => mode === 'play' && endGame(), 600);
-    }
-  }
+  showMenu(best);
 }
 
 function press() {
   unlockSound();
-  if (mode === 'play' && flap(world)) sound.flap();
-  else if (mode === 'end' && performance.now() - endAt > 700) startGame();
+  if (mode === 'menu') startGame();
+  else if (mode === 'pause') resume();
+  else if (mode === 'end') endReady() && startGame();
+  else if (flap(world)) sound.flap();
 }
 
 // Tijd zelf meten: requestAnimationFrame geeft niet overal een tijd mee.
@@ -118,29 +98,42 @@ function frame() {
       updateFx(fx, part);
       dt -= part;
     }
-    handle(events);
+    handle(events, fx, world.bird);
     updateSky(sky, world.score, total);
+    if (mode === 'play' && world.state === 'over') {
+      overFor += total;
+      if (overFor > 0.6) endGame();
+    }
+  } else if (mode === 'end') {
+    updateFx(fx, total);
   }
+  setWaiting(mode === 'end' && !endReady());
   drawScene(ctx, world, fx, sky, mode !== 'menu');
   requestAnimationFrame(frame);
 }
 
 bindControls({
   press,
-  start: () => mode === 'menu' && startGame(),
+  main: () => mode !== 'play' && press(),
   togglePause: () => (mode === 'play' ? pause() : mode === 'pause' && resume()),
 });
-$('start').addEventListener('click', startGame);
-$('again').addEventListener('click', startGame);
-$('end-menu').addEventListener('click', toMenu);
-$('resume').addEventListener('click', resume);
-$('pause-menu').addEventListener('click', toMenu);
-ui.back.addEventListener('click', pause);
+bindButtons({
+  start: startGame,
+  again: () => endReady() && startGame(),
+  endMenu: () => endReady() && toMenu(),
+  menu: toMenu,
+  resume,
+  pause,
+  press,
+});
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') pause();
+  if (document.visibilityState !== 'hidden') return;
+  keepBest();
+  pause();
 });
-addEventListener('resize', () => (mode === 'menu' ? newWorld() : fit()));
+addEventListener('pagehide', keepBest);
+addEventListener('resize', () => (mode === 'menu' ? newWorld() : fit(world)));
 
 toMenu();
 requestAnimationFrame(frame);

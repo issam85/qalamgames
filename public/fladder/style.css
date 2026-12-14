@@ -141,6 +141,10 @@ h2 {
   gap: 10px;
 }
 
+#end.wacht .row {
+  opacity: 0.35;
+}
+
 button {
   font: inherit;
   cursor: pointer;
