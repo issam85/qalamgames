@@ -1,7 +1,7 @@
 // Test wat Sterrensprong bewaart, zonder beeld: node tools/sterrensprong-test.mjs
 // (of de werelden te halen zijn: tools/sterrensprong-zoeker.mjs)
 import { WORLDS } from '../public/sterrensprong/levels.js';
-import { nextOpen, loadProgress, rememberWorld } from '../public/sterrensprong/progress.js';
+import { nextOpen, loadProgress, rememberWorld, completeWorld } from '../public/sterrensprong/progress.js';
 
 let failed = 0;
 function check(name, ok, info = '') {
@@ -31,6 +31,10 @@ lastWith({ best: { Lantaarnstad: 30 } });
 rememberWorld(loadProgress(WORLDS.length), 2);
 const saved = JSON.parse(store.sterrensprong);
 check('kiezen wordt bewaard, de rest blijft', saved.last === 2 && saved.best.Lantaarnstad === 30);
+
+delete store.sterrensprong;
+completeWorld(loadProgress(WORLDS.length), WORLDS[0], 0, WORLDS.length, 3);
+check('wereld 1 gehaald: het menu blijft op wereld 1', loadProgress(WORLDS.length).last === 0);
 
 console.log(failed ? `${failed} fout` : 'alles goed');
 process.exitCode = failed ? 1 : 0;

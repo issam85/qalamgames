@@ -14,7 +14,8 @@ export function loadProgress(worldCount) {
 }
 
 function store(progress) {
-  patchSave({ unlocked: progress.unlocked, best: progress.best, attempts: progress.attempts });
+  const { unlocked, best, attempts, last } = progress;
+  patchSave({ unlocked, best, attempts, last });
 }
 
 export function rememberWorld(progress, index) {
