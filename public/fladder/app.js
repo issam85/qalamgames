@@ -16,6 +16,7 @@ let fx = createFx();
 let sky = createSky();
 let mode = 'menu'; // menu, play, pause, end
 let endAt = 0;
+let overFor = 0; // seconden sinds het landen
 let best = loadBest();
 
 function fit() {
@@ -31,6 +32,7 @@ function fit() {
 function newWorld() {
   const { w, h } = fieldSize(innerWidth, innerHeight);
   world = createWorld(w, h);
+  overFor = 0;
   fx = createFx();
   sky = createSky();
   fit();
@@ -55,8 +57,9 @@ function endGame() {
   showEnd(world.score, best, record);
 }
 
+// Na een botsing kan pauze niet meer: dan komt het eindscherm vanzelf.
 function pause() {
-  if (mode !== 'play') return;
+  if (mode !== 'play' || world.state === 'fall' || world.state === 'over') return;
   mode = 'pause';
   show('pause');
 }
@@ -82,7 +85,6 @@ function handle(events) {
       addCrash(fx, world.bird.x, world.bird.y);
     } else if (e.type === 'land') {
       sound.land();
-      setTimeout(() => mode === 'play' && endGame(), 600);
     }
   }
 }
@@ -110,6 +112,12 @@ function frame() {
     }
     handle(events);
     updateSky(sky, world.score, total);
+    if (mode === 'play' && world.state === 'over') {
+      overFor += total;
+      if (overFor > 0.6) endGame();
+    }
+  } else if (mode === 'end') {
+    updateFx(fx, total);
   }
   drawScene(ctx, world, fx, sky, mode !== 'menu');
   requestAnimationFrame(frame);
