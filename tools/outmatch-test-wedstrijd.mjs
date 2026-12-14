@@ -92,7 +92,22 @@ const back = duo.players.filter((p) => !p.cpu).map((p) => p.id).join();
 const sami = duo.players.find((p) => p.role === 'links' && p.team === 0);
 check('terug naar één speler: P2 wordt weer CPU', back === 'p1' && sami.id === 'c01' && sami.name === 'Sami', `${back} ${sami.id} ${sami.name}`);
 
-// 5. elke gebeurtenis wordt één keer afgehandeld, ook als het spel daarna stilstaat
+// 5. richten: een toets die je al vasthoudt of een heel vroege druk slaat het richten niet over
+function stageAfter(from, to) {
+  const match = createMatch();
+  match.phase = 'penalties';
+  match.shootout = createShootout(0);
+  match.kick = setupKick(match, 0, 0);
+  for (let i = 0; i < 0.45 / STEP; i++) {
+    const t = i * STEP;
+    stepMatch(match, { p1: { shoot: t >= from && t < to } }, STEP);
+  }
+  return match.kick.stage;
+}
+const stages = [stageAfter(0, 0.33), stageAfter(0, 1), stageAfter(0.2, 0.25), stageAfter(0.35, 0.4)].join();
+check('penalty: vasthouden of te vroeg drukken = nog richten', stages === 'aim,aim,aim,power', stages);
+
+// 6. elke gebeurtenis wordt één keer afgehandeld, ook als het spel daarna stilstaat
 const once = createMatch({ humans: [] });
 resetMatch(once);
 for (let t = 0; t < 60 && !once.events.length; t += STEP) stepMatch(once, {}, STEP);

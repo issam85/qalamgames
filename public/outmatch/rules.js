@@ -109,8 +109,8 @@ function penaltyTick(match, intents) {
   const { kick, shootout } = match;
   const intent = intents[kick.shooter.id] || {};
   const press = Boolean(intent.shoot || intent.pass);
-  const pressed = press && !match.penaltyHeld;
-  match.penaltyHeld = press;
+  const pressed = press && !kick.held;
+  kick.held = press;
   if (!stepKick(match, kick, pressed)) return;
   const winner = recordKick(shootout, kick.team, kick.result === 'goal');
   if (winner !== null) {

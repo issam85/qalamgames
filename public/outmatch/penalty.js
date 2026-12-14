@@ -27,7 +27,7 @@ export function setupKick(match, team, round) {
   match.keepers.forEach(placeKeeper);
   const keeper = match.keepers.find((k) => k.team !== team);
   keeper.pos.x = keeper.side * (FIELD.halfL - 0.4);
-  return { team, shooter, keeper, stage: 'aim', t: 0, aimZ: 0, power: 0, wait: 0, result: null,
+  return { team, shooter, keeper, stage: 'aim', t: 0, held: true, aimZ: 0, power: 0, wait: 0, result: null, // held: eerst loslaten
     cpuZ: (Math.random() < 0.5 ? -1 : 1) * (0.9 + Math.random() * 1.2), cpuPower: 0.45 + Math.random() * 0.4 };
 }
 
@@ -65,7 +65,7 @@ export function stepKick(match, kick, pressed) {
   const human = !kick.shooter.cpu;
   if (kick.stage === 'aim') {
     kick.aimZ = Math.sin((kick.t / MATCH.aimPeriod) * Math.PI * 2) * EDGE;
-    if (human ? pressed : kick.t > 1.1) {
+    if (human ? pressed && kick.t > 0.3 : kick.t > 1.1) { // eerst even de pijl zien
       if (!human) kick.aimZ = Math.max(-EDGE, Math.min(EDGE, kick.cpuZ));
       kick.stage = 'power';
       kick.t = 0;

@@ -680,7 +680,8 @@ in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outm
 - Penalty's (`shootout.js` volgorde en winnaar, `penalty.js` één penalty, `penalty3d.js`
   doelwit en pijl): 3 per team om en om, daarna tot er een verschil is; stip op 5 m. Een echte
   schutter drukt F of spatie twee keer: richten (pijl heen en weer) en kracht (balk; bijna vol =
-  over de lat). De CPU-keeper gokt een hoek (`guess` per niveau: 0,2 / 0,3 / 0,45); hoek ~75%
+  over de lat). Een toets die al ingedrukt was (`kick.held`) of een druk in de eerste 0,3 s telt
+  niet, zodat het richten niet wordt overgeslagen. De CPU-keeper gokt een hoek (`guess` per niveau: 0,2 / 0,3 / 0,45); hoek ~75%
   raak, midden ~62%. Het voorstel dat speler 1 bij penalty's van de tegenstander de keeper
   bestuurt, is nog niet bevestigd en niet gebouwd. Klok: `clock.js` (stopt tijdens het juichen).
 - Toetsen (`KEYS` in `input.js`): WASD lopen, Shift sprint, F vasthouden = schieten, Spatie pass,
