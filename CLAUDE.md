@@ -117,7 +117,7 @@ bekend.
 **Bestanden:**
 - `game.js` spelverloop · `setup.js` keuzescherm · `hud.js` spelerskaarten
 - `board.js` trap, ster, sterrenlogica · `board-anim.js` springen/zakken op de trap
-- Sprint in 3D (three.js 0.186.1, lokaal in `vendor/`, uitgesloten van ESLint):
+- Sprint in 3D (three.js 0.186.1, lokaal in `public/vendor/three/`, uitgesloten van ESLint):
   `minigame-sprint.js` raceverloop en spelklok · `sprint-input.js` toetsen, aanraken
   en CPU-tempo (volgt het tempo van de spelers) · `sprint-momentum.js` power/turbo ·
   `sprint-runners.js` lopers bewegen · `sprint-view.js` scène + 2D-overlay (logisch
@@ -157,42 +157,18 @@ geselecteerd goud), glanzende 3D-cartoonrenders.
 
 ## Higgsfield: wat werkt
 
-- Beelden: `nano_banana_pro` met de bestaande renders als `image_references` houdt de
-  karakters consistent (~2 credits). Noem karakters beschrijvend ("the cartoon plumber in
-  the red cap"), niet bij naam: GPT Image weigert namen.
-- Video: `kling4_0` image-to-video, 720p/1080p, 3–6 s, met geluid (~2–6 credits).
-  Seedance weigert de karakters (IP). AutoSprite faalt op deze karakters.
+Van de huidige figuren wordt niets nieuws gemaakt, omgezet of opnieuw ingepakt (geen beeld,
+sprites, modellen of filmpjes). Ze horen bij bestaande spellen; het plan is ze te vervangen door
+eigen figuren van de leerlingen (wacht op akkoord van de eigenaar).
+
 - Max ± 4 taken tegelijk. Bij "Preset … was recommended" opnieuw indienen met
-  `declined_preset_id`. Yoshi wordt soms onterecht geblokkeerd: "little green dinosaur toy".
-- Sprites zijn zo gemaakt: Kling-clip van 3–4 s op witte achtergrond (bron met veel ruimte
-  boven het karakter) → frames met ffmpeg op 12 fps → lokaal uitsnijden met `rembg`
-  (`isnet-general-use`) → schalen op de bronpose van frame 0 (staande hoogte 128 px,
-  voeten op één punt) → WebP-strip + JSON. De hulpscripts stonden alleen in de werkmap
-  van de sessie en zitten niet in de repo.
-
-Bruikbare Higgsfield-ID's (referenties voor nieuw beeld in dezelfde stijl):
-
-| Wat | ID |
-|---|---|
-| Mario / Luigi | `03e52974-7be5-4f7b-989f-24a649271e82` / `28326022-03cb-45e6-9aed-95b391a2d111` |
-| Peach / Daisy | `deb81863-c78d-4248-af03-9f650d01a787` / `9e8500de-a515-4177-b0ae-9993746e4f6a` |
-| Toad / Yoshi | `150beb68-7840-4cc0-b3d6-0d4e2d2b1e91` / `e225866b-8561-4069-9109-54147e73acc4` |
-| Bowser | `89e34496-1f83-42b8-8196-8e6a2b9b9918` |
-| Achtergrond trap / ster | `5787645a-2597-4774-a11d-f5556d89b5af` / `f38ea363-dca2-4d72-8379-15386a321467` |
-| Steentextuur / racebaan | `6c97f402-dad0-4eb1-b9d7-1d4240898bdd` / `ab56c744-ca4b-4d2a-8d32-f4c00fe35710` |
-| Intro-keyframe (7 karakters voor de trap) | `103cd6f8-66b1-4e13-8c05-ed3e2cf7c39a` |
+  `declined_preset_id`.
 
 ## Open punten Mario Party
 
-- Yoshi heeft geen rust-animatie (stilstaande pose met ademhaling in de code).
-- Sprint: de karakters rennen nog met de bestaande sprites; driewieler-sprites zoals in
-  "Trike Harder" kunnen met Higgsfield (zie `docs/mario-party-plan.md`, §9.4) zodra er
-  credits zijn. Nog open uit de review: finishlint die knapt; sprite-strips breder dan
-  4096 px (Bowser cheer/sad, 4828 px) opsplitsen in rijen; testen op een echte
-  Chromebook (framerate).
+- Sprint: finishlint die knapt; testen op een echte Chromebook (framerate).
 - Nieuwe minigames (volgorde van de gebruiker): Mijnkar, Sterrenjacht en Springtouw
-  zijn klaar. Speelveld-achtergronden zijn nu getekend in code; de Higgsfield-prompts
-  staan in `docs/mario-party-plan.md` §9.1 voor als er credits zijn.
+  zijn klaar. De achtergronden van de speelvelden zijn getekend in code.
 
 ## Mijn Leven (nieuw spel, november 2026)
 
@@ -392,7 +368,7 @@ bordspel, daarom heet dit spel Tiktak Boom Bom. Maker voorlopig "Al Qalam kids".
 De gebruiker vroeg om Geometry Dash in 3D. Dat wordt niet nagebouwd (naam, figuur, levels en
 uiterlijk horen bij dat spel): dit is een eigen spel in hetzelfde genre, met een lantaarn in
 een nachtstad. Geen muziek (keuze van de gebruiker). Maker voorlopig "Al Qalam kids". Staat in
-`public/sterrensprong/` (ES-modules zonder build, three.js uit `marioparty/vendor/`), op de
+`public/sterrensprong/` (ES-modules zonder build, three.js uit `public/vendor/three/`), op de
 homepage in Lichting 4.
 
 - Eén knop (spatie, pijl omhoog, W, klik, tik); vasthouden blijft springen. Vier werelden, elk
@@ -672,7 +648,7 @@ kids". Staat in `public/fladder/` (ES-modules zonder build), op de homepage in L
 De gebruiker vroeg om een spel als Rematch. Dat wordt niet nagebouwd: dit is een eigen
 arcade-voetbalspel in hetzelfde genre. 3 tegen 3 met een CPU-keeper per team, in een kooi op een
 dak in een avondstad, brede camera, geen muziek. Maker voorlopig "Al Qalam kids". Staat in
-`public/outmatch/` (ES-modules zonder build, three.js uit `marioparty/vendor/`), op de homepage
+`public/outmatch/` (ES-modules zonder build, three.js uit `public/vendor/three/`), op de homepage
 in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outmatch-prompt.md`
 (stappen 1–10).
 
