@@ -700,6 +700,10 @@ in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outm
   laat zien wat de knoppen doorgeven. Nog niet getest op een echte tablet of telefoon.
 - Gebeurtenissen (`match.events`): `game.js` haalt ze elk beeld op met `takeEvents()`, dus elke
   gebeurtenis wordt één keer afgehandeld, ook als het spel rechtop stilstaat.
+- Menu en toetsen: de toets waarmee je start, telt in het spel pas na loslaten (`player.wait`,
+  gezet in `start()`, gelezen in `doActions`). De grote knop heeft de focus; een andere knop met
+  focus doet zijn eigen ding. Het eindscherm reageert de eerste 0,7 s niet, en een toets die je
+  nog vasthoudt telt niet (`screens.js`).
 - Regels zonder beeld, te testen in Node: `config.js` (alle getallen), `ball.js` + `collide.js`
   (vloer, muren, plafondnet, palen, net vangt de bal), `player.js` + `actions.js` + `kick.js`
   (schothulp buigt alleen een schot dat net naast gaat naar binnen de palen) + `pass.js` +

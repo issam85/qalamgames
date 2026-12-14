@@ -6,29 +6,38 @@ import { helpHtml } from './help.js';
 
 const screen = document.getElementById('screen');
 let onButton = null;
+let readyAt = 0; // tot dan doet de grote knop nog niets
 
-function open(html, button, action) {
-  screen.innerHTML = `<div class="card">${html}<button class="big" type="button">${button}</button></div>`;
+// wait: zoveel ms werkt de knop nog niet; extra: een tweede knop { label, action }
+function open({ html, button, action, wait = 0, extra = null }) {
+  const second = extra ? `<button class="extra" type="button">${extra.label}</button>` : '';
+  screen.innerHTML = `<div class="card">${html}<button class="big" type="button">${button}</button>${second}</div>`;
   screen.hidden = false;
   onButton = action;
-  screen.querySelector('.big').addEventListener('click', press);
+  readyAt = performance.now() + wait;
+  const big = screen.querySelector('.big');
+  big.addEventListener('click', () => press());
+  if (extra) screen.querySelector('.extra').addEventListener('click', () => press(extra.action));
+  big.focus();
 }
 
-function press() {
-  if (screen.hidden || !onButton) return;
+function press(action = onButton) {
+  if (screen.hidden || !onButton || performance.now() < readyAt) return;
   screen.hidden = true;
-  const action = onButton;
   onButton = null;
   action();
 }
 
-// Enter of spatie drukt ook op de knop; 1 en 2 kiezen het aantal spelers
+// Enter of spatie drukt op de grote knop, of op de knop met de focus; 1 en 2 kiezen het aantal spelers
 window.addEventListener('keydown', (e) => {
   if (screen.hidden) return;
   if (e.code === 'Digit1' || e.code === 'Digit2') choose(Number(e.code.slice(-1)));
   if (e.code !== 'Enter' && e.code !== 'Space') return;
   e.preventDefault();
-  press();
+  if (e.repeat) return; // een toets die je nog vasthoudt, telt niet
+  const focused = e.target.closest?.('#screen button');
+  if (focused && !focused.classList.contains('big')) focused.click();
+  else press();
 });
 
 let count = 1;
@@ -44,9 +53,10 @@ function choose(n) {
 
 // onStart(aantal spelers)
 export function showStart(onStart) {
-  open(`<h1>OutMatch</h1><p class="sub">3 tegen 3 in de kooi · 1,5 minuut</p>
+  const html = `<h1>OutMatch</h1><p class="sub">3 tegen 3 in de kooi · 1,5 minuut</p>
     <div class="choice"><button type="button" data-n="1">1 speler</button><button type="button" data-n="2">2 spelers</button></div>
-    <div class="help"></div><p class="muted">Gelijk na de blessuretijd? Dan penalty's!</p>`, 'Start', () => onStart(count));
+    <div class="help"></div><p class="muted">Gelijk na de blessuretijd? Dan penalty's!</p>`;
+  open({ html, button: 'Start', action: () => onStart(count) });
   screen.querySelectorAll('.choice button').forEach((b) => b.addEventListener('click', () => choose(Number(b.dataset.n))));
   choose(count);
 }
@@ -61,7 +71,8 @@ export function showEnd(match, onAgain) {
   const winner = winnerOf(match);
   const title = winner === 0 ? 'Gewonnen!' : 'Verloren';
   const pens = match.shootout ? `<p class="sub">${shootoutScore(match.shootout).join(' – ')} na penalty's</p>` : '';
-  open(`<h1 class="${winner === 0 ? 'win' : 'lose'}">${title}</h1>
+  const html = `<h1 class="${winner === 0 ? 'win' : 'lose'}">${title}</h1>
     <div class="final"><span class="team home">${match.players.filter((p) => !p.cpu).length > 1 ? 'Wij' : 'Jij'}</span><b>${match.score.join(' – ')}</b><span class="team away">Gasten</span></div>
-    ${pens}${goalLines(match)}`, 'Opnieuw', onAgain);
+    ${pens}${goalLines(match)}`;
+  open({ html, button: 'Opnieuw', action: onAgain, wait: 700 });
 }

@@ -19,6 +19,7 @@ let last = performance.now();
 function start(count = humans.length) {
   humans = count > 1 ? ['p1', 'p2'] : ['p1'];
   setHumans(match.players, humans);
+  match.players.forEach((p) => { p.wait = !p.cpu; }); // zie doActions: de starttoets is nog geen pass of schot
   setTouchPlayers(humans);
   document.querySelector('.keys').textContent = keysLine(count);
   document.querySelector('.scoreboard .home').textContent = count > 1 ? 'Wij' : 'Jij';

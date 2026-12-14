@@ -136,5 +136,24 @@ const caught = run(km, 2, {}, () => km.ball.owner === keeper);
 const thrown = caught && run(km, 2, {}, () => km.ball.owner === null && km.ball.vel.x < 0);
 check('keeper pakt losse bal en gooit uit', caught && thrown);
 
+// 9. de toets waarmee je het menu indrukte, telt pas na loslaten: daarna opnieuw indrukken = één pass
+function startHeld(action) {
+  const match = createMatch();
+  kickOff(match);
+  withBall(match, -6, 0, 0).wait = true;
+  const seen = [];
+  for (let i = 0; i < 1 / STEP; i++) {
+    const t = i * STEP;
+    const down = t < 0.15 || (t >= 0.52 && t < 0.6);
+    stepMatch(match, { p1: { [action]: down } }, STEP);
+    match.events.forEach((e) => { if (['pass', 'kick'].includes(e.type)) seen.push(`${e.type}@${t.toFixed(2)}`); });
+  }
+  return seen.join();
+}
+const heldPass = startHeld('pass');
+check('starttoets is nog geen pass', heldPass === 'pass@0.53' || heldPass === 'pass@0.52', heldPass);
+const heldShot = startHeld('shoot');
+check('starttoets is nog geen schot', /^kick@0\.(59|60|61)$/.test(heldShot), heldShot);
+
 console.log(failed ? `\n${failed} test(s) mislukt` : '\nAlles groen');
 if (failed) throw new Error('tests mislukt');
