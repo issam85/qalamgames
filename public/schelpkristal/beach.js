@@ -10,6 +10,7 @@ import { beachInput } from './beach-input.js';
 import { princessSvg } from './princess.js';
 import { sprite, makeCrew, pixelRatio } from './sprites.js';
 import { countPart } from './pictures.js';
+import { showEnd } from './end-card.js';
 import { HAND } from './icons.js';
 import { ting } from './sound.js';
 
@@ -28,7 +29,7 @@ let api = null; // { game, save(), counters() }
 let frame = 0;
 let last = 0;
 
-// een wijzend handje: tik of houd je vinger op het strand; weg na de eerste keer
+// een wijzend handje: tik of houd je vinger op het strand; weg zodra ze loopt
 const hand = document.createElement('div');
 hand.className = 'tap-hand beach-hand';
 hand.innerHTML = HAND;
@@ -47,7 +48,7 @@ function collect(found) {
   progress();
   const w = walk;
   // alleen als dit nog dezelfde tocht is (niet na "Nog een keer")
-  if (allFound(walk)) setTimeout(() => { if (walk === w) endEl.hidden = false; }, 900);
+  if (allFound(walk)) setTimeout(() => { if (walk === w) showEnd(endEl); }, 900);
 }
 
 function progress() {
@@ -73,9 +74,11 @@ function tick() {
   last = now;
   if (endEl.hidden) {
     collect(step(walk, input.dir(), snap(walk, input.target(camAt())), dt));
+    if (walk.moving) hand.hidden = true; // ook met de pijltjes
     if (input.goal() && !walk.moving) input.clearGoal(); // aangekomen (of vast)
     collect(friendsStep(friends, walk, dt, walk.time));
   } else {
+    hand.hidden = true; // niet over de eindkaart heen
     walk.time += dt;
     friendsStep(friends, walk, dt, walk.time);
   }

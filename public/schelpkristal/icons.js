@@ -48,5 +48,12 @@ export const BUTTON_ICONS = {
 };
 export const BACK_ARROW = icon(back);
 
+// de dempknop: een luidspreker met golfjes (geluid aan) of met een streep erdoor (uit)
+const speaker = `<path d="M8 18 H16 L27 8 V40 L16 30 H8 Z" fill="#ff8ac8" ${LINE}/>`;
+export const SOUND_ICONS = {
+  aan: icon(`${speaker}<path d="M32 17 Q37 24 32 31 M37 12 Q45 24 37 36" fill="none" stroke="#c2419a" stroke-width="4" stroke-linecap="round"/>`),
+  uit: icon(`<g opacity="0.45">${speaker}</g><path d="M8 8 L40 40" stroke="#e53950" stroke-width="6" stroke-linecap="round"/>`),
+};
+
 // een wijzend handje (tik hier)
 export const HAND = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 44 L12 30 Q10 25 15 26 L19 31 V8 Q19 4 23 4 Q27 4 27 8 V22 L37 24 Q42 25 41 31 L38 44 Z" fill="#fff" stroke="#5a2a5a" stroke-width="2.5" stroke-linejoin="round"/></svg>';

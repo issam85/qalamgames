@@ -40,6 +40,7 @@ export function loadGame() {
     shells: count(saved.shells),
     crystals: count(saved.crystals),
     pearls: count(saved.pearls),
+    muted: saved.muted === true, // geluid uit
     owned: Array.isArray(saved.owned) ? saved.owned.filter((key) => typeof key === 'string' && CATS.some((c) => {
       const [cat, i] = key.split(':');
       return c.key === cat && Boolean(c.prices[Number(i)]);

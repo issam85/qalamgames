@@ -547,12 +547,15 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
   `beach-world.js` regels (zonder tekenen, zo te testen) · `beach-scene.js` lucht, zee,
   palmen, strandhuisje (twee lagen: achter en vóór de golven) · `beach-draw.js` donker,
   glinsteren, prinses met lantaarn · `beach-items.js` schelpen en kristallen ·
-  `beach-input.js` · `beach.js` scherm en spellus. De prinses is een plaatje van haar SVG.
+  `beach-input.js` (alleen de eerste vinger telt; proef: `tools/schelpkristal-test-invoer.mjs`) ·
+  `beach.js` scherm en spellus. De prinses is een plaatje van haar SVG.
 - Bloot: de gebruiker wil het spel blootvrij, geen bikini of badpak. Onder de douche en in
   de zee draagt de prinses een burkini (`swim.js`: lange mouwen, tuniek, lange broek).
 - Stranddouche: de prinses in burkini achter een houten schotje, 8 plekken met zand; elk
   spons → douche → handdoek (slepen, zoals de badkamer van Mijn Leven). Na elke stap
-  pakt ze vanzelf het volgende. Elke keer opnieuw zand, niets bewaard. `shower.js` regels
+  pakt ze vanzelf het volgende. Elke keer opnieuw zand, niets bewaard. Bij een vinger staat
+  het ding 40 hoger dan de vinger en wast het ook daar (`lift()`); bij de muis op de muis.
+  Proef: `tools/schelpkristal-test-douche.mjs`. `shower.js` regels
   · `shower-scene.js` tekening en gereedschap · `shower-room.js` scherm · `pointer.js`
   (uit Mijn Leven) · `bathingPrincess()` in `princess.js`.
 - Vrijspelen: per soort `prices` in `data.js` (null = meteen van jou, anders [schelpen,
@@ -565,7 +568,7 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
   pijltjes of vinger (canvas 960 × 540, zee 2400 breed) en pak je bij 8 oesters de parel
   als de oester open is (3 s open, 2 s dicht). Parels = `game.pearls`, voor de Parelkroon
   en het Parelsnoer (prijs `[0, 0, parels]`). `sea-world.js` regels · `sea-scene.js` lucht,
-  water, golven, vissen · `sea-oysters.js` · `sea.js` · `sound.js` gedeelde "ting".
+  water, golven, vissen · `sea-oysters.js` · `sea.js` · `sound.js` geluid.
   Een oud bewaard spel zonder zwemkleding krijgt die uit de standaard (`fillOutfit`).
 - Vrienden op het strand (wens van de leerling): prins Adam, prins Yusuf (`prince.js`:
   kort haar, tuniek, lange broek, laarzen, cape, kroontje; zelfde gezicht zonder wimpers)
@@ -587,8 +590,9 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
 - Verbeterronde (nov 2026, branch `lichting4-verbeteren`):
   - Kleedhokje met acht soorten: Jurk (+ rij Patroon), Kroon, Haar (+ rij Haarversiering),
     Gezicht, Ketting, Sieraden (oorbellen + armband), Schoenen, Zwemkleding. De soorten op het
-    scherm staan in `SCREEN_CATS` (`dressing.js`); per rij een kleurrij met het icoon van wat je
-    kleurt (strook die opzij schuift, rondjes 36 px). Nieuwe soorten in `CATS` (`data.js`):
+    scherm staan in `SCREEN_CATS` (`dressing-rows.js`, met `showColorRows()`); per rij een kleurrij met het icoon van wat je
+    kleurt (strook die opzij schuift en na een tik blijft staan, rondjes 40 px, pijl naar
+    de rest). Nieuwe soorten in `CATS` (`data.js`):
     `patroon`, `oorbellen`, `armband`, `speld`; nummer 0 = geen/effen (dan geen kleurrij).
     Tekeningen in `extras.js` (oorbellen ná de lokken, armband om de linkerpols, versiering
     opzij van het hoofd; bij een staart vervangt hij het elastiekje, `replacesTie`); patroon =
@@ -603,6 +607,8 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
     past het (niet bewaard); in het notitievak het plaatje met een gouden knop met de prijs. Te
     weinig: kruisje, wat je nog mist en een knop naar strand of zee. Kopen = "ting" en
     sterretjes. Elke andere tik zet het passen terug.
+  - "Verras me!" (`surprise.js`): daarna staat in het notitievak een pijl terug naar wat je
+    aanhad, tot je zelf iets kiest.
   - Opslag: `validOutfit()` in `storage.js` kijkt per soort keuze en kleur na; wat ontbreekt of
     niet klopt komt uit de standaard, de rest blijft (de oude zwemkleur `#5ec8ff` stond niet in
     `SWATCHES` en gooide eerder de hele outfit weg). `princessSvg()` vult zelf ontbrekende
@@ -623,9 +629,20 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
     douchespullen als tekening. Douche: sleep je met het verkeerde ding, dan licht de knop van
     het goede op (`neededAt()`); schoon = de knop naar het kleedhokje klopt.
   - Tikken op de prinses (`doll-touch.js`, `zoneAt()`): naast haar = niets, gezicht = Gezicht,
-    oor of pols = Sieraden. Geluid gaat aan bij de eerste tik (`sound.js`).
-  - CSS: `kleed-fit.css` (maten, kleurrijen, liggend alleen iconen), `extra.css` (terugknop,
-    meldingen, douche-knipperen, eindschermen). Gemeten en (nog) niet nodig: de douche en het
+    oor of pols = Sieraden. Geluid gaat aan bij de eerste tik of toets (`sound.js`).
+  - Toetsen: op het beginscherm heeft "Naar het strand" de focus, op de eindkaart de groene
+    knop "Terug" (`showEnd()` in `end-card.js`); spatie of Enter drukt hem in. Geen eigen
+    toetsen daarvoor: het zijn gewone knoppen.
+  - Dempknop (`mute.js`): ronde luidspreker linksboven, naast de terugknop (niet rechtsonder:
+    daar ligt de groene knop). Onthouden in `game.muted`; alle geluid gaat door één
+    volumeknop in `sound.js` (`setMuted()`).
+  - Geluidjes (`sound-fx.js`, eigen klanken): `riedel()` bij een eindkaart, kopen en een
+    afgeronde douchestap, `plons()` bij een parel, `tik()` bij een keuze in het kleedhokje en
+    elke gewassen plek. `sound.js` levert `tone()`, `noise()` en de "ting" bij oprapen.
+  - CSS: `start.css` (beginscherm), `kleed.css` en `kleed-phone.css` (kleedhokje, ook de
+    indeling van de douche), `kleed-fit.css` (maten, kleurrijen, liggend alleen iconen),
+    `strand.css` (strand, zee en eindkaart), `douche.css`, `extra.css` (niets te selecteren bij
+    lang drukken, terugknop, meldingen, douche-knipperen, eindschermen). Gemeten en (nog) niet nodig: de douche en het
     kleedhokje sneller tekenen (< 1 ms per beweging, < 10 ms per tik op een laptop).
 - Let op: `requestAnimationFrame` geeft in de browser van de app geen tijd mee, en een
   verborgen browserpaneel tekent alleen bij een schermafdruk. Meet de tijd zelf met

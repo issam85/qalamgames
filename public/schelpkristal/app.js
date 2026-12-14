@@ -10,6 +10,7 @@ import { BACK_ARROW } from './icons.js';
 import { initBeach, showBeach, hideBeach } from './beach.js';
 import { initShower, showShower } from './shower-room.js';
 import { initSea, showSea, hideSea } from './sea.js';
+import { initMute } from './mute.js';
 import { initBack, backFor, goBack } from './back.js';
 
 const game = loadGame();
@@ -47,6 +48,13 @@ const SHOW = {
   'screen-zee': showSea,
 };
 
+// op het beginscherm heeft "Naar het strand" de focus: spatie of Enter begint
+const focusStart = () => document.getElementById('to-strand').focus();
+// de site geeft het spel pas na het laden de toetsen; de knop is zijn focus dan kwijt
+window.addEventListener('focus', () => {
+  if (document.activeElement === document.body) focusStart(); // op een ander scherm is de knop verborgen
+});
+
 // arg = extra voor het scherm (bij het kleedhokje: meteen bij Zwemkleding)
 function show(id, arg) {
   hideBeach();
@@ -55,6 +63,7 @@ function show(id, arg) {
   counters();
   backFor(id);
   SHOW[id](arg);
+  if (id === 'screen-start') focusStart();
 }
 
 // plaatjes op de knoppen, voor wie nog niet leest
@@ -63,6 +72,7 @@ function show(id, arg) {
   .forEach(([id, name]) => decorate(document.getElementById(id), name));
 document.querySelectorAll('.end-back').forEach((b) => decorate(b, 'terug'));
 document.getElementById('back-btn').innerHTML = BACK_ARROW;
+initMute(game, save);
 
 // één stap terug per scherm (de knop linksboven, Esc en Terug op de eindschermen)
 initBack({

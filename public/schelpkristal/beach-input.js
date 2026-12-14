@@ -2,6 +2,7 @@
 // de prinses heen moet, of één korte tik: dan loopt ze vanzelf naar die plek (ook met de
 // muis). Het canvas past met object-fit: contain in zijn vak; de plek van de vinger wordt
 // omgerekend naar het logische vak 960 × 540. Toetsen tellen alleen op het eigen scherm.
+// Alleen de eerste vinger telt: een tweede vinger of een hand op het scherm doet niets.
 const KEYS = {
   ArrowLeft: ['x', -1], KeyA: ['x', -1], ArrowRight: ['x', 1], KeyD: ['x', 1],
   ArrowUp: ['y', -1], KeyW: ['y', -1], ArrowDown: ['y', 1], KeyS: ['y', 1],
@@ -14,6 +15,7 @@ export function beachInput(canvas, lift = 0) {
   const screen = canvas.closest('.screen');
   const active = () => !screen || screen.classList.contains('active');
   const held = new Set();
+  let id = null; // de vinger (of muis) die telt
   let point = null; // { x, y } op het scherm (logisch), zolang de vinger erop is
   let down = null; // waar en wanneer de vinger neerkwam
   let tap = null; // een tik, nog op het scherm (de camera kan nog schuiven)
@@ -35,6 +37,9 @@ export function beachInput(canvas, lift = 0) {
   window.addEventListener('blur', () => held.clear());
   canvas.addEventListener('pointerdown', (e) => {
     e.preventDefault();
+    // een nieuwe eerste vinger neemt het over (het loslaten van de vorige is dan gemist)
+    if (id !== null && !e.isPrimary) return;
+    id = e.pointerId;
     try {
       canvas.setPointerCapture(e.pointerId);
     } catch {
@@ -45,14 +50,19 @@ export function beachInput(canvas, lift = 0) {
     goal = null;
     tap = null;
   });
-  canvas.addEventListener('pointermove', (e) => { if (point) point = at(e); });
-  const stop = () => {
-    if (down && point && performance.now() - down.t < TAP_MS && Math.hypot(point.x - down.x, point.y - down.y) < TAP_PX) tap = point;
+  canvas.addEventListener('pointermove', (e) => { if (point && e.pointerId === id) point = at(e); });
+  const release = () => {
+    id = null;
     point = null;
     down = null;
   };
+  const stop = (e) => {
+    if (e.pointerId !== id) return;
+    if (down && point && performance.now() - down.t < TAP_MS && Math.hypot(point.x - down.x, point.y - down.y) < TAP_PX) tap = point;
+    release();
+  };
   canvas.addEventListener('pointerup', stop);
-  canvas.addEventListener('pointercancel', () => { point = null; down = null; });
+  canvas.addEventListener('pointercancel', (e) => { if (e.pointerId === id) release(); });
 
   return {
     // richting van de toetsen: { x, y } met -1, 0 of 1
@@ -78,8 +88,7 @@ export function beachInput(canvas, lift = 0) {
     },
     clear() {
       held.clear();
-      point = null;
-      down = null;
+      release();
       tap = null;
       goal = null;
     },

@@ -3,16 +3,19 @@
 // Elke keuze is meteen te zien op de prinses en wordt bewaard. Wat nog op slot zit, pas
 // je eerst en koop je dan met schelpen, kristallen en parels (unlock.js). Bij Zwemkleding
 // zie je de prinses in haar burkini en gaat de groene knop naar de zee.
-import { CATS, randomOutfit } from './data.js';
-import { HAIR_CAT, FACE_CAT, changeLook, lookChoices } from './hair-pick.js';
+import { CATS } from './data.js';
+import { changeLook, lookChoices } from './hair-pick.js';
 import { outfitChoices, catOf } from './outfit-pick.js';
+import { SCREEN_CATS, showColorRows } from './dressing-rows.js';
 import { tryNote, boughtNote, buy } from './unlock.js';
 import { princessSvg, swimSvg } from './princess.js';
 import { button, withPicture } from './ui.js';
 import { itemPicture, pictureNote } from './pictures.js';
 import { CAT_ICONS, BUTTON_ICONS } from './icons.js';
+import { surprise } from './surprise.js';
 import { dollTouch, zoneAt } from './doll-touch.js';
 import { ting } from './sound.js';
+import { riedel, tik } from './sound-fx.js';
 
 const catsEl = document.getElementById('kleed-cats');
 const itemsEl = document.getElementById('kleed-items');
@@ -22,18 +25,6 @@ const dollEl = document.getElementById('kleed-doll');
 const noteEl = document.getElementById('kleed-note');
 const doneEl = document.getElementById('kleed-done');
 
-// de soorten op het scherm; rows = de rijen uit CATS die erbij horen
-const label = (key) => catOf(key).label;
-const SCREEN_CATS = [
-  { key: 'jurk', label: label('jurk'), rows: ['jurk', 'patroon'] },
-  { key: 'kroon', label: label('kroon'), rows: ['kroon'] },
-  { ...HAIR_CAT, look: true, rows: ['speld'] },
-  { ...FACE_CAT, look: true, rows: [] },
-  { key: 'ketting', label: label('ketting'), rows: ['ketting'] },
-  { key: 'sieraden', label: 'Sieraden', rows: ['oorbellen', 'armband'] },
-  { key: 'schoenen', label: label('schoenen'), rows: ['schoenen'] },
-  { key: 'zwem', label: label('zwem'), rows: ['zwem'] },
-];
 let cat = 'jurk';
 let trial = null; // { key, i }: iets met een slotje dat de prinses even past
 let api = null; // { game, save(), counters(), go(id) }
@@ -44,6 +35,7 @@ const shown = () => (trial ? { ...api.game.outfit, choice: { ...api.game.outfit.
 
 function change(patch) {
   const { outfit } = api.game;
+  tik();
   trial = null;
   clearNote();
   api.game.outfit = {
@@ -56,6 +48,7 @@ function change(patch) {
 }
 
 function pickLook(patch) {
+  tik();
   trial = null;
   clearNote();
   changeLook(api.game, patch);
@@ -74,22 +67,12 @@ function tryItem(key, i) {
     buy(game, key, i, item.price);
     api.counters();
     ting(true);
+    riedel(0.3);
     dollEl.parentElement.classList.remove('bought');
     requestAnimationFrame(() => dollEl.parentElement.classList.add('bought'));
     change({ choice: { [key]: i } });
     boughtNote(noteEl, item);
   }, api.go);
-}
-
-function colorRow({ icon, swatches }) {
-  const row = document.createElement('div');
-  row.className = 'color-row';
-  const strip = document.createElement('div');
-  strip.className = 'strip';
-  strip.append(...swatches);
-  row.innerHTML = `<span class="row-ico">${icon}</span>`;
-  row.append(strip);
-  return row;
 }
 
 function render() {
@@ -105,7 +88,7 @@ function render() {
   const look = current.look ? lookChoices(cat, game, pickLook) : { tiles: [], colorRows: [] };
   const wear = outfitChoices(current.rows, game, shown(), { change, tryItem, trial });
   itemsEl.replaceChildren(...look.tiles, ...wear.tiles);
-  swatchesEl.replaceChildren(...[...look.colorRows, ...wear.colorRows].map(colorRow));
+  showColorRows(swatchesEl, [...look.colorRows, ...wear.colorRows]);
   dollEl.innerHTML = cat === 'zwem' ? swimSvg(game.princess, shown()) : princessSvg(game.princess, shown());
   const swim = cat === 'zwem';
   const doneText = swim ? 'Naar de zee!' : 'Klaar!';
@@ -129,10 +112,7 @@ export function initDressing(dressingApi) {
   });
   document.getElementById('kleed-surprise').addEventListener('click', () => {
     trial = null;
-    clearNote();
-    api.game.outfit = randomOutfit(api.game.owned, api.game.outfit.hood);
-    api.save();
-    render();
+    surprise(api, noteEl, render);
   });
 }
 
