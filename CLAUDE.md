@@ -543,7 +543,9 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
   de zee draagt de prinses een burkini (`swim.js`: lange mouwen, tuniek, lange broek).
 - Stranddouche: de prinses in burkini achter een houten schotje, 8 plekken met zand; elk
   spons → douche → handdoek (slepen, zoals de badkamer van Mijn Leven). Na elke stap
-  pakt ze vanzelf het volgende. Elke keer opnieuw zand, niets bewaard. `shower.js` regels
+  pakt ze vanzelf het volgende. Elke keer opnieuw zand, niets bewaard. Bij een vinger staat
+  het ding 40 hoger dan de vinger en wast het ook daar (`lift()`); bij de muis op de muis.
+  Proef: `tools/schelpkristal-test-douche.mjs`. `shower.js` regels
   · `shower-scene.js` tekening en gereedschap · `shower-room.js` scherm · `pointer.js`
   (uit Mijn Leven) · `bathingPrincess()` in `princess.js`.
 - Vrijspelen: per soort `prices` in `data.js` (null = meteen van jou, anders [schelpen,

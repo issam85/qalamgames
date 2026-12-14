@@ -5,6 +5,11 @@ export const SPOTS = [[150, 84], [122, 138], [178, 138], [128, 204], [172, 204],
 export const STEPS = ['spons', 'douche', 'handdoek']; // STEPS[stand] = wat je nu nodig hebt
 export const CLEAN = STEPS.length;
 const REACH = 34;
+export const LIFT = 40; // zoveel staat het ding boven je vinger, dan zie je wat je doet
+
+// de plek waar je het ding ziet én waar het wast: bij een vinger iets hoger, bij de muis
+// precies op de muis
+export const lift = (p) => (p && p.touch ? { ...p, y: p.y - LIFT } : p);
 
 export const sandy = () => SPOTS.map(() => 0);
 export const washed = (spots) => spots.every((s) => s === CLEAN);

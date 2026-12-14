@@ -3,8 +3,8 @@
 // met het verkeerde ding over een plek, dan licht de knop op van wat daar nodig is; is
 // alles schoon, dan klopt de knop naar het kleedhokje.
 import { TOOLS, showerSvg } from './shower-scene.js';
-import { sandy, washed, progress, wash, stepDone, neededAt } from './shower.js';
-import { trackPointer } from './pointer.js';
+import { sandy, washed, progress, wash, stepDone, neededAt, lift } from './shower.js';
+import { trackPointer, onFrame } from './pointer.js';
 import { button, withPicture } from './ui.js';
 
 const toolsEl = document.getElementById('douche-tools');
@@ -26,6 +26,7 @@ let pointer = null;
 
 const say = (text) => { hintEl.textContent = text; };
 const draw = () => { stageEl.innerHTML = showerSvg(api.game.princess, api.game.outfit, spots, tool, pointer); };
+const redraw = onFrame(draw); // bij slepen: hooguit één tekening per beeldje
 const glyph = (t) => `<svg viewBox="-30 -50 60 100" aria-hidden="true">${t.glyph}</svg>`;
 
 function renderPanel() {
@@ -84,14 +85,14 @@ export function initShower(showerApi) {
   api = showerApi;
   trackPointer(stageEl, {
     down: (p) => {
-      pointer = p;
-      drag(p);
-      draw();
+      pointer = lift(p);
+      drag(pointer);
+      redraw();
     },
     move: (p, pressed) => {
-      pointer = p;
-      if (p && pressed) drag(p);
-      draw();
+      pointer = lift(p);
+      if (pointer && pressed) drag(pointer);
+      redraw();
     },
     up: () => {},
   });
