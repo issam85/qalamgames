@@ -350,16 +350,16 @@ bordspel, daarom heet dit spel Tiktak Boom Bom. Maker voorlopig "Al Qalam kids".
   in de volgorde van de kring: 1 = →; 2 = A, →; 3 = A, spatie, →; 4 = A, G, L, →; 5 = A, G,
   spatie, L, → (`e.code`). Tablet: tik bij je eigen poppetje (`humanAt()` in `seats.js`:
   elk kind heeft een vast vak; het midden, een computerkind en iemand die eruit ligt tellen
-  niet, dan zie je een grijze kring; met 1 speler telt elke tik). Het rondje toont een handje of de toets,
-  naar wat je het laatst gebruikte (`isTouch()`). Elke speler heeft een kleur
+  niet, dan zie je een grijze kring; met 1 speler telt elke tik). Het rondje toont een
+  handje of de toets, naar wat je het laatst gebruikte (`isTouch()`). Elke speler heeft een kleur
   (`PLAYER_COLORS` in `data.js`): ring onder het poppetje, naam, toetsen en stipjes op het
   startscherm, de kring waar je tikt (grijs als het niet jouw beurt is) en de stand op het
   eindscherm. ← of Escape = pauze (Verder / Spelers kiezen); de geluidsknop staat alleen in
   menu, pauze en eindscherm. Toetsen op de schermen (`screen-keys.js`): spatie of Enter =
-  de grote knop (op het eindscherm pas na 1 s), 1–5 = aantal spelers. De bom gaat met de klok mee; wie onderaan staat, ziet hem dus
-  naar links gaan (pijlen op de grond). Met 2 of meer spelers houdt iedereen zijn plek: wie
-  eruit ligt laat een gat; alleen spelen: de kring sluit zich (op een staand
-  scherm sta je dan onderaan).
+  de grote knop (op het eindscherm pas na 1 s), 1–5 = aantal spelers. De bom gaat
+  met de klok mee; wie onderaan staat, ziet hem dus naar links gaan (pijlen op de grond). Met 2 of meer spelers houdt iedereen zijn plek: wie
+  eruit ligt laat een gat; alleen spelen: de kring sluit zich (op een staand scherm sta je
+  dan onderaan).
 - Lont 12–30 s, knippert steeds sneller. Druk je terwijl de bom nog naar je toe vliegt, dan
   valt hij (0,8 s kwijt); in de laatste 0,16 s van de vlucht telt een druk al als goed. Ontploft hij in de lucht, dan ligt de ontvanger eruit. Het spel
   stopt zodra er één over is of geen enkele speler meer meedoet.
