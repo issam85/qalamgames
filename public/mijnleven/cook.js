@@ -45,6 +45,10 @@ export function stir(cook, from, to) {
   return { ...cook, stir: Math.min(1, cook.stir + turn / (STIR_TURNS * 2 * Math.PI)) };
 }
 
+// Een gerecht dat af is blijft staan tot je de sterren hebt gehad, maar niet tot de
+// volgende dag. cookedDay = de dag waarop het af was, rewarded = "Klaar!" is al gedaan
+export const keepMeal = (cookedDay, day, rewarded) => cookedDay === day && !rewarded;
+
 // het groene stuk, extra = hoeveel breder aan elke kant (0 of WIDER)
 export const goodZone = (extra = 0) => [GOOD[0] - extra, GOOD[1] + extra];
 

@@ -215,7 +215,8 @@ https://claude.ai/artifact/PEg7qC9eBYx5Fp4X2mryHq (Kledingkast, Kapper, Het huis
     vuur: een pijl loopt in 3,2 s over een balk, tik als hij in het groen staat
     (pannenkoeken 3 keer omdraaien, de andere 1 keer van het vuur); te vroeg of te
     laat = opnieuw; na 3 keer mis wordt het groen 30% breder (`WIDER`). Zodra het
-    gerecht af is staat het als `meal` bij het gezin (ook zonder "Klaar!").
+    gerecht af is staat het als `meal` bij het gezin (ook zonder "Klaar!"). Het blijft
+    in de keuken staan tot "Klaar!", maar niet tot de volgende dag (`keepMeal`).
   - Gezin: papa en de dochters Amira en Noor (namen zelf gekozen, de leerling mag ze
     veranderen) met hartjes: papa eten en thee, een dochter eten, spelen en voorlezen.
     Links kies je wat je doet, daarna tik je op iemand: eten (alleen als er een `meal`

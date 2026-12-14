@@ -62,7 +62,7 @@ export function connectRooms({ game, set, done, toast, reward, home, refresh }) 
       refresh();
     },
   });
-  initKitchen({ setMeal: set('meal') });
+  initKitchen({ setMeal: set('meal'), rewarded: () => game.keukenDay === today() });
   initFamily({ getFamily: get('family'), setFamily: set('family'), getMeal: get('meal'), eatMeal: () => set('meal')('') });
   initMosque({
     getMosque: get('mosque'),

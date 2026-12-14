@@ -1,6 +1,6 @@
 // Test de regels van Mijn Leven zonder scherm: node tools/mijnleven-test.mjs
 import { RECIPES } from '../public/mijnleven/recipes.js';
-import { freshCook, recipeOf, phase, add, stir, judge, BOWL } from '../public/mijnleven/cook.js';
+import { freshCook, recipeOf, phase, add, stir, judge, keepMeal, BOWL } from '../public/mijnleven/cook.js';
 import { SPOTS, wash, stepDone } from '../public/mijnleven/bath.js';
 import { ITEMS, buy } from '../public/mijnleven/shop.js';
 import { MEMBERS, freshFamily, act, readTo, progress, THROWS } from '../public/mijnleven/family.js';
@@ -32,6 +32,9 @@ RECIPES.forEach((recipe) => {
 check('te vroeg van het vuur', judge(0.57) === 'early');
 check('op tijd van het vuur', judge(0.7) === 'good');
 check('te laat van het vuur', judge(0.85) === 'late');
+check('gerecht blijft tot Klaar!', keepMeal('d', 'd', false));
+check('na Klaar! een lege kom', !keepMeal('d', 'd', true));
+check('gerecht van gisteren telt niet', !keepMeal('d', 'e', false));
 
 // de badkamer: de spons maakt elke plek schuimig
 const dirty = SPOTS.map(() => 0);

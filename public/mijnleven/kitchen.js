@@ -3,11 +3,11 @@
 // (tikken als de pijl in het groen staat). Is het gerecht klaar, dan staat het meteen
 // bij het gezin. Het paneel zit in kitchen-panel.js.
 import { RECIPES } from './recipes.js';
-import { BAKE_MS, WIDER, freshCook, recipeOf, phase, add, stir, judge } from './cook.js';
+import { BAKE_MS, WIDER, freshCook, recipeOf, phase, add, stir, judge, keepMeal } from './cook.js';
 import { kitchenSvg } from './cook-scene.js';
 import { renderKitchenPanel, kitchenMeter } from './kitchen-panel.js';
 import { trackPointer, onFrame } from './pointer.js';
-import { cursorSvg, pulse } from './ui.js';
+import { cursorSvg, pulse, today } from './ui.js';
 
 const screenEl = document.getElementById('screen-keuken');
 const stageEl = document.getElementById('keuken-stage');
@@ -20,12 +20,13 @@ const HINTS = {
 };
 const MISSES = 3; // na zoveel keer mis bij het vuur wordt het groen breder
 
-let api = null; // { setMeal(recept) }
+let api = null; // { setMeal(recept), rewarded() = heb je vandaag al sterren van de keuken }
 let cook = freshCook(RECIPES[0].key);
 let pointer = null; // plek van muis of vinger in het vak van de tekening
 let fireStart = 0; // wanneer deze beurt op het vuur begon
 let burning = false; // loopt de klok van het vuur?
 let misses = 0; // hoe vaak je bij het vuur te vroeg of te laat was
+let cookedDay = ''; // de dag waarop het gerecht af was
 
 const say = (text) => { hintEl.textContent = text; };
 const heat = () => (phase(cook) === 'vuur' ? Math.min(1, (performance.now() - fireStart) / BAKE_MS) : 0);
@@ -64,6 +65,7 @@ function flip() {
   else misses += 1;
   fireStart = performance.now();
   if (phase(cook) === 'klaar') {
+    cookedDay = today();
     api.setMeal(cook.recipe);
     say(HINTS.klaar);
   } else say(verdict === 'good' ? `${recipe.good} Nu de volgende.` : `${recipe[verdict]} Probeer het nog eens.`);
@@ -130,10 +132,11 @@ export function initKitchen(kitchenApi) {
 // het gerecht dat klaar is ('' als je nog bezig bent)
 export const cookedMeal = () => (phase(cook) === 'klaar' ? cook.recipe : '');
 
-// bij het binnenkomen: een gerecht dat af was begint opnieuw, de rest gaat verder
+// bij het binnenkomen: een gerecht waarvoor je al sterren kreeg (of van gisteren)
+// begint opnieuw, de rest gaat verder
 export function showKitchen() {
   pointer = null;
-  if (phase(cook) === 'klaar') {
+  if (phase(cook) === 'klaar' && !keepMeal(cookedDay, today(), api.rewarded())) {
     cook = freshCook(cook.recipe);
     misses = 0;
   }
