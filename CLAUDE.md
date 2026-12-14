@@ -348,8 +348,9 @@ bordspel, daarom heet dit spel Tiktak Boom Bom. Maker voorlopig "Al Qalam kids".
 
 - 1 t/m 5 spelers plus computerkinderen, samen 6. Toetsen (`input.js`), ver uit elkaar en
   in de volgorde van de kring: 1 = →; 2 = A, →; 3 = A, spatie, →; 4 = A, G, L, →; 5 = A, G,
-  spatie, L, → (`e.code`). Tablet: tik bij je eigen poppetje (`nearestHuman()` in `scene.js`
-  zoekt de dichtstbijzijnde speler; met 1 speler telt elke tik). Elke speler heeft een kleur
+  spatie, L, → (`e.code`). Tablet: tik bij je eigen poppetje (`humanAt()` in `seats.js`:
+  elk kind heeft een vast vak; het midden, een computerkind en iemand die eruit ligt tellen
+  niet, dan zie je een grijze kring; met 1 speler telt elke tik). Elke speler heeft een kleur
   (`PLAYER_COLORS` in `data.js`): ring onder het poppetje, naam, toetsen en stipjes op het
   startscherm, de kring waar je tikt (grijs als het niet jouw beurt is) en de stand op het
   eindscherm. ← of Escape = pauze (Verder / Spelers kiezen); de geluidsknop staat alleen in
@@ -361,8 +362,8 @@ bordspel, daarom heet dit spel Tiktak Boom Bom. Maker voorlopig "Al Qalam kids".
   stopt zodra er één over is of geen enkele speler meer meedoet.
 - `game.js` regels (zonder tekenen, zo te testen) · `game-util.js` hulpjes · `ending.js` knal en
   einde · `game-setup.js` · `result.js` · `cpu.js` · `events.js` geluid en effect per gebeurtenis ·
-  `scene.js` + `scene-bg.js` + `scene-hud.js` · `seats.js` plekken in de kring en het rondje met
-  de toets · `kid.js` · `bomb.js` · `fx.js` · `sound.js` ·
+  `scene.js` + `scene-bg.js` + `scene-hud.js` · `seats.js` plekken in de kring, vakken om te
+  tikken en het rondje met de toets · `kid.js` · `bomb.js` · `fx.js` · `sound.js` ·
   `input.js` · `presses.js` (toets of tik → speler, kring) · `menu.js` (startscherm,
   eindscherm, geluidsknop) · `app.js` · `controls.css`. Thumbnail en deelbeeld zijn gemaakt uit de eigen tekeningen.
 - Controle zonder beeld: `node tools/tiktakboombom-test.mjs` (regels, tikken, geluid) en

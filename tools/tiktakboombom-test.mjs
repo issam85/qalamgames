@@ -10,11 +10,6 @@ function check(name, ok, info = '') {
   if (!ok) failed++;
 }
 
-// Dit gaat nu nog mis; het punt dat het oplost, maakt er een gewone check van.
-function expectWrong(name, ok, point) {
-  console.log(`${ok ? 'LET OP, gaat al goed:' : `verwacht fout tot punt ${point}:`} ${name}`);
-}
-
 function setup(humans, portrait = false) {
   const scene = createScene(() => 'A', () => 'A');
   scene.setPortrait(portrait);
@@ -30,14 +25,14 @@ const settle = (scene, g) => { for (let i = 0; i < 60; i++) scene.update(g, 0.05
 {
   const { scene, g } = setup(2);
   const [p0, p2, p4] = [0, 2, 4].map((i) => scene.pos(i));
-  check('tik op speler 1', scene.nearestHuman(g, p0.x, p0.y - 44) === 0);
-  expectWrong('tik op een computerkind telt niet', scene.nearestHuman(g, p4.x, p4.y - 44) === -1, 7);
-  expectWrong('tik in het midden telt niet', scene.nearestHuman(g, 480, 324) === -1, 7);
+  check('tik op speler 1', scene.humanAt(g, p0.x, p0.y - 44) === 0);
+  check('tik op een computerkind telt niet', scene.humanAt(g, p4.x, p4.y - 44) === -1);
+  check('tik in het midden telt niet', scene.humanAt(g, 480, 324) === -1);
   g.players[0].out = true;
   settle(scene, g);
   const now = scene.pos(2);
   check('speler 2 houdt zijn plek als speler 1 eruit ligt', Math.hypot(now.x - p2.x, now.y - p2.y) < 0.01);
-  expectWrong('tik op de plek van wie eruit ligt', scene.nearestHuman(g, p0.x, p0.y - 44) === -1, 7);
+  check('tik op de plek van wie eruit ligt telt niet', scene.humanAt(g, p0.x, p0.y - 44) === -1);
 }
 
 // 2. het rondje met de toets valt nergens overheen, liggend en staand (5 spelers)
@@ -52,6 +47,28 @@ for (const portrait of [false, true]) {
   check(`rondje los van TIK… TAK… (${how})`,
     spots.every((q) => Math.abs(q.x - v.cx) >= 120 || Math.abs(q.y - (v.cy - 8)) >= 55));
   check(`rondje in beeld (${how})`, spots.every((q) => q.x - 33 >= 0 && q.x + 33 <= v.w && q.y - 33 >= 0));
+}
+
+// 3. elke speler heeft een eigen vak: voeten, naam, bom, hoofd en het rondje
+for (const portrait of [false, true]) {
+  for (const humans of [2, 3, 4, 5]) {
+    const { scene, g } = setup(humans, portrait);
+    const wrong = [];
+    g.players.forEach((player, i) => {
+      const p = scene.pos(i);
+      const q = scene.promptAt(p);
+      const body = [[p.x, p.y], [p.x, p.y + 18], [p.x, p.y - 44], [p.x, p.y - 100]];
+      const round = [[0, 0], [-30, 0], [30, 0], [0, -30], [0, 30]].map(([x, y]) => [q.x + x, q.y + y]);
+      // van een computerkind telt alleen het lijf: een rondje heeft het niet
+      const spots = player.human >= 0 ? [...body, ...round] : body.slice(0, 3);
+      spots.forEach(([x, y]) => {
+        const who = scene.humanAt(g, x, y);
+        if (who !== player.human) wrong.push(`stoel ${i} (${Math.round(x)}, ${Math.round(y)}) -> ${who}`);
+      });
+    });
+    if (scene.humanAt(g, scene.view.cx, scene.view.cy - 8) !== -1) wrong.push('midden');
+    check(`eigen vak, ${humans} spelers ${portrait ? 'staand' : 'liggend'}`, wrong.length === 0, wrong.join('; '));
+  }
 }
 
 console.log(failed ? `\n${failed} test(s) mislukt` : '\nAlles groen');

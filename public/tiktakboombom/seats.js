@@ -4,6 +4,7 @@ import { ellipsePoint } from './scene-bg.js';
 const LANDSCAPE = { w: 960, h: 540, cx: 480, cy: 332, rx: 318, ry: 152 };
 const PORTRAIT = { w: 540, h: 860, cx: 270, cy: 500, rx: 176, ry: 268 };
 const SEAT = Math.PI / 3; // zes plekken in de kring
+export const CHEST = 44; // zo hoog boven de voeten houdt een kind de bom vast
 
 const baseOf = (g) => -Math.PI / 2 - (g.humans >= 2 ? SEAT : 0);
 
@@ -48,11 +49,30 @@ export function createSeats() {
     return { x: p.x, y: Math.max(36, p.y - 142) };
   }
 
+  // Welke speler hoort bij een tik op het veld (2 of meer spelers)? Elk kind heeft een vast
+  // vak. -1 = niemand: het midden, een computerkind of iemand die eruit ligt.
+  function humanAt(g, x, y) {
+    const near = g.players.find((p, i) => {
+      if (p.human < 0 || p.out) return false;
+      const q = promptAt(pos(i));
+      return Math.hypot(x - q.x, y - q.y) <= 45;
+    });
+    if (near) return near.human;
+    const { cx, cy, rx, ry } = view;
+    if (((x - cx) / (0.2 * rx)) ** 2 + ((y - (cy - 8)) / (0.2 * ry)) ** 2 < 1) return -1;
+    // Je tikt meestal op het lijf, dus rekenen vanaf een stukje lager: de voeten.
+    const a = Math.atan2((y + CHEST - cy) / ry, (x - cx) / rx);
+    const seat = ((Math.round((a - baseOf(g)) / SEAT) % 6) + 6) % 6;
+    const p = g.players[seat];
+    return p.out ? -1 : p.human;
+  }
+
   return {
     update,
     seated,
     pos,
     promptAt,
+    humanAt,
     angle: (i) => angles[i] ?? 0,
     reset() { angles.length = 0; },
     setPortrait(portrait) { view = portrait ? PORTRAIT : LANDSCAPE; return view; },

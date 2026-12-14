@@ -2,31 +2,13 @@
 import { progress } from './game.js';
 import { drawKid, drawSweat } from './kid.js';
 import { drawBomb } from './bomb.js';
-import { createSeats } from './seats.js';
+import { createSeats, CHEST } from './seats.js';
 import { drawGround, drawArrows, drawDanger } from './scene-bg.js';
 import { drawName, drawKeyPrompt, drawWait, drawTikTak, drawTopBar, drawBanners } from './scene-hud.js';
-
-const CHEST = 44;
 
 export function createScene(keyGlyph, keyName) {
   const seats = createSeats();
   const { seated, pos, promptAt } = seats;
-
-  // Op een tablet: welke speler staat het dichtst bij waar je tikt (op het veld)?
-  // Je tikt meestal op het lijf, dus rekenen vanaf een stukje lager: de voeten.
-  function nearestHuman(g, x, y) {
-    const { view } = seats;
-    const a = Math.atan2((y + CHEST - view.cy) / view.ry, (x - view.cx) / view.rx);
-    let best = -1;
-    let bestD = Infinity;
-    g.players.forEach((p, i) => {
-      if (p.out || p.human < 0) return;
-      let d = Math.abs(a - seats.angle(i)) % (Math.PI * 2);
-      if (d > Math.PI) d = Math.PI * 2 - d;
-      if (d < bestD) [best, bestD] = [p.human, d];
-    });
-    return best;
-  }
 
   function bombPos(g) {
     const { flight } = g;
@@ -107,7 +89,7 @@ export function createScene(keyGlyph, keyName) {
     drawBanners: (c, g, touch) => drawBanners(c, seats.view, g, touch),
     pos,
     promptAt,
-    nearestHuman,
+    humanAt: seats.humanAt,
     reset: seats.reset,
     setPortrait: seats.setPortrait,
     get view() { return seats.view; },
