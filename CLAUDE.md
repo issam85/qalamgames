@@ -537,7 +537,8 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
   `beach-world.js` regels (zonder tekenen, zo te testen) · `beach-scene.js` lucht, zee,
   palmen, strandhuisje (twee lagen: achter en vóór de golven) · `beach-draw.js` donker,
   glinsteren, prinses met lantaarn · `beach-items.js` schelpen en kristallen ·
-  `beach-input.js` · `beach.js` scherm en spellus. De prinses is een plaatje van haar SVG.
+  `beach-input.js` (alleen de eerste vinger telt; proef: `tools/schelpkristal-test-invoer.mjs`) ·
+  `beach.js` scherm en spellus. De prinses is een plaatje van haar SVG.
 - Bloot: de gebruiker wil het spel blootvrij, geen bikini of badpak. Onder de douche en in
   de zee draagt de prinses een burkini (`swim.js`: lange mouwen, tuniek, lange broek).
 - Stranddouche: de prinses in burkini achter een houten schotje, 8 plekken met zand; elk
