@@ -619,10 +619,13 @@ Maker "Al Qalam kids". Staat in `public/schelpkristal/` (ES-modules zonder build
     douchespullen als tekening. Douche: sleep je met het verkeerde ding, dan licht de knop van
     het goede op (`neededAt()`); schoon = de knop naar het kleedhokje klopt.
   - Tikken op de prinses (`doll-touch.js`, `zoneAt()`): naast haar = niets, gezicht = Gezicht,
-    oor of pols = Sieraden. Geluid gaat aan bij de eerste tik (`sound.js`).
+    oor of pols = Sieraden. Geluid gaat aan bij de eerste tik of toets (`sound.js`).
   - Toetsen: op het beginscherm heeft "Naar het strand" de focus, op de eindkaart de groene
     knop "Terug" (`showEnd()` in `end-card.js`); spatie of Enter drukt hem in. Geen eigen
     toetsen daarvoor: het zijn gewone knoppen.
+  - Dempknop (`mute.js`): ronde luidspreker linksboven, naast de terugknop (niet rechtsonder:
+    daar ligt de groene knop). Onthouden in `game.muted`; alle geluid gaat door één
+    volumeknop in `sound.js` (`setMuted()`).
   - CSS: `start.css` (beginscherm), `kleed.css` en `kleed-phone.css` (kleedhokje, ook de
     indeling van de douche), `kleed-fit.css` (maten, kleurrijen, liggend alleen iconen),
     `strand.css` (strand, zee en eindkaart), `douche.css`, `extra.css` (niets te selecteren bij

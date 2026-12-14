@@ -10,6 +10,7 @@ import { BACK_ARROW } from './icons.js';
 import { initBeach, showBeach, hideBeach } from './beach.js';
 import { initShower, showShower } from './shower-room.js';
 import { initSea, showSea, hideSea } from './sea.js';
+import { initMute } from './mute.js';
 import { initBack, backFor, goBack } from './back.js';
 
 const game = loadGame();
@@ -64,6 +65,7 @@ function show(id, arg) {
   .forEach(([id, name]) => decorate(document.getElementById(id), name));
 document.querySelectorAll('.end-back').forEach((b) => decorate(b, 'terug'));
 document.getElementById('back-btn').innerHTML = BACK_ARROW;
+initMute(game, save);
 
 // één stap terug per scherm (de knop linksboven, Esc en Terug op de eindschermen)
 initBack({

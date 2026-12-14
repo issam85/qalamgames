@@ -1,18 +1,34 @@
-// Een hoog "ting" bij het oprapen (strand), het pakken van een parel (zee) of het kopen van
-// iets in het kleedhokje, met WebAudio. Een tablet laat pas geluid toe na een aanraking:
-// daarom wordt het geluid bij de eerste tik op het scherm aangezet.
+// Geluid met WebAudio, eigen klanken. Alles gaat door één volumeknop (out), zodat de
+// dempknop alles tegelijk stil zet. Een tablet laat pas geluid toe na een aanraking:
+// daarom wordt het geluid bij de eerste tik of toets aangezet.
 let audio = null;
+let out = null;
+let muted = false;
 
 function wake() {
   try {
-    audio = audio || new AudioContext();
+    if (!audio) {
+      audio = new AudioContext();
+      out = audio.createGain();
+      out.gain.value = muted ? 0 : 1;
+      out.connect(audio.destination);
+    }
     if (audio.state === 'suspended') audio.resume();
   } catch {
     audio = null; // geen geluid op dit apparaat
   }
 }
-if (typeof window !== 'undefined') window.addEventListener('pointerdown', wake, { once: true });
+if (typeof window !== 'undefined') {
+  ['pointerdown', 'keydown'].forEach((type) => window.addEventListener(type, wake, { once: true }));
+}
 
+// alles stil (true) of weer aan; mag ook voordat het geluid wakker is
+export function setMuted(on) {
+  muted = on;
+  if (out) out.gain.value = on ? 0 : 1;
+}
+
+// een hoog "ting": iets opgeraapt of gekocht
 export function ting(high) {
   try {
     wake();
@@ -23,7 +39,7 @@ export function ting(high) {
     o.type = 'sine';
     g.gain.setValueAtTime(0.15, audio.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.4);
-    o.connect(g).connect(audio.destination);
+    o.connect(g).connect(out);
     o.start();
     o.stop(audio.currentTime + 0.4);
   } catch {
