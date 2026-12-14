@@ -445,7 +445,8 @@ homepage in Lichting 4.
   `node tools/sterrensprong-zoeker.mjs` (± 2 minuten) of elke wereld én elk checkpoint te halen
   is. Goed = per wereld `vanaf 0: haalbaar` en `niet haalbaar: geen`, exitcode 0. Eén wereld:
   de naam erachter.
-- `game.js` spelverloop en toestand · `round.js` één poging (botsen, checkpoints, finish) ·
+- `boot.js` start het spel, of toont zonder WebGL 2 de kaart `#nogl` (lantaarn uit, één zin) ·
+  `game.js` spelverloop en toestand · `round.js` één poging (botsen, checkpoints, finish) ·
   `pause.js` · `physics.js` spelregels (zonder beeld) · `config.js` · `levels.js` +
   `patterns.js` · `view.js` alles in 3D samen · `world.js` renderer, camera, vloer, muur,
   kleurzones · `scenery.js` stad en maan · `obstacles3d.js` + `neon.js` · `boosts3d.js` ringen
