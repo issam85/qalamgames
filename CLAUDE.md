@@ -698,6 +698,8 @@ in Lichting 4. De volledige opdracht en alle keuzes van de gebruiker: `docs/outm
   en het spel pauzeert (`layout.css`); lage schermen (≤ 500 px) krijgen een compacte kaart en HUD.
   Testen zonder echt apparaat: `body.touch` zelf zetten en PointerEvents sturen; `touchState(id)`
   laat zien wat de knoppen doorgeven. Nog niet getest op een echte tablet of telefoon.
+- Gebeurtenissen (`match.events`): `game.js` haalt ze elk beeld op met `takeEvents()`, dus elke
+  gebeurtenis wordt één keer afgehandeld, ook als het spel rechtop stilstaat.
 - Regels zonder beeld, te testen in Node: `config.js` (alle getallen), `ball.js` + `collide.js`
   (vloer, muren, plafondnet, palen, net vangt de bal), `player.js` + `actions.js` + `kick.js`
   (schothulp buigt alleen een schot dat net naast gaat naar binnen de palen) + `pass.js` +

@@ -1,5 +1,5 @@
 // Spelverloop: startscherm, de wedstrijd (3 tegen 3), blessuretijd, penalty's en het eindscherm.
-import { createMatch, resetMatch, stepMatch } from './rules.js';
+import { createMatch, resetMatch, stepMatch, takeEvents } from './rules.js';
 import { createInput } from './input.js';
 import { createView } from './view.js';
 import { updateHud, showGoal, showToast } from './hud.js';
@@ -36,7 +36,7 @@ function onEvent(e) {
   else if (e.type === 'penalty') showToast(PENALTY_TEXT[e.result]);
   else if (e.type === 'flip' && !e.player.cpu) showToast('Flip reset! Schiet = krulschot, Lob = Jezusloop', 1600);
   else if (e.type === 'jesus') showToast(`Jezusloop! ${e.player.name} loopt door de lucht`, 1600);
-  else if (e.type === 'kick' && e.curl) showToast('Krulschot!', 900);
+  else if (e.type === 'kick' && e.curl && !e.player.cpu) showToast('Krulschot!', 900);
   else if (e.type === 'fulltime') setTimeout(() => showEnd(match, () => start()), e.shootout ? 600 : 1200);
 }
 
@@ -46,7 +46,7 @@ function frame() {
   const dt = Math.min((now - last) / 1000, 0.05);
   last = now;
   if (!upright.matches) stepMatch(match, input.intents(humans), dt); // rechtop: even pauze
-  match.events.forEach(onEvent);
+  takeEvents(match).forEach(onEvent);
   view.draw(dt);
   updateHud(match);
   requestAnimationFrame(frame);

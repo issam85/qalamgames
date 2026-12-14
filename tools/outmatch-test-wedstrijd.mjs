@@ -1,7 +1,7 @@
 // Test het wedstrijdverloop van OutMatch: klok, blessuretijd, penalty's en het einde.
 // node tools/outmatch-test-wedstrijd.mjs
 import { STEP, MATCH } from '../public/outmatch/config.js';
-import { createMatch, resetMatch, stepMatch, winnerOf } from '../public/outmatch/rules.js';
+import { createMatch, resetMatch, stepMatch, takeEvents, winnerOf } from '../public/outmatch/rules.js';
 import { createShootout, recordKick } from '../public/outmatch/shootout.js';
 import { setupKick, stepKick } from '../public/outmatch/penalty.js';
 import { setHumans } from '../public/outmatch/teams.js';
@@ -91,6 +91,13 @@ setHumans(duo.players, ['p1']);
 const back = duo.players.filter((p) => !p.cpu).map((p) => p.id).join();
 const sami = duo.players.find((p) => p.role === 'links' && p.team === 0);
 check('terug naar één speler: P2 wordt weer CPU', back === 'p1' && sami.id === 'c01' && sami.name === 'Sami', `${back} ${sami.id} ${sami.name}`);
+
+// 5. elke gebeurtenis wordt één keer afgehandeld, ook als het spel daarna stilstaat
+const once = createMatch({ humans: [] });
+resetMatch(once);
+for (let t = 0; t < 60 && !once.events.length; t += STEP) stepMatch(once, {}, STEP);
+const first = takeEvents(once).length;
+check('een gebeurtenis komt maar één keer langs', first > 0 && takeEvents(once).length === 0, `(${first}, daarna 0)`);
 
 console.log(failed ? `\n${failed} test(s) mislukt` : '\nAlles groen');
 if (failed) throw new Error('tests mislukt');

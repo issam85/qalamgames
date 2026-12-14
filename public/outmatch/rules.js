@@ -137,6 +137,9 @@ export function stepMatch(match, intents, dt) {
   }
 }
 
+// de gebeurtenissen van dit beeld, elk één keer; daarna is de lijst leeg (ook als het spel stilstaat)
+export const takeEvents = (match) => match.events.splice(0);
+
 // wie er gewonnen heeft (0, 1) of null bij gelijkspel
 export function winnerOf(match) {
   if (match.shootout) return match.shootout.winner;
