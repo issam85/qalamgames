@@ -286,6 +286,7 @@ https://claude.ai/artifact/PEg7qC9eBYx5Fp4X2mryHq (Kledingkast, Kapper, Het huis
   decor: `decor.js` kamerdecor · `house-icons.js` icoontjes in het huis ·
   kapper: `salon.js` scherm en slepen · `salon-panel.js` knoppen en meter ·
   `salon-actions.js` wat het gereedschap doet (losse functies, zo te testen) ·
+  `salon-cut.js` knippen en het vallen van de stukjes ·
   `salon-tools.js` gereedschap en het plaatje bij de muis · `hair.js` knopen, nieuwe
   dag, hoofd en schouders · `hair-styles.js` kapsels (elk twee lagen: achter en vóór
   het lijf), lokken en vallende stukjes ·
