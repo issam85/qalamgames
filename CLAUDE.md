@@ -640,9 +640,11 @@ kids". Staat in `public/fladder/` (ES-modules zonder build), op de homepage in L
   `sky.js` lucht, sterren, zon/maan, wolken · `skyline.js` grachtenhuizen, stadhuis, molen,
   straat · `cheese.js` kaastorens · `bird.js` musje · `fx.js` +1, sterretjes, veertjes ·
   `controls.js` toetsen, tikken, geluidsknop · `sound.js` · `storage.js` · `screens.js`
-  menu, pauze en eindscherm met hun knoppen · `app.js` spelverloop en spellus. Thumbnail en
-  deelbeeld zijn gerenderd uit de eigen tekeningen (headless Chrome); het hulpscript staat
-  niet in de repo.
+  menu, pauze en eindscherm met hun knoppen · `stage.js` canvas passend op het scherm ·
+  `app.js` spelverloop en spellus. Thumbnail en deelbeeld zijn gerenderd uit de eigen
+  tekeningen (headless Chrome); het hulpscript staat niet in de repo.
+- Het eindscherm wacht 1 s (`END_WAIT` in `app.js`, knoppen flets), zodat een kind dat nog
+  aan het tikken is eerst zijn score ziet; daarna is een tik naast de kaart ook "Opnieuw".
 
 ## OutMatch (nieuw spel, november 2026)
 

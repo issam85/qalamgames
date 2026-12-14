@@ -6,10 +6,10 @@ import { createSky, updateSky, drawScene } from './scene.js';
 import { loadBest, saveBest } from './storage.js';
 import { sound, unlockSound } from './sound.js';
 import { bindControls } from './controls.js';
-import { show, showMenu, showEnd, bindButtons } from './screens.js';
+import { show, showMenu, showEnd, setWaiting, bindButtons } from './screens.js';
+import { ctx, fit } from './stage.js';
 
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
+const END_WAIT = 1000; // ms dat het eindscherm op zijn minst te zien is
 
 let world;
 let fx = createFx();
@@ -20,23 +20,13 @@ let overFor = 0; // seconden sinds het landen
 let best = loadBest();
 let bestBefore = 0; // beste score toen dit potje begon
 
-function fit() {
-  const scale = Math.max(0.1, Math.min(innerWidth / world.w, innerHeight / world.h));
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  canvas.style.width = `${world.w * scale}px`;
-  canvas.style.height = `${world.h * scale}px`;
-  canvas.width = Math.round(world.w * scale * dpr);
-  canvas.height = Math.round(world.h * scale * dpr);
-  ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
-}
-
 function newWorld() {
   const { w, h } = fieldSize(innerWidth, innerHeight);
   world = createWorld(w, h);
   overFor = 0;
   fx = createFx();
   sky = createSky();
-  fit();
+  fit(world);
 }
 
 function startGame() {
@@ -75,6 +65,8 @@ function resume() {
   show(null);
 }
 
+const endReady = () => performance.now() - endAt >= END_WAIT;
+
 function toMenu() {
   keepBest();
   newWorld();
@@ -99,7 +91,7 @@ function handle(events) {
 function press() {
   unlockSound();
   if (mode === 'play' && flap(world)) sound.flap();
-  else if (mode === 'end' && performance.now() - endAt > 700) startGame();
+  else if (mode === 'end' && endReady()) startGame();
 }
 
 // Tijd zelf meten: requestAnimationFrame geeft niet overal een tijd mee.
@@ -126,6 +118,7 @@ function frame() {
   } else if (mode === 'end') {
     updateFx(fx, total);
   }
+  setWaiting(mode === 'end' && !endReady());
   drawScene(ctx, world, fx, sky, mode !== 'menu');
   requestAnimationFrame(frame);
 }
@@ -135,7 +128,15 @@ bindControls({
   start: () => mode === 'menu' && startGame(),
   togglePause: () => (mode === 'play' ? pause() : mode === 'pause' && resume()),
 });
-bindButtons({ start: startGame, again: startGame, menu: toMenu, resume, pause });
+bindButtons({
+  start: startGame,
+  again: () => endReady() && startGame(),
+  endMenu: () => endReady() && toMenu(),
+  menu: toMenu,
+  resume,
+  pause,
+  press,
+});
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'hidden') return;
@@ -143,7 +144,7 @@ document.addEventListener('visibilitychange', () => {
   pause();
 });
 addEventListener('pagehide', keepBest);
-addEventListener('resize', () => (mode === 'menu' ? newWorld() : fit()));
+addEventListener('resize', () => (mode === 'menu' ? newWorld() : fit(world)));
 
 toMenu();
 requestAnimationFrame(frame);

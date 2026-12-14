@@ -20,11 +20,21 @@ export function showEnd(score, best, record) {
   show('end');
 }
 
-export function bindButtons({ start, again, menu, resume, pause }) {
+// Het eindscherm wacht even, zodat je eerst je score ziet: de knoppen zijn dan flets.
+export function setWaiting(on) {
+  ui.end.classList.toggle('wacht', on);
+}
+
+export function bindButtons({ start, again, endMenu, menu, resume, pause, press }) {
   $('start').addEventListener('click', start);
   $('again').addEventListener('click', again);
-  $('end-menu').addEventListener('click', menu);
+  $('end-menu').addEventListener('click', endMenu);
   $('resume').addEventListener('click', resume);
   $('pause-menu').addEventListener('click', menu);
   ui.back.addEventListener('click', pause);
+  // Naast de knoppen tikken is ook goed: opnieuw. Met 'click', want na 'pointerdown' zou
+  // dezelfde tik nog op de pauzeknop vallen die dan net verschijnt.
+  ui.end.addEventListener('click', (e) => {
+    if (!e.target.closest('button')) press();
+  });
 }
