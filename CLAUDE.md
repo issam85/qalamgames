@@ -683,8 +683,8 @@ Gouda tussen torens van Goudse kaas door (keuze van de gebruiker). Maker voorlop
 kids". Staat in `public/fladder/` (ES-modules zonder build), op de homepage in Lichting 4.
 
 - Eén knop (spatie, pijl omhoog, W, klik, tik). Spatie en Enter doen in een kaart de hoofdknop
-  (die heeft focus), Escape of P is pauze, M is geluid. Elke toren = 1 punt; kaas, straat of bovenkant
-  raken = einde. De eerste 3 torens hebben een opening van 210, daarna 3 kleiner per toren tot
+  (die heeft focus), Escape of P is pauze, M is geluid. Elke toren = 1 punt; kaas of straat raken =
+  einde; tegen de bovenkant stoot het musje zijn hoofd en zakt het weer. De eerste 3 torens hebben een opening van 210, daarna 3 kleiner per toren tot
   150; snelheid 170 + 3 per punt tot 250. Na elke 10 punten: avond → nacht → ochtend.
   Beste score en geluid aan/uit in `localStorage` (`fladder`).
 - Maat van het musje (`SIZE`, wens van de gebruiker): begint 1,3× zo groot, vanaf 10 punten

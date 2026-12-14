@@ -82,7 +82,7 @@ function sloppy(seed, sigma, lag, panic) {
   let wait = 0;
   let rest = 0;
   let error = miss();
-  let roof = false;
+  let bump = false;
   while (w.state !== 'over' && w.score < 200) {
     if (w.state === 'play') {
       rest -= DT;
@@ -102,13 +102,12 @@ function sloppy(seed, sigma, lag, panic) {
         rest = 0.12;
       }
     }
-    const before = { state: w.state, y: w.bird.y };
     step(w, DT);
-    if (before.state === 'play' && w.state === 'fall') roof = before.y < 40;
+    bump ||= w.bird.y <= birdRadius(w);
   }
   const { x, y } = w.bird;
   const inside = w.towers.some((t) => Math.abs(t.x - x) < half && y + birdRadius(w) > t.bottom + 0.01);
-  return { score: w.score, roof, inside };
+  return { score: w.score, bump, inside };
 }
 
 const KIDS = [['kleuter', 70, 0.22, 2.5], ['groep 3-4', 50, 0.16, 1.2], ['groep 5-6', 32, 0.11, 0.4], ['groep 7-8', 20, 0.08, 0.1]];
@@ -119,16 +118,21 @@ for (const [name, ...habits] of KIDS) {
   const median = games.map((g) => g.score).sort((a, b) => a - b)[200];
   const reach = [5, 10, 15, 30].map((n) => `>=${n}: ${pct((g) => g.score >= n)}`).join(' | ');
   console.log(`${name.padEnd(9)} mediaan ${median} | 0 punten ${pct((g) => g.score === 0)} | ${reach}`
-    + ` | af tegen bovenkant ${pct((g) => g.roof)} | eindigt in een toren ${pct((g) => g.inside)}`);
+    + ` | hoofd gestoten ${pct((g) => g.bump)} | eindigt in een toren ${pct((g) => g.inside)}`);
 }
 
-// --- Rammen: acht tikken per seconde, hooguit tien seconden. ---
+// --- Rammen: acht tikken per seconde, hooguit tien seconden. Nooit boven de rand uit en
+// pas af tegen de eerste toren (dus ook niet over de torens heen). ---
 const ram = createWorld(960, 540, random(1));
+let above = 0;
 for (let i = 0; i < 1200 && (i === 0 || ram.state === 'play'); i++) {
   if (i % 15 === 0) flap(ram);
   step(ram, DT);
+  if (ram.bird.y < birdRadius(ram) - 0.01) above++;
 }
-console.log(`rammen (8 tikken per seconde): af na ${ram.time.toFixed(2)} s met ${ram.score} punten`);
+const atFirst = Math.abs(ram.towers[0].x - ram.bird.x) < half + birdRadius(ram);
+check('rammen: nooit boven de rand', above === 0);
+check('rammen: af tegen de eerste toren', ram.state !== 'play' && ram.score === 0 && atFirst, `na ${ram.time.toFixed(2)} s`);
 
 console.log(failed ? `\n${failed} fout` : '\nalles ok');
 process.exit(failed ? 1 : 0);

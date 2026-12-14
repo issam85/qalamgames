@@ -112,7 +112,12 @@ export function step(world, dt, events = []) {
       }
     }
     const r = birdRadius(world);
-    const crash = b.y - r < 0 || b.y + r > world.ground
+    // bovenaan stoot het musje zijn hoofd en zakt weer; je bent niet af
+    if (b.y < r) {
+      b.y = r;
+      b.vy = Math.max(0, b.vy);
+    }
+    const crash = b.y + r > world.ground
       || world.towers.some((t) => hitsTower(world, t));
     if (crash) {
       world.state = 'fall';
